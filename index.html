@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070c18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Maths Chess" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Maths Chess — Tactical Chess + Math &amp; 3D Geometry</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#131c31',
+              950: '#070c18',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .chess-square {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+    .piece-glyph {
+      line-height: 1;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+      transition: transform 0.12s ease;
+    }
+    .chess-square:active .piece-glyph {
+      transform: scale(1.08);
+    }
+    /* Custom scrollbar for move history */
+    .history-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .history-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 9999px;
+    }
+    .history-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Top Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 mb-5 border-b border-slate-800/80">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-bold text-lg">
+            ♔
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Maths Chess
+          </h1>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            Eval + Clocks
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Every standard move unlocks a math challenge (except 1m &amp; 3m blitz clocks), and checkmate challenges test 3D spatial geometry.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="newGameBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white shadow-lg shadow-indigo-950/60 transition cursor-pointer"
+        >
+          New Match
+        </button>
+      </div>
+    </header>
+
+    <!-- PART 1: Match Configuration & Difficulty Controls -->
+    <section aria-label="Match Settings" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 mb-5 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+        <!-- Opponent Mode -->
+        <div class="lg:col-span-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Opponent Mode
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+            <button
+              id="modeAiBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer"
+            >
+              vs AI Bot
+            </button>
+            <button
+              id="modePvpBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer"
+            >
+              2 Players
+            </button>
+          </div>
+        </div>
+
+        <!-- Match Clock Selector (1m, 3m, 10m, 20m, 30m) -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Match Clock
+            </span>
+            <span id="clockHintBadge" class="text-[11px] text-amber-300/90 font-medium">
+              1m / 3m: instant moves, no questions
+            </span>
+          </div>
+          <div class="grid grid-cols-5 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+            <button id="clock1Btn" type="button" class="clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition cursor-pointer">1m</button>
+            <button id="clock3Btn" type="button" class="clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition cursor-pointer">3m</button>
+            <button id="clock10Btn" type="button" class="clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold bg-indigo-600 text-white transition cursor-pointer">10m</button>
+            <button id="clock20Btn" type="button" class="clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition cursor-pointer">20m</button>
+            <button id="clock30Btn" type="button" class="clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition cursor-pointer">30m</button>
+          </div>
+        </div>
+
+        <!-- Math Difficulty -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Math Question Difficulty (10m / 20m / 30m)
+            </span>
+            <span id="scoreBadge" class="text-[11px] font-mono font-bold text-emerald-300">
+              Score: 0 pts
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+            <button id="diffEasyBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Easy (20s • +100)
+            </button>
+            <button id="diffMediumBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Medium (25s • +200)
+            </button>
+            <button id="diffHardBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Hard (30s • +350)
+            </button>
+            <button id="diffExtremeBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Extreme (35s • +500)
+            </button>
+            <button id="diffSuperExtremeBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Super Extreme (45s • +900)
+            </button>
+            <button id="diffSpatialBtn" type="button" class="diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Spatial Geometry (120s • +1200)
+            </button>
+            <button id="diffHusterBtn" type="button" class="diff-btn col-span-2 sm:col-span-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition cursor-pointer">
+              HUST-er (180s • +1500)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Geometry & Tactics Modes -->
+      <div class="mt-4 pt-3.5 border-t border-slate-800/80">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2.5">
+          Special Geometry &amp; Tactics
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- 3x Piece Hijack -->
+          <label
+            for="hijackModeToggle"
+            class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800 hover:border-slate-700 transition cursor-pointer select-none"
+          >
+            <div>
+              <div class="text-sm font-bold text-white">3× Piece Hijack</div>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                Select &amp; move opponent pieces at escalated math difficulty.
+              </p>
+            </div>
+            <input
+              id="hijackModeToggle"
+              type="checkbox"
+              class="mt-1 w-5 h-5 rounded accent-indigo-500 cursor-pointer shrink-0"
+            />
+          </label>
+
+          <!-- Geometry Checkmate Strike -->
+          <label
+            for="geoStrikeModeToggle"
+            class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-slate-950/75 border border-amber-500/30 hover:border-amber-400/50 transition cursor-pointer select-none"
+          >
+            <div>
+              <div class="text-sm font-bold text-amber-300">Geometry Checkmate Strike</div>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                Any chosen piece can target enemy king for a 120s spatial geometry checkmate.
+              </p>
+            </div>
+            <input
+              id="geoStrikeModeToggle"
+              type="checkbox"
+              class="mt-1 w-5 h-5 rounded accent-amber-400 cursor-pointer shrink-0"
+            />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: Board, Live Evaluation Bar, Clocks & Side Panel -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left / Center: Clocks + Eval Bar + Chessboard -->
+      <div class="lg:col-span-8 flex flex-col gap-3">
+        <!-- Status & Last Move Evaluation Banner -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-lg">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="turnDot" class="w-3 h-3 rounded-full bg-white shrink-0"></span>
+            <p id="statusBanner" class="text-sm font-semibold text-white truncate">
+              White to move — clock starts on first turn.
+            </p>
+          </div>
+          <div id="moveEvalBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 self-start sm:self-auto shrink-0">
+            <span>Eval:</span>
+            <span id="evalSummaryText" class="font-mono text-emerald-300">+0.00</span>
+          </div>
+        </div>
+
+        <!-- Black Clock Bar -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-3 h-3 rounded-full bg-slate-950 border border-slate-500"></span>
+              <span id="blackLabel" class="font-semibold text-slate-200">Black (AI Bot)</span>
+              <span id="blackClockStateBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
+                Waiting
+              </span>
+            </div>
+            <span id="blackClockText" class="font-mono text-sm font-bold text-slate-100">10:00</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800/80">
+            <div id="blackClockBar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Eval Bar + 8x8 Chessboard Row -->
+        <div class="flex items-stretch gap-2.5 sm:gap-3.5">
+          <!-- Vertical Position Evaluation Bar -->
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-[10px] font-mono text-slate-400 mb-1">BLK</span>
+            <div class="relative w-5 sm:w-6 flex-1 min-h-[280px] sm:min-h-[420px] rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-inner">
+              <!-- Black fill from top -->
+              <div
+                id="evalBarBlackFill"
+                class="w-full bg-slate-950 transition-all duration-300"
+                style="height: 50%;"
+              ></div>
+              <!-- White fill from bottom -->
+              <div
+                id="evalBarWhiteFill"
+                class="w-full bg-slate-100 transition-all duration-300"
+                style="height: 50%;"
+              ></div>
+              <div class="absolute inset-x-0 top-1/2 h-[1px] bg-rose-500/60 pointer-events-none"></div>
+            </div>
+            <span class="text-[10px] font-mono text-slate-300 mt-1">WHT</span>
+          </div>
+
+          <!-- 8x8 Chessboard Container -->
+          <div class="flex-1 aspect-square max-w-[600px] mx-auto w-full rounded-2xl overflow-hidden border-2 border-slate-700/90 shadow-2xl bg-slate-900">
+            <div id="chessboard" class="w-full h-full grid grid-cols-8 grid-rows-8"></div>
+          </div>
+        </div>
+
+        <!-- White Clock Bar -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-3 h-3 rounded-full bg-white border border-slate-300"></span>
+              <span id="whiteLabel" class="font-semibold text-slate-200">White (You)</span>
+              <span id="whiteClockStateBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
+                Waiting
+              </span>
+            </div>
+            <span id="whiteClockText" class="font-mono text-sm font-bold text-slate-100">10:00</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800/80">
+            <div id="whiteClockBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Move Evaluation Inspector & Move History -->
+      <aside class="lg:col-span-4 flex flex-col gap-4">
+        <!-- Last Move Tactical Analysis -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-white">Move Evaluation</h2>
+            <span id="lastMoveClassPill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">
+              No moves yet
+            </span>
+          </div>
+          <p id="lastMoveDetailText" class="text-xs text-slate-400 leading-relaxed">
+            Play a move to see centipawn evaluation, position advantage, and move quality classification.
+          </p>
+        </div>
+
+        <!-- Captured Pieces -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <h2 class="text-sm font-bold text-white mb-2.5">Captured Pieces</h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800/70">
+              <span class="text-slate-400">Taken by White:</span>
+              <span id="capturedByWhite" class="text-base tracking-wider text-slate-200">—</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800/70">
+              <span class="text-slate-400">Taken by Black:</span>
+              <span id="capturedByBlack" class="text-base tracking-wider text-slate-200">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Move History -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-white">Move Log</h2>
+            <span id="moveCountBadge" class="text-xs font-mono text-slate-400">0 moves</span>
+          </div>
+          <div id="moveHistoryList" class="history-scroll max-h-72 overflow-y-auto space-y-1.5 pr-1 text-xs">
+            <div class="text-slate-500 italic py-4 text-center">
+              Moves and evaluations will appear here.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Math / Checkmate 3D Geometry Challenge Modal -->
+  <div
+    id="mathModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mathModalTitle"
+  >
+    <div class="w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="mathModeBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              Medium
+            </span>
+            <span id="mathMovePreview" class="text-xs font-mono text-slate-400"></span>
+          </div>
+          <h3 id="mathModalTitle" class="text-base sm:text-lg font-bold text-white mt-1">
+            Solve to Execute Move
+          </h3>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Question Timer</div>
+          <div id="questionTimerText" class="font-mono text-lg font-extrabold text-amber-300">30s</div>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+          <p id="mathQuestionText" class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Multiple-choice container (for Easy / Medium / Super Extreme / HUST-er) -->
+        <div id="mathChoicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Typed Decimal Answer container (for Checkmate 3D Geometry) -->
+        <div id="mathTypedAnswerBox" class="hidden space-y-2.5">
+          <label for="mathAnswerInput" class="block text-xs font-semibold text-slate-300">
+            Nhập đáp án số thập phân (làm tròn 2 chữ số thập phân nếu cần, dùng dấu chấm hoặc phẩy):
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="mathAnswerInput"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Ví dụ: 1.41 hoặc 2.5"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:outline-none text-sm font-mono text-white"
+            />
+            <button
+              id="submitTypedAnswerBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer"
+            >
+              Submit Answer
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1 gap-3 min-h-[24px]">
+          <span id="mathHintText" class="text-xs text-slate-400"></span>
+          <span id="mathFeedbackText" class="text-xs font-semibold"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div
+    id="gameOverModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 text-center shadow-2xl">
+      <div id="gameOverIcon" class="text-4xl mb-2">♔</div>
+      <h3 id="gameOverTitle" class="text-xl font-extrabold text-white">Game Over</h3>
+      <p id="gameOverReason" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+      <button
+        id="playAgainBtn"
+        type="button"
+        class="mt-5 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition cursor-pointer"
+      >
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & PIECE-SQUARE TABLES FOR EVALUATION + AI
+    // =========================================================================
+    const PIECE_GLYPHS = {
+      wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
+      bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟',
+    };
+
+    const PIECE_VALUES = {
+      p: 100,
+      n: 320,
+      b: 330,
+      r: 500,
+      q: 900,
+      k: 20000,
+    };
+
+    // Positional bonuses from White's perspective (row 0 = rank 8, row 7 = rank 1)
+    const PST_PAWN = [
+      [0,  0,  0,  0,  0,  0,  0,  0],
+      [50, 50, 50, 50, 50, 50, 50, 50],
+      [10, 10, 20, 30, 30, 20, 10, 10],
+      [5,  5, 10, 25, 25, 10,  5,  5],
+      [0,  0,  0, 20, 20,  0,  0,  0],
+      [5, -5,-10,  0,  0,-10, -5,  5],
+      [5, 10, 10,-20,-20, 10, 10,  5],
+      [0,  0,  0,  0,  0,  0,  0,  0],
+    ];
+
+    const PST_KNIGHT = [
+      [-50,-40,-30,-30,-30,-30,-40,-50],
+      [-40,-20,  0,  0,  0,  0,-20,-40],
+      [-30,  0, 10, 15, 15, 10,  0,-30],
+      [-30,  5, 15, 20, 20, 15,  5,-30],
+      [-30,  0, 15, 20, 20, 15,  0,-30],
+      [-30,  5, 10, 15, 15, 10,  5,-30],
+      [-40,-20,  0,  5,  5,  0,-20,-40],
+      [-50,-40,-30,-30,-30,-30,-40,-50],
+    ];
+
+    const PST_BISHOP = [
+      [-20,-10,-10,-10,-10,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5, 10, 10,  5,  0,-10],
+      [-10,  5,  5, 10, 10,  5,  5,-10],
+      [-10,  0, 10, 10, 10, 10,  0,-10],
+      [-10, 10, 10, 10, 10, 10, 10,-10],
+      [-10,  5,  0,  0,  0,  0,  5,-10],
+      [-20,-10,-10,-10,-10,-10,-10,-20],
+    ];
+
+    const PST_ROOK = [
+      [0,  0,  0,  0,  0,  0,  0,  0],
+      [5, 10, 10, 10, 10, 10, 10,  5],
+      [-5, 0,  0,  0,  0,  0,  0, -5],
+      [-5, 0,  0,  0,  0,  0,  0, -5],
+      [-5, 0,  0,  0,  0,  0,  0, -5],
+      [-5, 0,  0,  0,  0,  0,  0, -5],
+      [-5, 0,  0,  0,  0,  0,  0, -5],
+      [0,  0,  0,  5,  5,  0,  0,  0],
+    ];
+
+    const PST_QUEEN = [
+      [-20,-10,-10, -5, -5,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5,  5,  5,  5,  0,-10],
+      [-5,   0,  5,  5,  5,  5,  0, -5],
+      [0,    0,  5,  5,  5,  5,  0, -5],
+      [-10,  5,  5,  5,  5,  5,  0,-10],
+      [-10,  0,  5,  0,  0,  0,  0,-10],
+      [-20,-10,-10, -5, -5,-10,-10,-20],
+    ];
+
+    const PST_KING = [
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-20,-30,-30,-40,-40,-30,-30,-20],
+      [-10,-20,-20,-20,-20,-20,-20,-10],
+      [20,  20,  0,  0,  0,  0, 20, 20],
+      [20,  30, 10,  0,  0, 10, 30, 20],
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      board: null,
+      turn: 'w', // 'w' or 'b'
+      gameMode: 'ai', // 'ai' or 'pvp'
+      matchMinutes: 10, // 1, 3, 10, 20, 30
+      difficulty: 'medium', // 'easy', 'medium', 'hard', 'extreme', 'super_extreme', 'spatial', 'huster'
+      hijackEnabled: false,
+      hijackChargesLeft: 3,
+      geoStrikeEnabled: false,
+      score: 0,
+      selectedSquare: null, // { r, c }
+      legalMovesForSelected: [],
+      lastMove: null, // { from, to, piece, captured, san, evalDelta, classification }
+      captured: { w: [], b: [] }, // pieces captured BY w / BY b
+      moveHistory: [],
+      gameOver: false,
+      // Clock state (in seconds)
+      whiteTime: 600,
+      blackTime: 600,
+      clockStarted: false,
+      clockPausedForQuestion: false,
+      // Question modal state
+      pendingMove: null,
+      currentQuestion: null,
+      questionSecondsLeft: 30,
+      questionTimerId: null,
+      matchIntervalId: null,
+      aiTimeoutId: null,
+      lastEvalCp: 0,
+    };
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const dom = {
+      chessboard: document.getElementById('chessboard'),
+      statusBanner: document.getElementById('statusBanner'),
+      turnDot: document.getElementById('turnDot'),
+      evalSummaryText: document.getElementById('evalSummaryText'),
+      evalBarWhiteFill: document.getElementById('evalBarWhiteFill'),
+      evalBarBlackFill: document.getElementById('evalBarBlackFill'),
+      lastMoveClassPill: document.getElementById('lastMoveClassPill'),
+      lastMoveDetailText: document.getElementById('lastMoveDetailText'),
+      capturedByWhite: document.getElementById('capturedByWhite'),
+      capturedByBlack: document.getElementById('capturedByBlack'),
+      moveHistoryList: document.getElementById('moveHistoryList'),
+      moveCountBadge: document.getElementById('moveCountBadge'),
+      whiteClockText: document.getElementById('whiteClockText'),
+      blackClockText: document.getElementById('blackClockText'),
+      whiteClockBar: document.getElementById('whiteClockBar'),
+      blackClockBar: document.getElementById('blackClockBar'),
+      whiteClockStateBadge: document.getElementById('whiteClockStateBadge'),
+      blackClockStateBadge: document.getElementById('blackClockStateBadge'),
+      whiteLabel: document.getElementById('whiteLabel'),
+      blackLabel: document.getElementById('blackLabel'),
+      clockHintBadge: document.getElementById('clockHintBadge'),
+      newGameBtn: document.getElementById('newGameBtn'),
+      modeAiBtn: document.getElementById('modeAiBtn'),
+      modePvpBtn: document.getElementById('modePvpBtn'),
+      clock1Btn: document.getElementById('clock1Btn'),
+      clock3Btn: document.getElementById('clock3Btn'),
+      clock10Btn: document.getElementById('clock10Btn'),
+      clock20Btn: document.getElementById('clock20Btn'),
+      clock30Btn: document.getElementById('clock30Btn'),
+      diffEasyBtn: document.getElementById('diffEasyBtn'),
+      diffMediumBtn: document.getElementById('diffMediumBtn'),
+      diffHardBtn: document.getElementById('diffHardBtn'),
+      diffExtremeBtn: document.getElementById('diffExtremeBtn'),
+      diffSuperExtremeBtn: document.getElementById('diffSuperExtremeBtn'),
+      diffSpatialBtn: document.getElementById('diffSpatialBtn'),
+      diffHusterBtn: document.getElementById('diffHusterBtn'),
+      hijackModeToggle: document.getElementById('hijackModeToggle'),
+      geoStrikeModeToggle: document.getElementById('geoStrikeModeToggle'),
+      scoreBadge: document.getElementById('scoreBadge'),
+      mathModal: document.getElementById('mathModal'),
+      mathModeBadge: document.getElementById('mathModeBadge'),
+      mathMovePreview: document.getElementById('mathMovePreview'),
+      mathModalTitle: document.getElementById('mathModalTitle'),
+      questionTimerText: document.getElementById('questionTimerText'),
+      mathQuestionText: document.getElementById('mathQuestionText'),
+      mathChoicesGrid: document.getElementById('mathChoicesGrid'),
+      mathTypedAnswerBox: document.getElementById('mathTypedAnswerBox'),
+      mathAnswerInput: document.getElementById('mathAnswerInput'),
+      submitTypedAnswerBtn: document.getElementById('submitTypedAnswerBtn'),
+      mathHintText: document.getElementById('mathHintText'),
+      mathFeedbackText: document.getElementById('mathFeedbackText'),
+      gameOverModal: document.getElementById('gameOverModal'),
+      gameOverIcon: document.getElementById('gameOverIcon'),
+      gameOverTitle: document.getElementById('gameOverTitle'),
+      gameOverReason: document.getElementById('gameOverReason'),
+      playAgainBtn: document.getElementById('playAgainBtn'),
+    };
+
+    // =========================================================================
+    // 4. BOARD & CHESS RULE HELPERS
+    // =========================================================================
+    function createInitialBoard() {
+      return [
+        ['bR', 'bN', 'bB', 'bQ', 'bK', 'bB', 'bN', 'bR'],
+        ['bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP'],
+        [null, null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null, null],
+        ['wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP'],
+        ['wR', 'wN', 'wB', 'wQ', 'wK', 'wB', 'wN', 'wR'],
+      ];
+    }
+
+    function cloneBoard(board) {
+      return board.map((row) => row.slice());
+    }
+
+    function inBounds(r, c) {
+      return r >= 0 && r < 8 && c >= 0 && c < 8;
+    }
+
+    function coordsToAlg(r, c) {
+      const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+      return `${files[c]}${8 - r}`;
+    }
+
+    function pieceColor(piece) {
+      return piece ? piece[0] : null;
+    }
+
+    function pieceType(piece) {
+      return piece ? piece[1].toLowerCase() : null;
+    }
+
+    function findKing(board, color) {
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c] === `${color}K`) {
+            return { r, c };
+          }
+        }
+      }
+      return null;
+    }
+
+    function isSquareAttacked(board, targetR, targetC, attackerColor) {
+      // Pawns
+      const pawnDir = attackerColor === 'w' ? -1 : 1;
+      for (const dc of [-1, 1]) {
+        const pr = targetR - pawnDir;
+        const pc = targetC + dc;
+        if (inBounds(pr, pc) && board[pr][pc] === `${attackerColor}P`) {
+          return true;
+        }
+      }
+
+      // Knights
+      const knightJumps = [
+        [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+        [1, -2], [1, 2], [2, -1], [2, 1],
+      ];
+      for (const [dr, dc] of knightJumps) {
+        const nr = targetR + dr;
+        const nc = targetC + dc;
+        if (inBounds(nr, nc) && board[nr][nc] === `${attackerColor}N`) {
+          return true;
+        }
+      }
+
+      // King (adjacent)
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+          const nr = targetR + dr;
+          const nc = targetC + dc;
+          if (inBounds(nr, nc) && board[nr][nc] === `${attackerColor}K`) {
+            return true;
+          }
+        }
+      }
+
+      // Orthogonal sliders (Rook, Queen)
+      const orthoDirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      for (const [dr, dc] of orthoDirs) {
+        let nr = targetR + dr;
+        let nc = targetC + dc;
+        while (inBounds(nr, nc)) {
+          const p = board[nr][nc];
+          if (p) {
+            if (pieceColor(p) === attackerColor && (pieceType(p) === 'r' || pieceType(p) === 'q')) {
+              return true;
+            }
+            break;
+          }
+          nr += dr;
+          nc += dc;
+        }
+      }
+
+      // Diagonal sliders (Bishop, Queen)
+      const diagDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+      for (const [dr, dc] of diagDirs) {
+        let nr = targetR + dr;
+        let nc = targetC + dc;
+        while (inBounds(nr, nc)) {
+          const p = board[nr][nc];
+          if (p) {
+            if (pieceColor(p) === attackerColor && (pieceType(p) === 'b' || pieceType(p) === 'q')) {
+              return true;
+            }
+            break;
+          }
+          nr += dr;
+          nc += dc;
+        }
+      }
+
+      return false;
+    }
+
+    function isKingInCheck(board, color) {
+      const kingPos = findKing(board, color);
+      if (!kingPos) return false;
+      const enemy = color === 'w' ? 'b' : 'w';
+      return isSquareAttacked(board, kingPos.r, kingPos.c, enemy);
+    }
+
+    function generatePseudoMovesForSquare(board, r, c) {
+      const piece = board[r][c];
+      if (!piece) return [];
+      const color = pieceColor(piece);
+      const type = pieceType(piece);
+      const moves = [];
+
+      const addMoveIfValidTarget = (tr, tc, promotion = null) => {
+        if (!inBounds(tr, tc)) return;
+        const target = board[tr][tc];
+        if (!target || pieceColor(target) !== color) {
+          moves.push({
+            from: { r, c },
+            to: { r: tr, c: tc },
+            piece,
+            captured: target || null,
+            promotion,
+          });
+        }
+      };
+
+      if (type === 'p') {
+        const dir = color === 'w' ? -1 : 1;
+        const startRow = color === 'w' ? 6 : 1;
+        const promoRow = color === 'w' ? 0 : 7;
+
+        // Forward 1
+        if (inBounds(r + dir, c) && !board[r + dir][c]) {
+          if (r + dir === promoRow) {
+            for (const promo of ['Q', 'R', 'B', 'N']) {
+              moves.push({
+                from: { r, c },
+                to: { r: r + dir, c },
+                piece,
+                captured: null,
+                promotion: `${color}${promo}`,
+              });
+            }
+          } else {
+            moves.push({
+              from: { r, c },
+              to: { r: r + dir, c },
+              piece,
+              captured: null,
+              promotion: null,
+            });
+          }
+
+          // Forward 2 from start rank
+          if (r === startRow && !board[r + 2 * dir][c]) {
+            moves.push({
+              from: { r, c },
+              to: { r: r + 2 * dir, c },
+              piece,
+              captured: null,
+              promotion: null,
+            });
+          }
+        }
+
+        // Captures
+        for (const dc of [-1, 1]) {
+          const nr = r + dir;
+          const nc = c + dc;
+          if (inBounds(nr, nc) && board[nr][nc] && pieceColor(board[nr][nc]) !== color) {
+            if (nr === promoRow) {
+              for (const promo of ['Q', 'R', 'B', 'N']) {
+                moves.push({
+                  from: { r, c },
+                  to: { r: nr, c: nc },
+                  piece,
+                  captured: board[nr][nc],
+                  promotion: `${color}${promo}`,
+                });
+              }
+            } else {
+              moves.push({
+                from: { r, c },
+                to: { r: nr, c: nc },
+                piece,
+                captured: board[nr][nc],
+                promotion: null,
+              });
+            }
+          }
+        }
+      } else if (type === 'n') {
+        const jumps = [
+          [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+          [1, -2], [1, 2], [2, -1], [2, 1],
+        ];
+        for (const [dr, dc] of jumps) {
+          addMoveIfValidTarget(r + dr, c + dc);
+        }
+      } else if (type === 'k') {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (dr === 0 && dc === 0) continue;
+            addMoveIfValidTarget(r + dr, c + dc);
+          }
+        }
+      } else {
+        const dirs = [];
+        if (type === 'r' || type === 'q') {
+          dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);
+        }
+        if (type === 'b' || type === 'q') {
+          dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);
+        }
+        for (const [dr, dc] of dirs) {
+          let nr = r + dr;
+          let nc = c + dc;
+          while (inBounds(nr, nc)) {
+            const target = board[nr][nc];
+            if (!target) {
+              moves.push({
+                from: { r, c },
+                to: { r: nr, c: nc },
+                piece,
+                captured: null,
+                promotion: null,
+              });
+            } else {
+              if (pieceColor(target) !== color) {
+                moves.push({
+                  from: { r, c },
+                  to: { r: nr, c: nc },
+                  piece,
+                  captured: target,
+                  promotion: null,
+                });
+              }
+              break;
+            }
+            nr += dr;
+            nc += dc;
+          }
+        }
+      }
+
+      return moves;
+    }
+
+    function simulateMove(board, move) {
+      const next = cloneBoard(board);
+      const movingPiece = move.promotion || move.piece;
+      next[move.to.r][move.to.c] = movingPiece;
+      next[move.from.r][move.from.c] = null;
+      return next;
+    }
+
+    function generateLegalMovesForColor(board, color) {
+      const legal = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (pieceColor(board[r][c]) === color) {
+            const pseudo = generatePseudoMovesForSquare(board, r, c);
+            for (const m of pseudo) {
+              const after = simulateMove(board, m);
+              if (!isKingInCheck(after, color)) {
+                legal.push(m);
+              }
+            }
+          }
+        }
+      }
+      return legal;
+    }
+
+    function generateLegalMovesForSquare(board, r, c) {
+      const piece = board[r][c];
+      if (!piece) return [];
+      const color = pieceColor(piece);
+      return generatePseudoMovesForSquare(board, r, c).filter((m) => {
+        const after = simulateMove(board, m);
+        return !isKingInCheck(after, color);
+      });
+    }
+
+    function formatMoveSan(boardBefore, move, boardAfter) {
+      const pType = pieceType(move.piece);
+      const fromAlg = coordsToAlg(move.from.r, move.from.c);
+      const toAlg = coordsToAlg(move.to.r, move.to.c);
+      const enemy = pieceColor(move.piece) === 'w' ? 'b' : 'w';
+      const givesCheck = isKingInCheck(boardAfter, enemy);
+      const enemyMoves = generateLegalMovesForColor(boardAfter, enemy);
+      const suffix = givesCheck ? (enemyMoves.length === 0 ? '#' : '+') : '';
+
+      if (pType === 'p') {
+        const capPart = move.captured ? `${fromAlg[0]}x` : '';
+        const promoPart = move.promotion ? `=${move.promotion[1].toUpperCase()}` : '';
+        return `${capPart}${toAlg}${promoPart}${suffix}`;
+      }
+      const prefix = pType.toUpperCase();
+      const capPart = move.captured ? 'x' : '';
+      return `${prefix}${capPart}${toAlg}${suffix}`;
+    }
+
+    // =========================================================================
+    // 5. POSITION EVALUATION & MOVE CLASSIFICATION ENGINE
+    // =========================================================================
+    function getPositionalBonus(piece, r, c) {
+      const color = pieceColor(piece);
+      const type = pieceType(piece);
+      const rowIdx = color === 'w' ? r : 7 - r;
+      let val = 0;
+      if (type === 'p') val = PST_PAWN[rowIdx][c];
+      else if (type === 'n') val = PST_KNIGHT[rowIdx][c];
+      else if (type === 'b') val = PST_BISHOP[rowIdx][c];
+      else if (type === 'r') val = PST_ROOK[rowIdx][c];
+      else if (type === 'q') val = PST_QUEEN[rowIdx][c];
+      else if (type === 'k') val = PST_KING[rowIdx][c];
+      return color === 'w' ? val : -val;
+    }
+
+    // Positive = White advantage (centipawns), Negative = Black advantage
+    function evaluateBoardCp(board) {
+      let score = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (!p) continue;
+          const color = pieceColor(p);
+          const type = pieceType(p);
+          const mat = PIECE_VALUES[type] || 0;
+          const pst = getPositionalBonus(p, r, c);
+          score += color === 'w' ? mat + pst : -(mat + pst);
+        }
+      }
+      return score;
+    }
+
+    function minimaxEval(board, depth, alpha, beta, maximizingWhite) {
+      const sideToMove = maximizingWhite ? 'w' : 'b';
+      const legal = generateLegalMovesForColor(board, sideToMove);
+
+      if (legal.length === 0) {
+        if (isKingInCheck(board, sideToMove)) {
+          return maximizingWhite ? -99999 - depth * 100 : 99999 + depth * 100;
+        }
+        return 0; // Stalemate
+      }
+
+      if (depth === 0) {
+        return evaluateBoardCp(board);
+      }
+
+      // Order captures first for better pruning
+      legal.sort((a, b) => {
+        const va = a.captured ? PIECE_VALUES[pieceType(a.captured)] || 0 : 0;
+        const vb = b.captured ? PIECE_VALUES[pieceType(b.captured)] || 0 : 0;
+        return vb - va;
+      });
+
+      if (maximizingWhite) {
+        let maxEval = -Infinity;
+        for (const m of legal) {
+          const next = simulateMove(board, m);
+          const ev = minimaxEval(next, depth - 1, alpha, beta, false);
+          if (ev > maxEval) maxEval = ev;
+          if (ev > alpha) alpha = ev;
+          if (beta <= alpha) break;
+        }
+        return maxEval;
+      } else {
+        let minEval = Infinity;
+        for (const m of legal) {
+          const next = simulateMove(board, m);
+          const ev = minimaxEval(next, depth - 1, alpha, beta, true);
+          if (ev < minEval) minEval = ev;
+          if (ev < beta) beta = ev;
+          if (beta <= alpha) break;
+        }
+        return minEval;
+      }
+    }
+
+    function evaluatePlayedMove(boardBefore, move, boardAfter) {
+      const mover = pieceColor(move.piece);
+      const legalBefore = generateLegalMovesForColor(boardBefore, mover);
+
+      let bestMoverScore = mover === 'w' ? -Infinity : Infinity;
+      for (const candidate of legalBefore) {
+        const sim = simulateMove(boardBefore, candidate);
+        const ev = minimaxEval(sim, 1, -Infinity, Infinity, mover !== 'w');
+        if (mover === 'w') {
+          if (ev > bestMoverScore) bestMoverScore = ev;
+        } else {
+          if (ev < bestMoverScore) bestMoverScore = ev;
+        }
+      }
+
+      const playedScore = minimaxEval(boardAfter, 1, -Infinity, Infinity, mover !== 'w');
+      const cpLoss = mover === 'w'
+        ? Math.max(0, bestMoverScore - playedScore)
+        : Math.max(0, playedScore - bestMoverScore);
+
+      const newWhiteEval = evaluateBoardCp(boardAfter);
+
+      let classification = 'Good ✓';
+      let pillClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+
+      if (cpLoss <= 12 && move.captured && PIECE_VALUES[pieceType(move.captured)] >= 300) {
+        classification = 'Brilliant !!';
+        pillClass = 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+      } else if (cpLoss <= 15) {
+        classification = 'Best Move ★';
+        pillClass = 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/40';
+      } else if (cpLoss <= 55) {
+        classification = 'Good ✓';
+        pillClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else if (cpLoss <= 130) {
+        classification = 'Inaccuracy ?! ';
+        pillClass = 'bg-amber-500/20 text-amber-300 border border-amber-400/40';
+      } else if (cpLoss <= 280) {
+        classification = 'Mistake ?';
+        pillClass = 'bg-orange-500/20 text-orange-300 border border-orange-400/40';
+      } else {
+        classification = 'Blunder ??';
+        pillClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+
+      return {
+        classification,
+        pillClass,
+        cpLoss: Math.round(cpLoss),
+        newWhiteEval,
+      };
+    }
+
+    function updateEvalUI(whiteEvalCp) {
+      state.lastEvalCp = whiteEvalCp;
+      const pawns = whiteEvalCp / 100;
+      const sign = pawns > 0 ? '+' : '';
+      dom.evalSummaryText.textContent = `${sign}${pawns.toFixed(2)}`;
+      dom.evalSummaryText.className = pawns >= 0
+        ? 'font-mono text-emerald-300'
+        : 'font-mono text-rose-300';
+
+      // Sigmoid-like mapping from [-6.0, +6.0] pawns to [10%, 90%] white bar height
+      const clamped = Math.max(-600, Math.min(600, whiteEvalCp));
+      const whitePct = 50 + (clamped / 600) * 40;
+      const blackPct = 100 - whitePct;
+
+      dom.evalBarWhiteFill.style.height = `${whitePct.toFixed(1)}%`;
+      dom.evalBarBlackFill.style.height = `${blackPct.toFixed(1)}%`;
+    }
+
+    // =========================================================================
+    // 6. MATH & 3D GEOMETRY QUESTION GENERATORS
+    // =========================================================================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildNumericChoices(correctNum, decimals = 0, spread = 4) {
+      const fmt = (n) => (decimals === 0 ? `${Math.round(n)}` : Number(n).toFixed(decimals));
+      const correctStr = fmt(correctNum);
+      const set = new Set([correctStr]);
+      const step = decimals === 0 ? 1 : Math.pow(10, -decimals);
+
+      let guard = 0;
+      while (set.size < 4 && guard < 60) {
+        guard++;
+        const offset = randInt(-spread, spread);
+        if (offset === 0) continue;
+        const candidate = decimals === 0
+          ? correctNum + offset
+          : Number((correctNum + offset * step * randInt(1, 5)).toFixed(decimals));
+        set.add(fmt(candidate));
+      }
+
+      return {
+        choices: shuffleArray(Array.from(set)),
+        correctAnswer: correctStr,
+      };
+    }
+
+    function generateStandardMathQuestion(diff) {
+      if (diff === 'easy') {
+        const a = randInt(3, 12);
+        const b = randInt(3, 12);
+        const c = randInt(1, 15);
+        const ans = a * b + c;
+        const { choices, correctAnswer } = buildNumericChoices(ans, 0, 5);
+        return {
+          modeLabel: 'Easy • +100 pts',
+          points: 100,
+          seconds: 20,
+          question: `Calculate:\n${a} × ${b} + ${c} = ?`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: 'Multiply first, then add.',
+        };
+      }
+
+      if (diff === 'medium') {
+        const a = randInt(2, 6);
+        const x = randInt(2, 5);
+        const b = randInt(1, 10);
+        const d = randInt(1, 8);
+        const ans = a * x * x + b * x - d;
+        const { choices, correctAnswer } = buildNumericChoices(ans, 0, 7);
+        return {
+          modeLabel: 'Medium • +200 pts',
+          points: 200,
+          seconds: 25,
+          question: `Given f(x) = ${a}x² + ${b}x - ${d}, find f(${x}).`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: `Substitute x = ${x} carefully.`,
+        };
+      }
+
+      if (diff === 'hard') {
+        const a = randInt(2, 5);
+        const b = randInt(2, 6);
+        const c = randInt(2, 8);
+        const x = randInt(2, 4);
+        const ans = a * Math.pow(x, 3) - b * x * x + c * x + 5;
+        const { choices, correctAnswer } = buildNumericChoices(ans, 0, 10);
+        return {
+          modeLabel: 'Hard • +350 pts',
+          points: 350,
+          seconds: 30,
+          question: `Evaluate P(${x}) for:\nP(x) = ${a}x³ - ${b}x² + ${c}x + 5`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: `Compute x³ = ${Math.pow(x, 3)} and x² = ${x * x} first.`,
+        };
+      }
+
+      if (diff === 'extreme') {
+        const m = randInt(2, 6);
+        const n = randInt(2, 6);
+        const k = randInt(3, 7);
+        // Solve m*x + n = k*x - (n - m) -> (k - m)x = 2n ... or modular/quadratic expression
+        const x = randInt(2, 5);
+        const p = randInt(2, 5);
+        const q = randInt(1, 9);
+        const target = p * x * x + q * x;
+        const { choices, correctAnswer } = buildNumericChoices(target, 0, 12);
+        return {
+          modeLabel: 'Extreme • +500 pts',
+          points: 500,
+          seconds: 35,
+          question: `Find the value of ${p}x² + ${q}x when x = ${x} (with a +${m} - ${n} shift check).`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: `Plug in x = ${x} to get ${p}(${x})² + ${q}(${x}).`,
+        };
+      }
+
+      if (diff === 'super_extreme') {
+        // Definite integral of (3a x^2 + 2b x + c) from 0 to k
+        const a = randInt(1, 4);
+        const b = randInt(1, 4);
+        const c = randInt(1, 6);
+        const k = randInt(1, 3);
+        const ans = a * Math.pow(k, 3) + b * Math.pow(k, 2) + c * k;
+        const { choices, correctAnswer } = buildNumericChoices(ans, 0, 8);
+        return {
+          modeLabel: 'Super Extreme • +900 pts',
+          points: 900,
+          seconds: 45,
+          question: `Integrals & Harder Extreme:\nEvaluate ∫₀^${k} (${3 * a}x² + ${2 * b}x + ${c}) dx`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: `Antiderivative is ${a}x³ + ${b}x² + ${c}x.`,
+        };
+      }
+
+      if (diff === 'spatial') {
+        const geom = generateCheckmateGeometryQuestion();
+        const { choices, correctAnswer } = buildNumericChoices(
+          Number(geom.numericAnswer.toFixed(2)),
+          2,
+          4
+        );
+        return {
+          modeLabel: 'Spatial Geometry • +1200 pts',
+          points: 1200,
+          seconds: 120,
+          question: geom.question,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: geom.hint,
+        };
+      }
+
+      // HUST-er mode: 180s Giải tích Đại học (+1500 pts)
+      const variant = randInt(1, 3);
+      if (variant === 1) {
+        const m = randInt(1, 3);
+        const n = randInt(1, 3);
+        const p = randInt(1, 4);
+        const x0 = randInt(1, 2);
+        const y0 = randInt(1, 2);
+        const ans = 6 * m * x0 * x0 * y0 + 6 * n * x0 * y0 * y0 + 2 * p * y0;
+        const { choices, correctAnswer } = buildNumericChoices(ans, 0, 9);
+        return {
+          modeLabel: 'HUST-er • +1500 pts',
+          points: 1500,
+          seconds: 180,
+          question:
+            `[Giải tích Đại học] Cho hàm hai biến f(x, y) = ${m}x³y² + ${n}x²y³ + ${p}xy².\n` +
+            `Tính đạo hàm riêng hỗn hợp cấp hai f″_{xy}(${x0}, ${y0}).`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: 'Lấy đạo hàm theo x trước, sau đó đạo hàm kết quả theo y.',
+        };
+      } else if (variant === 2) {
+        const a = randInt(2, 6);
+        const r = randInt(3, 5);
+        const ans = Number((a / (r - 1)).toFixed(2));
+        const { choices, correctAnswer } = buildNumericChoices(ans, 2, 4);
+        return {
+          modeLabel: 'HUST-er • +1500 pts',
+          points: 1500,
+          seconds: 180,
+          question:
+            `[Giải tích Đại học] Tính tổng chuỗi hình học hội tụ:\n` +
+            `S = ∑_{k=1}^{∞} (${a} / ${r}^k)`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: 'Số hạng đầu u₁ = a/r, công bội q = 1/r, S = u₁ / (1 - q).',
+        };
+      } else {
+        const k = randInt(1, 3);
+        const ans = Number((k * (Math.E - 1)).toFixed(2));
+        const { choices, correctAnswer } = buildNumericChoices(ans, 2, 4);
+        return {
+          modeLabel: 'HUST-er • +1500 pts',
+          points: 1500,
+          seconds: 180,
+          question:
+            `[Giải tích Đại học] Tính tích phân xác định (làm tròn 2 chữ số thập phân):\n` +
+            `I = ∫₀¹ ${2 * k}x·e^(x²) dx`,
+          type: 'choice',
+          choices,
+          correctAnswer,
+          hint: 'Đặt u = x² ⇒ du = 2x dx.',
+        };
+      }
+    }
+
+    // 5-6x harder 3D spatial geometry problems in Vietnamese with decimal answers
+    function generateCheckmateGeometryQuestion() {
+      const kind = randInt(1, 3);
+      if (kind === 1) {
+        // Pyramid S.ABCD with square base side a, SA perp (ABCD), SA = h.
+        // Distance from A to (SCD): in right triangle SAD (SA = h, AD = a),
+        // altitude from A to SD is d = (h * a) / sqrt(h^2 + a^2).
+        const a = randInt(3, 7);
+        const h = randInt(4, 8);
+        const decimalAns = (h * a) / Math.sqrt(h * h + a * a);
+        return {
+          modeLabel: 'Checkmate 3D Geometry',
+          seconds: 180,
+          question:
+            `Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh a = ${a}, SA vuông góc với mặt phẳng (ABCD) và SA = ${h}.\n` +
+            `Tính khoảng cách từ điểm A đến mặt phẳng (SCD) (làm tròn đến 2 chữ số thập phân).`,
+          type: 'decimal',
+          numericAnswer: decimalAns,
+          tolerance: 0.05,
+          hint: 'Kẻ AH ⊥ SD tại H; chứng minh AH ⊥ (SCD).',
+        };
+      } else if (kind === 2) {
+        // Cube ABCD.A'B'C'D' with edge a.
+        // Distance between skew lines AC and B'D':
+        // AC lies in (ABCD), B'D' // BD // (ABCD), distance = edge a;
+        // Or distance between A'B and CD': in cube edge a, A'B = a*sqrt(2), distance = a * sqrt(3) / 2.
+        const a = randInt(2, 6);
+        const decimalAns = (a * Math.sqrt(3)) / 2;
+        return {
+          modeLabel: 'Checkmate 3D Geometry',
+          seconds: 180,
+          question:
+            `Cho hình lập phương ABCD.A′B′C′D′ có cạnh bằng a = ${a}.\n` +
+            `Tính khoảng cách giữa hai đường thẳng chéo nhau A′B và CD′ (làm tròn đến 2 chữ số thập phân).`,
+          type: 'decimal',
+          numericAnswer: decimalAns,
+          tolerance: 0.05,
+          hint: 'Đưa về khoảng cách từ một điểm thuộc đường này tới mặt phẳng chứa đường kia song song với nó.',
+        };
+      } else {
+        // Regular tetrahedron or right pyramid S.ABC with equilateral base edge a and lateral edge SA = SB = SC = b (b > a/sqrt(3))
+        const a = randInt(4, 7);
+        const b = randInt(6, 9);
+        const rCircum = a / Math.sqrt(3);
+        const height = Math.sqrt(Math.max(0.25, b * b - rCircum * rCircum));
+        const baseArea = (a * a * Math.sqrt(3)) / 4;
+        const volume = (1 / 3) * baseArea * height;
+        return {
+          modeLabel: 'Checkmate 3D Geometry',
+          seconds: 180,
+          question:
+            `Cho hình chóp tam giác S.ABC có đáy ABC là tam giác đều cạnh a = ${a}, và các cạnh bên SA = SB = SC = ${b}.\n` +
+            `Tính thể tích khối chóp S.ABC (làm tròn đến 2 chữ số thập phân).`,
+          type: 'decimal',
+          numericAnswer: volume,
+          tolerance: 0.06,
+          hint: 'Chân đường cao hạ từ S xuống (ABC) trùng với tâm đường tròn ngoại tiếp tam giác ABC.',
+        };
+      }
+    }
+
+    // =========================================================================
+    // 7. CLOCK & QUESTION MODAL MANAGEMENT
+    // =========================================================================
+    function formatClock(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const totalSec = state.matchMinutes * 60;
+      dom.whiteClockText.textContent = formatClock(state.whiteTime);
+      dom.blackClockText.textContent = formatClock(state.blackTime);
+
+      const wPct = Math.max(0, Math.min(100, (state.whiteTime / totalSec) * 100));
+      const bPct = Math.max(0, Math.min(100, (state.blackTime / totalSec) * 100));
+      dom.whiteClockBar.style.width = `${wPct}%`;
+      dom.blackClockBar.style.width = `${bPct}%`;
+
+      if (state.gameOver) {
+        dom.whiteClockStateBadge.textContent = 'Finished';
+        dom.blackClockStateBadge.textContent = 'Finished';
+        return;
+      }
+
+      if (!state.clockStarted) {
+        dom.whiteClockStateBadge.textContent = 'Starts on 1st turn';
+        dom.blackClockStateBadge.textContent = 'Starts on 1st turn';
+        return;
+      }
+
+      if (state.clockPausedForQuestion) {
+        dom.whiteClockStateBadge.textContent = 'Paused (Question)';
+        dom.blackClockStateBadge.textContent = 'Paused (Question)';
+        dom.whiteClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        dom.blackClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        return;
+      }
+
+      if (state.turn === 'w') {
+        dom.whiteClockStateBadge.textContent = 'Running';
+        dom.whiteClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        dom.blackClockStateBadge.textContent = 'Idle';
+        dom.blackClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
+      } else {
+        dom.blackClockStateBadge.textContent = 'Running';
+        dom.blackClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        dom.whiteClockStateBadge.textContent = 'Idle';
+        dom.whiteClockStateBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
+      }
+    }
+
+    function ensureMatchClockStarted() {
+      if (state.clockStarted || state.gameOver) return;
+      state.clockStarted = true;
+      if (state.matchIntervalId) clearInterval(state.matchIntervalId);
+
+      state.matchIntervalId = setInterval(() => {
+        if (state.gameOver || !state.clockStarted || state.clockPausedForQuestion) {
+          updateTimerUI();
+          return;
+        }
+        if (state.turn === 'w') {
+          state.whiteTime = Math.max(0, state.whiteTime - 1);
+          if (state.whiteTime <= 0) {
+            triggerGameOver('⏱️', 'Black Wins on Time', 'White ran out of match clock time.');
+          }
+        } else {
+          state.blackTime = Math.max(0, state.blackTime - 1);
+          if (state.blackTime <= 0) {
+            triggerGameOver('⏱️', 'White Wins on Time', 'Black ran out of match clock time.');
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+
+      updateTimerUI();
+    }
+
+    function clearQuestionTimer() {
+      if (state.questionTimerId) {
+        clearInterval(state.questionTimerId);
+        state.questionTimerId = null;
+      }
+    }
+
+    function closeQuestionModal() {
+      clearQuestionTimer();
+      state.clockPausedForQuestion = false;
+      state.pendingMove = null;
+      state.currentQuestion = null;
+      dom.mathModal.classList.add('hidden');
+      dom.mathModal.classList.remove('flex');
+      dom.mathFeedbackText.textContent = '';
+      dom.mathAnswerInput.value = '';
+      updateTimerUI();
+    }
+
+    function openQuestionModal(move, isCheckmateChallenge) {
+      // Clock starts on first turn and pauses while answering question
+      ensureMatchClockStarted();
+      state.clockPausedForQuestion = true;
+      updateTimerUI();
+
+      state.pendingMove = move;
+      const isHijackMove = Boolean(move.isHijack);
+      const escalatedOrder = ['easy', 'medium', 'hard', 'extreme', 'super_extreme', 'spatial', 'huster'];
+      const curIdx = escalatedOrder.indexOf(state.difficulty);
+      const effectiveDiff = isHijackMove
+        ? escalatedOrder[Math.min(escalatedOrder.length - 1, Math.max(0, curIdx) + 2)]
+        : state.difficulty;
+
+      const q = isCheckmateChallenge
+        ? { ...generateCheckmateGeometryQuestion(), seconds: move.isGeoStrike ? 120 : 180, points: move.isGeoStrike ? 1200 : 1500 }
+        : generateStandardMathQuestion(effectiveDiff);
+      if (isHijackMove) {
+        q.modeLabel = `3× Hijack (${q.modeLabel})`;
+        q.points = (q.points || 200) + 250;
+      }
+      state.currentQuestion = q;
+      state.questionSecondsLeft = q.seconds;
+
+      const fromAlg = coordsToAlg(move.from.r, move.from.c);
+      const toAlg = coordsToAlg(move.to.r, move.to.c);
+      dom.mathModeBadge.textContent = q.modeLabel;
+      dom.mathMovePreview.textContent = `Move: ${fromAlg} → ${toAlg}`;
+      dom.mathModalTitle.textContent = isCheckmateChallenge
+        ? 'Checkmate 3D Geometry Challenge'
+        : 'Solve to Unlock Move';
+      dom.mathQuestionText.textContent = q.question;
+      dom.mathHintText.textContent = q.hint || '';
+      dom.mathFeedbackText.textContent = '';
+      dom.questionTimerText.textContent = `${state.questionSecondsLeft}s`;
+
+      dom.mathChoicesGrid.innerHTML = '';
+      dom.mathAnswerInput.value = '';
+
+      if (q.type === 'decimal') {
+        dom.mathChoicesGrid.classList.add('hidden');
+        dom.mathTypedAnswerBox.classList.remove('hidden');
+      } else {
+        dom.mathTypedAnswerBox.classList.add('hidden');
+        dom.mathChoicesGrid.classList.remove('hidden');
+        q.choices.forEach((choiceStr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = choiceStr;
+          btn.className =
+            'px-4 py-3 rounded-xl bg-slate-800 hover:bg-indigo-600/80 border border-slate-700 hover:border-indigo-400 text-sm font-mono font-bold text-white transition cursor-pointer text-left';
+          btn.addEventListener('click', () => handleChoiceAnswer(choiceStr));
+          dom.mathChoicesGrid.appendChild(btn);
+        });
+      }
+
+      dom.mathModal.classList.remove('hidden');
+      dom.mathModal.classList.add('flex');
+
+      if (q.type === 'decimal') {
+        setTimeout(() => dom.mathAnswerInput.focus(), 50);
+      }
+
+      clearQuestionTimer();
+      state.questionTimerId = setInterval(() => {
+        state.questionSecondsLeft -= 1;
+        dom.questionTimerText.textContent = `${Math.max(0, state.questionSecondsLeft)}s`;
+        if (state.questionSecondsLeft <= 0) {
+          clearQuestionTimer();
+          handleQuestionFailed('Time is up! Move forfeited.');
+        }
+      }, 1000);
+    }
+
+    function handleQuestionSuccess() {
+      const move = state.pendingMove;
+      const earned = (state.currentQuestion && state.currentQuestion.points) || 0;
+      state.score += earned;
+      if (dom.scoreBadge) {
+        dom.scoreBadge.textContent = `Score: ${state.score} pts`;
+      }
+      if (move && move.isHijack && state.hijackChargesLeft > 0) {
+        state.hijackChargesLeft -= 1;
+      }
+      closeQuestionModal();
+      if (move) {
+        executeMoveOnBoard(move);
+      }
+    }
+
+    function handleQuestionFailed(reasonMsg) {
+      const failedMove = state.pendingMove;
+      closeQuestionModal();
+      if (!failedMove || state.gameOver) return;
+
+      const mover = pieceColor(failedMove.piece);
+      dom.mathFeedbackText.textContent = '';
+      dom.statusBanner.textContent = `${reasonMsg} Turn passes to ${mover === 'w' ? 'Black' : 'White'}.`;
+      state.turn = mover === 'w' ? 'b' : 'w';
+      state.selectedSquare = null;
+      state.legalMovesForSelected = [];
+      renderBoard();
+      updateTimerUI();
+      maybeTriggerAiTurn();
+    }
+
+    function handleChoiceAnswer(selectedChoice) {
+      const q = state.currentQuestion;
+      if (!q || q.type !== 'choice') return;
+      if (String(selectedChoice).trim() === String(q.correctAnswer).trim()) {
+        handleQuestionSuccess();
+      } else {
+        handleQuestionFailed(`Incorrect answer (${selectedChoice}). Move forfeited.`);
+      }
+    }
+
+    function handleTypedDecimalSubmit() {
+      const q = state.currentQuestion;
+      if (!q || q.type !== 'decimal') return;
+      const raw = dom.mathAnswerInput.value.trim().replace(',', '.');
+      const parsed = Number(raw);
+      if (raw === '' || Number.isNaN(parsed)) {
+        dom.mathFeedbackText.textContent = 'Vui lòng nhập một số hợp lệ.';
+        dom.mathFeedbackText.className = 'text-xs font-semibold text-rose-400';
+        return;
+      }
+      if (Math.abs(parsed - q.numericAnswer) <= q.tolerance) {
+        handleQuestionSuccess();
+      } else {
+        handleQuestionFailed(`Chưa chính xác (đáp án chuẩn ~ ${q.numericAnswer.toFixed(2)}). Mất lượt!`);
+      }
+    }
+
+    // =========================================================================
+    // 8. MOVE EXECUTION, AI & RENDERING
+    // =========================================================================
+    function triggerGameOver(icon, title, reason) {
+      if (state.gameOver) return;
+      state.gameOver = true;
+      closeQuestionModal();
+      if (state.matchIntervalId) clearInterval(state.matchIntervalId);
+      if (state.aiTimeoutId) clearTimeout(state.aiTimeoutId);
+      updateTimerUI();
+
+      dom.gameOverIcon.textContent = icon;
+      dom.gameOverTitle.textContent = title;
+      dom.gameOverReason.textContent = reason;
+      dom.gameOverModal.classList.remove('hidden');
+      dom.gameOverModal.classList.add('flex');
+    }
+
+    function executeMoveOnBoard(move) {
+      ensureMatchClockStarted();
+
+      const boardBefore = cloneBoard(state.board);
+      const boardAfter = simulateMove(boardBefore, move);
+      const san = formatMoveSan(boardBefore, move, boardAfter);
+      const evalInfo = evaluatePlayedMove(boardBefore, move, boardAfter);
+
+      if (move.captured) {
+        const mover = pieceColor(move.piece);
+        state.captured[mover].push(move.captured);
+      }
+
+      state.board = boardAfter;
+      state.lastMove = {
+        ...move,
+        san,
+        classification: evalInfo.classification,
+        cpLoss: evalInfo.cpLoss,
+      };
+      state.moveHistory.push({
+        number: Math.floor(state.moveHistory.length / 2) + 1,
+        color: pieceColor(move.piece),
+        san,
+        classification: evalInfo.classification,
+        cpLoss: evalInfo.cpLoss,
+      });
+
+      state.selectedSquare = null;
+      state.legalMovesForSelected = [];
+      state.turn = state.turn === 'w' ? 'b' : 'w';
+
+      updateEvalUI(evalInfo.newWhiteEval);
+      dom.lastMoveClassPill.textContent = evalInfo.classification;
+      dom.lastMoveClassPill.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${evalInfo.pillClass}`;
+      dom.lastMoveDetailText.textContent =
+        `${san} evaluated as ${evalInfo.classification} (loss: ${evalInfo.cpLoss} cp). ` +
+        `Position eval: ${(evalInfo.newWhiteEval / 100) >= 0 ? '+' : ''}${(evalInfo.newWhiteEval / 100).toFixed(2)}.`;
+
+      renderCapturedAndHistory();
+      renderBoard();
+      updateTimerUI();
+
+      // Check end-of-game conditions for next player
+      const nextLegal = generateLegalMovesForColor(state.board, state.turn);
+      const inCheck = isKingInCheck(state.board, state.turn);
+
+      if (nextLegal.length === 0) {
+        if (inCheck) {
+          const winner = state.turn === 'w' ? 'Black' : 'White';
+          triggerGameOver('🏆', `Checkmate — ${winner} Wins!`, `${san} delivers checkmate.`);
+        } else {
+          triggerGameOver('🤝', 'Draw by Stalemate', `${state.turn === 'w' ? 'White' : 'Black'} has no legal moves.`);
+        }
+        return;
+      }
+
+      dom.turnDot.className = state.turn === 'w'
+        ? 'w-3 h-3 rounded-full bg-white shrink-0'
+        : 'w-3 h-3 rounded-full bg-slate-950 border border-slate-400 shrink-0';
+      dom.statusBanner.textContent =
+        `${state.turn === 'w' ? 'White' : 'Black'} to move` +
+        (inCheck ? ' — CHECK!' : '');
+
+      maybeTriggerAiTurn();
+    }
+
+    function attemptPlayerMove(move) {
+      if (state.gameOver) return;
+      ensureMatchClockStarted();
+
+      const boardAfter = simulateMove(state.board, move);
+      const enemy = pieceColor(move.piece) === 'w' ? 'b' : 'w';
+      const givesCheck = isKingInCheck(boardAfter, enemy);
+      const enemyLegal = generateLegalMovesForColor(boardAfter, enemy);
+      const isCheckmateMove = (givesCheck && enemyLegal.length === 0) || Boolean(move.isGeoStrike);
+
+      // 1m and 3m clocks move immediately without questions (unless delivering checkmate or special mode)
+      const isBlitzNoQuestion =
+        (state.matchMinutes === 1 || state.matchMinutes === 3) &&
+        !isCheckmateMove &&
+        !move.isHijack &&
+        !move.isGeoStrike;
+
+      if (isBlitzNoQuestion) {
+        executeMoveOnBoard(move);
+      } else {
+        openQuestionModal(move, isCheckmateMove);
+      }
+    }
+
+    function chooseAiMove(board) {
+      const legal = generateLegalMovesForColor(board, 'b');
+      if (legal.length === 0) return null;
+
+      let bestMove = legal[0];
+      let bestScore = Infinity; // Black minimizes White-positive score
+
+      for (const m of legal) {
+        const next = simulateMove(board, m);
+        const score = minimaxEval(next, 2, -Infinity, Infinity, true) + (Math.random() * 14 - 7);
+        if (score < bestScore) {
+          bestScore = score;
+          bestMove = m;
+        }
+      }
+      return bestMove;
+    }
+
+    function maybeTriggerAiTurn() {
+      if (state.gameOver || state.gameMode !== 'ai' || state.turn !== 'b') return;
+      if (state.aiTimeoutId) clearTimeout(state.aiTimeoutId);
+
+      state.aiTimeoutId = setTimeout(() => {
+        if (state.gameOver || state.gameMode !== 'ai' || state.turn !== 'b') return;
+        const aiMove = chooseAiMove(state.board);
+        if (aiMove) {
+          executeMoveOnBoard(aiMove);
+        }
+      }, 360);
+    }
+
+    function renderCapturedAndHistory() {
+      dom.capturedByWhite.textContent = state.captured.w.length
+        ? state.captured.w.map((p) => PIECE_GLYPHS[p]).join(' ')
+        : '—';
+      dom.capturedByBlack.textContent = state.captured.b.length
+        ? state.captured.b.map((p) => PIECE_GLYPHS[p]).join(' ')
+        : '—';
+
+      dom.moveCountBadge.textContent = `${state.moveHistory.length} ${state.moveHistory.length === 1 ? 'move' : 'moves'}`;
+
+      if (state.moveHistory.length === 0) {
+        dom.moveHistoryList.innerHTML =
+          '<div class="text-slate-500 italic py-4 text-center">Moves and evaluations will appear here.</div>';
+        return;
+      }
+
+      dom.moveHistoryList.innerHTML = '';
+      for (let i = state.moveHistory.length - 1; i >= 0; i--) {
+        const item = state.moveHistory[i];
+        const row = document.createElement('div');
+        row.className =
+          'flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/75 border border-slate-800/70';
+        const sideLabel = item.color === 'w' ? 'W' : 'B';
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-slate-500">#${item.number}</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${sideLabel}</span>
+            <span class="font-mono font-bold text-white">${item.san}</span>
+          </div>
+          <span class="text-[11px] font-semibold text-indigo-300">${item.classification}</span>
+        `;
+        dom.moveHistoryList.appendChild(row);
+      }
+    }
+
+    function renderBoard() {
+      dom.chessboard.innerHTML = '';
+
+      const kingInCheckPos = isKingInCheck(state.board, state.turn)
+        ? findKing(state.board, state.turn)
+        : null;
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isLight = (r + c) % 2 === 0;
+          const square = document.createElement('button');
+          square.type = 'button';
+
+          let bgClass = isLight ? 'bg-amber-100/90 text-slate-900' : 'bg-emerald-700/90 text-slate-950';
+
+          const isSelected = state.selectedSquare && state.selectedSquare.r === r && state.selectedSquare.c === c;
+          const isLastMoveSq = state.lastMove && (
+            (state.lastMove.from.r === r && state.lastMove.from.c === c) ||
+            (state.lastMove.to.r === r && state.lastMove.to.c === c)
+          );
+          const legalTarget = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
+          const isCheckedKing = kingInCheckPos && kingInCheckPos.r === r && kingInCheckPos.c === c;
+
+          if (isCheckedKing) {
+            bgClass = 'bg-rose-500/90';
+          } else if (isSelected) {
+            bgClass = 'bg-indigo-400/90 ring-2 ring-inset ring-white';
+          } else if (isLastMoveSq) {
+            bgClass = isLight ? 'bg-yellow-200' : 'bg-lime-600/90';
+          }
+
+          square.className = `chess-square relative w-full h-full flex items-center justify-center cursor-pointer ${bgClass}`;
+
+          // Legal move indicator dot / ring
+          if (legalTarget) {
+            const dot = document.createElement('span');
+            if (legalTarget.captured) {
+              dot.className = 'absolute inset-1 rounded-full border-4 border-rose-500/75 pointer-events-none';
+            } else {
+              dot.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900/45 pointer-events-none';
+            }
+            square.appendChild(dot);
+          }
+
+          const piece = state.board[r][c];
+          if (piece) {
+            const glyph = document.createElement('span');
+            glyph.textContent = PIECE_GLYPHS[piece];
+            glyph.className =
+              pieceColor(piece) === 'w'
+                ? 'piece-glyph text-3xl sm:text-4xl md:text-5xl text-white select-none'
+                : 'piece-glyph text-3xl sm:text-4xl md:text-5xl text-slate-950 select-none';
+            square.appendChild(glyph);
+          }
+
+          square.addEventListener('click', () => handleSquareClick(r, c));
+          dom.chessboard.appendChild(square);
+        }
+      }
+    }
+
+    function handleSquareClick(r, c) {
+      if (state.gameOver) return;
+      if (state.gameMode === 'ai' && state.turn !== 'w') return;
+
+      ensureMatchClockStarted();
+
+      // If clicking one of the legal target squares for selected piece
+      const chosenMove = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
+      if (chosenMove) {
+        attemptPlayerMove(chosenMove);
+        return;
+      }
+
+      const clickedPiece = state.board[r][c];
+      if (clickedPiece) {
+        const isOwnPiece = pieceColor(clickedPiece) === state.turn;
+        const canHijackPiece = !isOwnPiece && state.hijackEnabled && state.hijackChargesLeft > 0;
+        if (isOwnPiece || canHijackPiece) {
+          state.selectedSquare = { r, c };
+          const baseMoves = generateLegalMovesForSquare(state.board, r, c);
+          const movesWithFlags = baseMoves.map((m) => ({
+            ...m,
+            isHijack: canHijackPiece,
+          }));
+
+          if (isOwnPiece && state.geoStrikeEnabled) {
+            const enemyKing = findKing(state.board, state.turn === 'w' ? 'b' : 'w');
+            if (enemyKing && !(enemyKing.r === r && enemyKing.c === c)) {
+              const alreadyTargetingKing = movesWithFlags.some(
+                (m) => m.to.r === enemyKing.r && m.to.c === enemyKing.c
+              );
+              if (!alreadyTargetingKing) {
+                movesWithFlags.push({
+                  from: { r, c },
+                  to: { r: enemyKing.r, c: enemyKing.c },
+                  piece: clickedPiece,
+                  captured: state.board[enemyKing.r][enemyKing.c] || null,
+                  promotion: null,
+                  isGeoStrike: true,
+                });
+              }
+            }
+          }
+
+          state.legalMovesForSelected = movesWithFlags;
+          renderBoard();
+          return;
+        }
+      }
+
+      state.selectedSquare = null;
+      state.legalMovesForSelected = [];
+      renderBoard();
+    }
+
+    // =========================================================================
+    // 9. SETTINGS & NEW GAME INITIALIZATION
+    // =========================================================================
+    function syncControlButtonsUI() {
+      dom.modeAiBtn.className = state.gameMode === 'ai'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+      dom.modePvpBtn.className = state.gameMode === 'pvp'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+
+      dom.whiteLabel.textContent = state.gameMode === 'ai' ? 'White (You)' : 'White (Player 1)';
+      dom.blackLabel.textContent = state.gameMode === 'ai' ? 'Black (AI Bot)' : 'Black (Player 2)';
+
+      const clockMap = {
+        1: dom.clock1Btn,
+        3: dom.clock3Btn,
+        10: dom.clock10Btn,
+        20: dom.clock20Btn,
+        30: dom.clock30Btn,
+      };
+      Object.entries(clockMap).forEach(([mins, btn]) => {
+        const active = Number(mins) === state.matchMinutes;
+        btn.className = active
+          ? 'clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold bg-indigo-600 text-white transition cursor-pointer'
+          : 'clock-btn px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      });
+
+      const diffMap = {
+        easy: dom.diffEasyBtn,
+        medium: dom.diffMediumBtn,
+        hard: dom.diffHardBtn,
+        extreme: dom.diffExtremeBtn,
+        super_extreme: dom.diffSuperExtremeBtn,
+        spatial: dom.diffSpatialBtn,
+        huster: dom.diffHusterBtn,
+      };
+      Object.entries(diffMap).forEach(([d, btn]) => {
+        if (!btn) return;
+        const active = d === state.difficulty;
+        if (d === 'huster') {
+          btn.className = active
+            ? 'diff-btn col-span-2 sm:col-span-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-500 text-slate-950 font-bold transition cursor-pointer'
+            : 'diff-btn col-span-2 sm:col-span-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 transition cursor-pointer';
+        } else {
+          btn.className = active
+            ? 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white transition cursor-pointer'
+            : 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        }
+      });
+    }
+
+    function startNewMatch() {
+      if (state.matchIntervalId) clearInterval(state.matchIntervalId);
+      if (state.aiTimeoutId) clearTimeout(state.aiTimeoutId);
+      closeQuestionModal();
+
+      dom.gameOverModal.classList.add('hidden');
+      dom.gameOverModal.classList.remove('flex');
+
+      state.board = createInitialBoard();
+      state.turn = 'w';
+      state.selectedSquare = null;
+      state.legalMovesForSelected = [];
+      state.lastMove = null;
+      state.captured = { w: [], b: [] };
+      state.moveHistory = [];
+      state.gameOver = false;
+      state.hijackChargesLeft = 3;
+      state.score = 0;
+      if (dom.scoreBadge) {
+        dom.scoreBadge.textContent = 'Score: 0 pts';
+      }
+      state.whiteTime = state.matchMinutes * 60;
+      state.blackTime = state.matchMinutes * 60;
+      state.clockStarted = false;
+      state.clockPausedForQuestion = false;
+
+      dom.turnDot.className = 'w-3 h-3 rounded-full bg-white shrink-0';
+      dom.statusBanner.textContent = 'White to move — clock starts on first turn.';
+      dom.lastMoveClassPill.textContent = 'No moves yet';
+      dom.lastMoveClassPill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
+      dom.lastMoveDetailText.textContent =
+        'Play a move to see centipawn evaluation, position advantage, and move quality classification.';
+
+      updateEvalUI(0);
+      syncControlButtonsUI();
+      renderCapturedAndHistory();
+      renderBoard();
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOTSTRAP
+    // =========================================================================
+    function attachEvents() {
+      dom.newGameBtn.addEventListener('click', startNewMatch);
+      dom.playAgainBtn.addEventListener('click', startNewMatch);
+
+      dom.modeAiBtn.addEventListener('click', () => {
+        state.gameMode = 'ai';
+        startNewMatch();
+      });
+      dom.modePvpBtn.addEventListener('click', () => {
+        state.gameMode = 'pvp';
+        startNewMatch();
+      });
+
+      dom.clock1Btn.addEventListener('click', () => { state.matchMinutes = 1; startNewMatch(); });
+      dom.clock3Btn.addEventListener('click', () => { state.matchMinutes = 3; startNewMatch(); });
+      dom.clock10Btn.addEventListener('click', () => { state.matchMinutes = 10; startNewMatch(); });
+      dom.clock20Btn.addEventListener('click', () => { state.matchMinutes = 20; startNewMatch(); });
+      dom.clock30Btn.addEventListener('click', () => { state.matchMinutes = 30; startNewMatch(); });
+
+      dom.diffEasyBtn.addEventListener('click', () => { state.difficulty = 'easy'; syncControlButtonsUI(); });
+      dom.diffMediumBtn.addEventListener('click', () => { state.difficulty = 'medium'; syncControlButtonsUI(); });
+      dom.diffHardBtn.addEventListener('click', () => { state.difficulty = 'hard'; syncControlButtonsUI(); });
+      dom.diffExtremeBtn.addEventListener('click', () => { state.difficulty = 'extreme'; syncControlButtonsUI(); });
+      dom.diffSuperExtremeBtn.addEventListener('click', () => { state.difficulty = 'super_extreme'; syncControlButtonsUI(); });
+      dom.diffSpatialBtn.addEventListener('click', () => { state.difficulty = 'spatial'; syncControlButtonsUI(); });
+      dom.diffHusterBtn.addEventListener('click', () => { state.difficulty = 'huster'; syncControlButtonsUI(); });
+
+      dom.hijackModeToggle.addEventListener('change', (e) => {
+        state.hijackEnabled = Boolean(e.target.checked);
+        state.selectedSquare = null;
+        state.legalMovesForSelected = [];
+        renderBoard();
+      });
+
+      dom.geoStrikeModeToggle.addEventListener('change', (e) => {
+        state.geoStrikeEnabled = Boolean(e.target.checked);
+        state.selectedSquare = null;
+        state.legalMovesForSelected = [];
+        renderBoard();
+      });
+
+      dom.submitTypedAnswerBtn.addEventListener('click', handleTypedDecimalSubmit);
+      dom.mathAnswerInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleTypedDecimalSubmit();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        attachEvents();
+        startNewMatch();
+      } catch (err) {
+        console.error('Failed to initialize Maths Chess:', err);
+        dom.statusBanner.textContent = 'Error initializing game. Check console for details.';
+      }
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
