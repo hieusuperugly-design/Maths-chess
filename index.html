@@ -2586,11 +2586,70 @@
     });
   </script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+    // PWA: đăng ký service worker + báo khi có bản mới
+    (function () {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
+
+      var baseline = null, shown = false;
+
+      function hash(str) {
+        var h = 5381;
+        for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+        return String(h);
+      }
+
+      function fetchHash() {
+        return fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : null; })
+          .then(function (t) { return t ? hash(t) : null; })
+          .catch(function () { return null; });
+      }
+
+      function showBanner() {
+        if (shown) return;
+        shown = true;
+        var bar = document.createElement('div');
+        bar.setAttribute('role', 'status');
+        bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#1c1917;color:#fffbeb;border:1px solid #fbbf24;box-shadow:0 8px 30px rgba(0,0,0,.5);font:600 14px Inter,system-ui,sans-serif;';
+        var msg = document.createElement('span');
+        msg.textContent = 'Có bản cập nhật mới của Maths Chess';
+        var btns = document.createElement('span');
+        btns.style.cssText = 'display:flex;gap:8px;flex-shrink:0;';
+        var later = document.createElement('button');
+        later.textContent = 'Để sau';
+        later.style.cssText = 'background:transparent;color:#fde68a;border:0;padding:8px 6px;font:inherit;cursor:pointer;';
+        later.onclick = function () { bar.remove(); };
+        var go = document.createElement('button');
+        go.textContent = 'Tải lại';
+        go.style.cssText = 'background:#fbbf24;color:#1c1917;border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;';
+        go.onclick = function () { location.reload(); };
+        btns.appendChild(later); btns.appendChild(go);
+        bar.appendChild(msg); bar.appendChild(btns);
+        document.body.appendChild(bar);
+      }
+
+      function check() {
+        if (shown || baseline === null) return;
+        fetchHash().then(function (h) {
+          if (h && h !== baseline) showBanner();
+        });
+      }
+
+      window.addEventListener('load', function () {
+        fetchHash().then(function (h) { baseline = h; });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') check();
+        });
+        window.addEventListener('online', check);
+        setInterval(check, 5 * 60 * 1000);
       });
-    }
+
+      window.__checkForUpdate = check; // dùng để kiểm thử
+    })();
   </script>
 </body>
 </html>
