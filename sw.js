@@ -1,4 +1,4 @@
-const CACHE = 'maths-chess-v4';
+const CACHE = 'maths-chess-v7';
 const LOCAL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const REMOTE = [
   'https://cdn.tailwindcss.com',
