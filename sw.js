@@ -1,6 +1,5 @@
-const CACHE = 'maths-chess-v2';
+const CACHE = 'maths-chess-v4';
 const LOCAL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
-// Thư viện ngoài cần có để giao diện hoạt động khi offline
 const REMOTE = [
   'https://cdn.tailwindcss.com',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap',
@@ -9,8 +8,7 @@ const REMOTE = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then(async (c) => {
-      await c.addAll(LOCAL);
-      // Tải trước từng file ngoài (no-cors); lỗi một file không làm hỏng cả quá trình cài
+      await c.addAll(LOCAL.map((u) => new Request(u, { cache: 'reload' })));
       await Promise.all(
         REMOTE.map((url) =>
           fetch(new Request(url, { mode: 'no-cors' }))
@@ -33,6 +31,25 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const sameOrigin = new URL(req.url).origin === self.location.origin;
+
+  // Trang game: ưu tiên mạng để luôn có bản mới nhất, mất mạng thì dùng bản đã lưu
+  if (req.mode === 'navigate' || (sameOrigin && /\.(html|webmanifest|js)$/.test(new URL(req.url).pathname))) {
+    e.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req.mode === 'navigate' ? './index.html' : req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Thư viện ngoài, icon: dùng bản đã lưu trước
   e.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req)
@@ -43,7 +60,7 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
+        .catch(() => hit || Response.error());
       return hit || net;
     })
   );
