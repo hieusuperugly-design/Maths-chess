@@ -388,11 +388,11 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: 9 Board Themes & Piece Skins -->
+    <!-- SLIDE 3: 14 Board Themes & Piece Skins -->
     <section id="themesSlide" aria-label="Themes and Skins" class="hidden bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-5 shadow-xl">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80">
         <div>
-          <h2 id="themesTitle" class="text-base sm:text-lg font-extrabold text-white">Themes &amp; Skins (9 Presets)</h2>
+          <h2 id="themesTitle" class="text-base sm:text-lg font-extrabold text-white">Themes &amp; Skins (14 Presets)</h2>
           <p id="themesDesc" class="text-xs text-slate-400">Choose a board color theme and piece skin style — applies immediately on the board.</p>
         </div>
         <button
@@ -404,7 +404,7 @@
         </button>
       </div>
 
-      <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="themesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
     <!-- SLIDE 1: Main Arena (Evaluation Bar + Chessboard + Clocks & Analysis) -->
@@ -791,6 +791,71 @@
         bFill: '#18181b',
         bStroke: '#f4f4f5',
       },
+      {
+        id: 'sakura-blossom',
+        name: { en: 'Sakura Blossom', ru: 'Цветущая сакура', vi: 'Hoa Anh Đào', ja: '桜ブロッサム' },
+        tag: 'Sakura',
+        lightSq: '#fdf2f8',
+        darkSq: '#db2777',
+        lastLight: '#fbcfe8',
+        lastDark: '#be185d',
+        wFill: '#ffffff',
+        wStroke: '#831843',
+        bFill: '#500724',
+        bStroke: '#f9a8d4',
+      },
+      {
+        id: 'arctic-glacier',
+        name: { en: 'Arctic Glacier', ru: 'Арктический ледник', vi: 'Băng Hà Bắc Cực' },
+        tag: 'Glacier',
+        lightSq: '#ecfeff',
+        darkSq: '#0e7490',
+        lastLight: '#a5f3fc',
+        lastDark: '#155e75',
+        wFill: '#ffffff',
+        wStroke: '#164e63',
+        bFill: '#083344',
+        bStroke: '#67e8f9',
+      },
+      {
+        id: 'golden-pharaoh',
+        name: { en: 'Golden Pharaoh', ru: 'Золотой фараон', vi: 'Hoàng Kim Pharaoh', ar: 'الفرعون الذهبي' },
+        tag: 'Pharaoh',
+        lightSq: '#fef9c3',
+        darkSq: '#854d0e',
+        lastLight: '#fde047',
+        lastDark: '#ca8a04',
+        wFill: '#fffbeb',
+        wStroke: '#422006',
+        bFill: '#1c1917',
+        bStroke: '#facc15',
+      },
+      {
+        id: 'jade-bamboo',
+        name: { en: 'Jade Bamboo', ru: 'Нефритовый бамбук', vi: 'Trúc Ngọc Bích', nom: '竹玉碧' },
+        tag: 'Jade',
+        lightSq: '#ecfdf5',
+        darkSq: '#047857',
+        lastLight: '#a7f3d0',
+        lastDark: '#059669',
+        wFill: '#ffffff',
+        wStroke: '#064e3b',
+        bFill: '#022c22',
+        bStroke: '#6ee7b7',
+      },
+      {
+        id: 'midnight-aurora',
+        name: { en: 'Midnight Aurora', ru: 'Полуночное сияние', vi: 'Cực Quang Đêm' },
+        tag: 'Aurora',
+        lightSq: '#e2e8f0',
+        darkSq: '#1e1b4b',
+        lastLight: '#c7d2fe',
+        lastDark: '#4338ca',
+        wFill: '#f8fafc',
+        wStroke: '#1e1b4b',
+        bFill: '#0f172a',
+        bStroke: '#38bdf8',
+      },
     ];
 
     function getActiveTheme() {
@@ -931,10 +996,10 @@
         lastMoveEvalHeader: 'Last Move Evaluation',
         capturedHeader: 'Captured Pieces',
         whiteCapturedLabel: 'White captured:',
-        blackCapturedLabel: 'Black captured:',
-        moveLogHeader: 'Move Log',
-        themesTitle: 'Themes & Skins (9 Presets)',
+        themesTitle: 'Themes & Skins (14 Presets)',
         themesDesc: 'Choose a board color theme and piece skin style — applies immediately on the board.',
+        activeThemeStatus: '✓ Active',
+        tapToApplyStatus: 'Tap to apply',
         answerTimerLabel: 'Question Answer Timer',
         answerTimerDesc: 'Turn off to answer math & geometry questions without countdown pressure.',
         answerTimerOn: 'Answer Timer: ON',
@@ -986,10 +1051,10 @@
         lastMoveEvalHeader: 'Оценка последнего хода',
         capturedHeader: 'Взятые фигуры',
         whiteCapturedLabel: 'Взято белыми:',
-        blackCapturedLabel: 'Взято чёрными:',
-        moveLogHeader: 'Журнал ходов',
-        themesTitle: 'Темы и скины (9 наборов)',
+        themesTitle: 'Темы и скины (14 наборов)',
         themesDesc: 'Выберите тему доски и стиль фигур — применяется сразу на доске.',
+        activeThemeStatus: '✓ Активна',
+        tapToApplyStatus: 'Нажмите, чтобы применить',
         answerTimerLabel: 'Таймер ответа на вопрос',
         answerTimerDesc: 'Отключите, чтобы решать задачи без обратного отсчёта времени.',
         answerTimerOn: 'Таймер ответа: ВКЛ',
@@ -1041,10 +1106,10 @@
         lastMoveEvalHeader: 'Đánh Giá Nước Đi Gần Nhất',
         capturedHeader: 'Quân Đã Ăn',
         whiteCapturedLabel: 'Trắng ăn:',
-        blackCapturedLabel: 'Đen ăn:',
-        moveLogHeader: 'Lịch Sử Nước Đi',
-        themesTitle: 'Chủ Đề & Giao Diện (9 Bộ Mẫu)',
+        themesTitle: 'Chủ Đề & Giao Diện (14 Bộ Mẫu)',
         themesDesc: 'Chọn màu bàn cờ và kiểu quân cờ — cập nhật ngay lập tức trên bàn cờ.',
+        activeThemeStatus: '✓ Đang dùng',
+        tapToApplyStatus: 'Chạm để áp dụng',
         answerTimerLabel: 'Đồng Hồ Trả Lời Câu Hỏi',
         answerTimerDesc: 'Tắt để giải bài toán và hình học không bị giới hạn thời gian đếm ngược.',
         answerTimerOn: 'Đếm giờ câu hỏi: BẬT',
@@ -1096,10 +1161,10 @@
         lastMoveEvalHeader: '評𠫾𪜴',
         capturedHeader: '軍𦖑𠼦',
         whiteCapturedLabel: '𤽸𠼦:',
-        blackCapturedLabel: '𤌀𠼦:',
-        moveLogHeader: '𠛳𠫾',
-        themesTitle: '主題吧 giao diện',
+        themesTitle: '主題吧 giao diện (14 Bộ)',
         themesDesc: '選色盤棋吧式軍棋。',
+        activeThemeStatus: '✓ 正用',
+        tapToApplyStatus: '觸𣦰用',
         answerTimerLabel: '銅湖答句問',
         answerTimerDesc: '𦓡𣦰解算𣦰被限時間。',
         answerTimerOn: '銅湖: 𢵰',
@@ -1151,10 +1216,10 @@
         lastMoveEvalHeader: 'Letzter Zug',
         capturedHeader: 'Geschlagene Figuren',
         whiteCapturedLabel: 'Weiß geschlagen:',
-        blackCapturedLabel: 'Schwarz geschlagen:',
-        moveLogHeader: 'Zugliste',
-        themesTitle: 'Themes & Skins (9 Vorlagen)',
+        themesTitle: 'Themes & Skins (14 Vorlagen)',
         themesDesc: 'Wähle Brettfarben und Figuren-Stil.',
+        activeThemeStatus: '✓ Aktiv',
+        tapToApplyStatus: 'Tippen zum Anwenden',
         answerTimerLabel: 'Fragen-Timer',
         answerTimerDesc: 'Deaktivieren, um ohne Countdown zu antworten.',
         answerTimerOn: 'Fragen-Timer: AN',
@@ -1206,10 +1271,10 @@
         lastMoveEvalHeader: '直前の手評価',
         capturedHeader: '取った駒',
         whiteCapturedLabel: '白が取った駒:',
-        blackCapturedLabel: '黒が取った駒:',
-        moveLogHeader: '棋譜ログ',
-        themesTitle: 'テーマと駒スキン (9種)',
+        themesTitle: 'テーマと駒スキン (14種)',
         themesDesc: '盤面カラーと駒スタイルを選択します。',
+        activeThemeStatus: '✓ 使用中',
+        tapToApplyStatus: 'タップして適用',
         answerTimerLabel: '問題タイマー',
         answerTimerDesc: 'オフにすると制限時間なしで解答できます。',
         answerTimerOn: '問題タイマー: オン',
@@ -1261,10 +1326,10 @@
         lastMoveEvalHeader: 'पिछली चाल का मूल्यांकन',
         capturedHeader: 'लिए गए मोहरे',
         whiteCapturedLabel: 'सफ़ेद ने लिए:',
-        blackCapturedLabel: 'काले ने लिए:',
-        moveLogHeader: 'चाल इतिहास',
-        themesTitle: 'थीम और स्किन (9 विकल्प)',
+        themesTitle: 'थीम और स्किन (14 विकल्प)',
         themesDesc: 'बिसात का रंग और मोहरों की शैली चुनें।',
+        activeThemeStatus: '✓ सक्रिय',
+        tapToApplyStatus: 'लागू करने के लिए टैप करें',
         answerTimerLabel: 'प्रश्न टाइमर',
         answerTimerDesc: 'बिना उलटी गिनती के उत्तर देने के लिए बंद करें।',
         answerTimerOn: 'प्रश्न टाइमर: चालू',
@@ -1316,10 +1381,10 @@
         lastMoveEvalHeader: 'ประเมินตาเดินล่าสุด',
         capturedHeader: 'หมากที่กินได้',
         whiteCapturedLabel: 'ขาวกินได้:',
-        blackCapturedLabel: 'ดำกินได้:',
-        moveLogHeader: 'บันทึกการเดิน',
-        themesTitle: 'ธีมและสกิน (9 แบบ)',
+        themesTitle: 'ธีมและสกิน (14 แบบ)',
         themesDesc: 'เลือกสีกระดานและรูปแบบตัวหมาก',
+        activeThemeStatus: '✓ ใช้งานอยู่',
+        tapToApplyStatus: 'แตะเพื่อใช้งาน',
         answerTimerLabel: 'ตัวจับเวลาคำถาม',
         answerTimerDesc: 'ปิดเพื่อตอบคำถามโดยไม่จำกัดเวลานับถอยหลัง',
         answerTimerOn: 'ตัวจับเวลา: เปิด',
@@ -1371,10 +1436,10 @@
         lastMoveEvalHeader: 'تقييم آخر نقلة',
         capturedHeader: 'القطع المأسورة',
         whiteCapturedLabel: 'أسر الأبيض:',
-        blackCapturedLabel: 'أسر الأسود:',
-        moveLogHeader: 'سجل النقلات',
-        themesTitle: 'السمات والمظاهر (9 أنماط)',
+        themesTitle: 'السمات والمظاهر (14 نمطًا)',
         themesDesc: 'اختر لون الرقعة وشكل القطع.',
+        activeThemeStatus: '✓ نشط',
+        tapToApplyStatus: 'انقر للتطبيق',
         answerTimerLabel: 'مؤقت السؤال',
         answerTimerDesc: 'أوقفه للإجابة دون ضغط العد التنازلي.',
         answerTimerOn: 'مؤقت السؤال: تشغيل',
@@ -2235,30 +2300,7 @@
       }
 
       if (tier === 'huster') {
-        const n = randInt(2, 5);
-        const ans = n * n;
-        const prompt =
-          lang === 'vi'
-            ? `Giới hạn lim (x → 0) [ (1 - cos(${n}x)) / (x² / 2) ] được xét trong Giải tích I (HUST). Giá trị giới hạn bằng bao nhiêu?`
-            : lang === 'ru'
-            ? `Вычислите предел lim (x → 0) [ (1 - cos(${n}x)) / (x² / 2) ]. Чему он равен?`
-            : `Evaluate the limit lim (x → 0) [ (1 - cos(${n}x)) / (x² / 2) ]. What is its value?`;
-        const hint =
-          lang === 'vi'
-            ? `Dùng tương đương 1 - cos(u) ~ u²/2 khi u → 0 với u = ${n}x.`
-            : lang === 'ru'
-            ? `Используйте эквивалентность 1 - cos(u) ~ u²/2 при u → 0, где u = ${n}x.`
-            : `Use 1 - cos(u) ~ u²/2 as u → 0 with u = ${n}x.`;
-        return {
-          type: 'choice',
-          tierLabel: 'HUST-er',
-          seconds: 180,
-          points: 1500,
-          prompt,
-          choices: buildNumericChoices(ans, 1),
-          correctChoice: String(ans),
-          hint,
-        };
+        return generateHusterCalculusQuestion();
       }
 
       // Default: Medium
@@ -2291,60 +2333,828 @@
       };
     }
 
-    function localizeQuestionPack(q) {
+    function buildTextChoices(correctStr, distractors) {
+      const set = new Set([String(correctStr)]);
+      for (const d of shuffleArray(distractors)) {
+        if (set.size >= 3) break;
+        if (String(d) !== String(correctStr)) set.add(String(d));
+      }
+      return shuffleArray(Array.from(set));
+    }
+
+    function buildNumericThreeChoices(correctVal, step = 1) {
+      const set = new Set([String(correctVal)]);
+      const offsets = [-3, -2, -1, 1, 2, 3, 4, -4];
+      for (const off of shuffleArray(offsets)) {
+        if (set.size >= 3) break;
+        const cand = Number((correctVal + off * step).toFixed(2));
+        if (cand !== correctVal) set.add(String(cand));
+      }
+      return shuffleArray(Array.from(set));
+    }
+
+    function generateHusterCalculusQuestion() {
       const lang = state.lang;
-      if (!q || lang === 'en' || lang === 'vi' || lang === 'ru') return q;
-      const prefixMap = {
-        nom: '算',
-        de: 'Aufgabe',
-        ja: '問題',
-        hi: 'प्रश्न',
-        th: 'โจทย์',
-        ar: 'مسألة',
-      };
-      const tag = prefixMap[lang] || 'Math';
+      const topic = randInt(1, 16);
+
+      const L = (map) => map[lang] || map.en;
+
+      // 1. GT1: Limits & Asymptotic Equivalents
+      if (topic === 1) {
+        const n = randInt(2, 6);
+        const m = randInt(1, 4);
+        const ans = n * n * m;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT1 Limits',
+            vi: 'HUST-er • GT1 Giới hạn',
+            ru: 'HUST-er • Пределы',
+            nom: 'HUST-er • 界限',
+            de: 'HUST-er • Grenzwerte',
+            ja: 'HUST-er • 極限',
+            hi: 'HUST-er • सीमा',
+            th: 'HUST-er • ลิมิต',
+            ar: 'HUST-er • النهايات',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Evaluate lim (x → 0) [ (1 - cos(${n}x)) · ${m} / (x² / 2) ].`,
+            vi: `Tính giới hạn I = lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ].`,
+            ru: `Вычислите предел lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ].`,
+            nom: `算界限 I = lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ]。`,
+            de: `Berechnen Sie lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ].`,
+            ja: `極限 lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ] を求めよ。`,
+            hi: `सीमा lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ] का मान ज्ञात करें।`,
+            th: `จงหาค่าลิมิต lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ]`,
+            ar: `احسب النهاية lim (x → 0) [ ${m}(1 - cos(${n}x)) / (x² / 2) ].`,
+          }),
+          choices: buildNumericThreeChoices(ans, 2),
+          correctChoice: String(ans),
+          hint: L({
+            en: `Use 1 - cos(u) ~ u²/2 as u → 0 with u = ${n}x.`,
+            vi: `Dùng VCB tương đương 1 - cos(${n}x) ~ (${n}x)² / 2 khi x → 0.`,
+            ru: `Используйте 1 - cos(${n}x) ~ (${n}x)² / 2 при x → 0.`,
+            nom: `用 1 - cos(${n}x) ~ (${n}x)² / 2 當 x → 0。`,
+            de: `Verwenden Sie 1 - cos(${n}x) ~ (${n}x)² / 2 für x → 0.`,
+            ja: `x → 0 のとき 1 - cos(${n}x) ~ (${n}x)² / 2 を用いる。`,
+            hi: `x → 0 पर 1 - cos(${n}x) ~ (${n}x)² / 2 का प्रयोग करें।`,
+            th: `ใช้ 1 - cos(${n}x) ~ (${n}x)² / 2 เมื่อ x → 0`,
+            ar: `استخدم 1 - cos(${n}x) ~ (${n}x)² / 2 عندما x → 0.`,
+          }),
+        };
+      }
+
+      // 2. GT1: Maclaurin Expansion Coefficient
+      if (topic === 2) {
+        const a = randInt(2, 4);
+        const ans = a * a * a; // coeff of x^3 / 3! in e^(ax) is a^3
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT1 Maclaurin',
+            vi: 'HUST-er • GT1 Khai triển Maclaurin',
+            ru: 'HUST-er • Маклорен',
+            nom: 'HUST-er • 展開 Maclaurin',
+            de: 'HUST-er • Maclaurin',
+            ja: 'HUST-er • マクローリン展開',
+            hi: 'HUST-er • मैकलॉरिन',
+            th: 'HUST-er • แมคคลอริน',
+            ar: 'HUST-er • ماكلورين',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `In the Maclaurin expansion of f(x) = e^(${a}x), what is the value of f'''(0)?`,
+            vi: `Trong khai triển Maclaurin của hàm số f(x) = e^(${a}x), giá trị đạo hàm cấp 3 tại gốc f'''(0) bằng bao nhiêu?`,
+            ru: `В разложении Маклорена функции f(x) = e^(${a}x) чему равна третья производная f'''(0)?`,
+            nom: `在展開 Maclaurin 函數 f(x) = e^(${a}x)，値 f'''(0) 等包饒？`,
+            de: `Wie groß ist f'''(0) in der Maclaurin-Reihe von f(x) = e^(${a}x)?`,
+            ja: `f(x) = e^(${a}x) のマクローリン展開における f'''(0) の値は？`,
+            hi: `f(x) = e^(${a}x) के मैकलॉरिन प्रसार में f'''(0) का मान क्या है?`,
+            th: `ในการกระจายแมคคลอรินของ f(x) = e^(${a}x) ค่า f'''(0) เท่ากับเท่าใด`,
+            ar: `في مفكوك ماكلورين للدالة f(x) = e^(${a}x)، ما قيمة f'''(0)؟`,
+          }),
+          choices: buildNumericThreeChoices(ans, 4),
+          correctChoice: String(ans),
+          hint: L({
+            en: `f^(n)(x) = ${a}ⁿ · e^(${a}x), so f'''(0) = ${a}³.`,
+            vi: `Đạo hàm cấp n: f^(n)(x) = ${a}ⁿ·e^(${a}x) ⇒ f'''(0) = ${a}³.`,
+            ru: `f^(n)(x) = ${a}ⁿ·e^(${a}x), следовательно f'''(0) = ${a}³.`,
+            nom: `f^(n)(x) = ${a}ⁿ·e^(${a}x) ⇒ f'''(0) = ${a}³。`,
+            de: `f^(n)(x) = ${a}ⁿ·e^(${a}x), also f'''(0) = ${a}³.`,
+            ja: `f^(n)(x) = ${a}ⁿ·e^(${a}x) より f'''(0) = ${a}³。`,
+            hi: `f^(n)(x) = ${a}ⁿ·e^(${a}x), अतः f'''(0) = ${a}³.`,
+            th: `f^(n)(x) = ${a}ⁿ·e^(${a}x) ดังนั้น f'''(0) = ${a}³`,
+            ar: `f^(n)(x) = ${a}ⁿ·e^(${a}x)، إذن f'''(0) = ${a}³.`,
+          }),
+        };
+      }
+
+      // 3. GT1: Higher-Order Derivative (Leibniz Formula)
+      if (topic === 3) {
+        const n = randInt(5, 10);
+        const k = randInt(2, 4);
+        const ans = n * k; // d^n/dx^n (x * e^(kx)) at x=0 is n * k^(n-1)? Wait: (x e^(kx))^(n) = x k^n e^(kx) + n k^(n-1) e^(kx); at x=0 -> n * k^(n-1). Let's set k=1 or ask coeff!
+        const c = randInt(2, 6);
+        const val = n * c; // d^n/dx^n (c * x * e^x) at x = 0 equals c * n
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT1 Leibniz',
+            vi: 'HUST-er • GT1 Công thức Leibniz',
+            ru: 'HUST-er • Формула Лейбница',
+            nom: 'HUST-er • 公式 Leibniz',
+            de: 'HUST-er • Leibniz-Regel',
+            ja: 'HUST-er • ライプニッツの公式',
+            hi: 'HUST-er • लाइबनिज़ सूत्र',
+            th: 'HUST-er • สูตรไลบ์นิซ',
+            ar: 'HUST-er • صيغة لايبنتس',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Using Leibniz's rule, find the ${n}-th derivative y^(${n})(0) of y(x) = ${c}x · eˣ at x = 0.`,
+            vi: `Áp dụng công thức Leibniz, tính đạo hàm cấp ${n} tại x = 0 của hàm số y(x) = ${c}x · eˣ.`,
+            ru: `По формуле Лейбница найдите производную ${n}-го порядка y^(${n})(0) для y(x) = ${c}x · eˣ.`,
+            nom: `用公式 Leibniz，算道函級 ${n} 在 x = 0 𧵑 y(x) = ${c}x · eˣ。`,
+            de: `Berechnen Sie mit der Leibniz-Regel y^(${n})(0) für y(x) = ${c}x · eˣ.`,
+            ja: `ライプニッツの公式を用いて y(x) = ${c}x · eˣ の ${n} 階微分 y^(${n})(0) を求めよ。`,
+            hi: `लाइबनिज़ नियम से y(x) = ${c}x · eˣ का ${n}-वाँ अवकलज y^(${n})(0) ज्ञात करें।`,
+            th: `ใช้สูตรของไลบ์นิซ หาอนุพันธ์อันดับที่ ${n} ที่ x = 0 ของ y(x) = ${c}x · eˣ`,
+            ar: `باستخدام قاعدة لايبنتس، أوجد المشتقة من الرتبة ${n} عند x = 0 للدالة y(x) = ${c}x · eˣ.`,
+          }),
+          choices: buildNumericThreeChoices(val, c),
+          correctChoice: String(val),
+          hint: L({
+            en: `(x·eˣ)^(${n}) = x·eˣ + ${n}·eˣ; evaluate at x = 0 and multiply by ${c}.`,
+            vi: `(x·eˣ)^(${n}) = C(${n},0)x·eˣ + C(${n},1)·1·eˣ = (x + ${n})eˣ.`,
+            ru: `(x·eˣ)^(${n}) = (x + ${n})eˣ; подставьте x = 0.`,
+            nom: `(x·eˣ)^(${n}) = (x + ${n})eˣ；代 x = 0。`,
+            de: `(x·eˣ)^(${n}) = (x + ${n})eˣ; setzen Sie x = 0 ein.`,
+            ja: `(x·eˣ)^(${n}) = (x + ${n})eˣ に x = 0 を代入する。`,
+            hi: `(x·eˣ)^(${n}) = (x + ${n})eˣ; x = 0 रखें।`,
+            th: `(x·eˣ)^(${n}) = (x + ${n})eˣ แทนค่า x = 0`,
+            ar: `(x·eˣ)^(${n}) = (x + ${n})eˣ؛ عوّض x = 0.`,
+          }),
+        };
+      }
+
+      // 4. GT1: Improper Integral Type 1
+      if (topic === 4) {
+        const k = randInt(2, 8);
+        const ans = k; // ∫_0^∞ k e^(-x) dx = k
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT1 Improper Integral',
+            vi: 'HUST-er • GT1 Tích phân suy rộng',
+            ru: 'HUST-er • Несобственный интеграл',
+            nom: 'HUST-er • 積分衰廣',
+            de: 'HUST-er • Uneigentliches Integral',
+            ja: 'HUST-er • 広義積分',
+            hi: 'HUST-er • अनुचित समाकल',
+            th: 'HUST-er • ปริพันธ์ไม่ตรงแบบ',
+            ar: 'HUST-er • التكامل المعتل',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Evaluate the improper integral I = ∫₀^(+∞) ${k}·e^(-x) dx.`,
+            vi: `Tính giá trị tích phân suy rộng loại 1: I = ∫₀^(+∞) ${k}·e^(-x) dx.`,
+            ru: `Вычислите несобственный интеграл I = ∫₀^(+∞) ${k}·e^(-x) dx.`,
+            nom: `算積分衰廣類 1：I = ∫₀^(+∞) ${k}·e^(-x) dx。`,
+            de: `Berechnen Sie das uneigentliche Integral I = ∫₀^(+∞) ${k}·e^(-x) dx.`,
+            ja: `広義積分 I = ∫₀^(+∞) ${k}·e^(-x) dx の値を求めよ。`,
+            hi: `अनुचित समाकल I = ∫₀^(+∞) ${k}·e^(-x) dx का मान ज्ञात करें।`,
+            th: `จงหาค่าปริพันธ์ไม่ตรงแบบ I = ∫₀^(+∞) ${k}·e^(-x) dx`,
+            ar: `احسب التكامل المعتل I = ∫₀^(+∞) ${k}·e^(-x) dx.`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = 0 - (-${k}) = ${k}.`,
+            vi: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = 0 - (-${k}) = ${k}.`,
+            ru: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}.`,
+            nom: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}。`,
+            de: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}.`,
+            ja: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}。`,
+            hi: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}.`,
+            th: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}`,
+            ar: `lim (b → +∞) [ -${k}e^(-x) ]₀ᵇ = ${k}.`,
+          }),
+        };
+      }
+
+      // 5. GT2: Partial Derivatives & Total Differential
+      if (topic === 5) {
+        const a = randInt(2, 4);
+        const b = randInt(2, 5);
+        // z = a x^2 y + b y^2; dz at (1, 1) with dx = 1, dy = 1 -> z_x(1,1)=2a, z_y(1,1)=a+2b -> sum = 3a + 2b
+        const ans = 3 * a + 2 * b;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Total Differential',
+            vi: 'HUST-er • GT2 Vi phân toàn phần',
+            ru: 'HUST-er • Полный дифференциал',
+            nom: 'HUST-er • 微分全份',
+            de: 'HUST-er • Totales Differential',
+            ja: 'HUST-er • 全微分',
+            hi: 'HUST-er • कुल अवकलज',
+            th: 'HUST-er • อนุพันธ์ย่อยและผลต่างรวม',
+            ar: 'HUST-er • التفاضل الكلي',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Given z(x, y) = ${a}x²y + ${b}y², find z'ₓ(1, 1) + z'ᵧ(1, 1).`,
+            vi: `Cho hàm hai biến z(x, y) = ${a}x²y + ${b}y². Tính tổng các đạo hàm riêng z'ₓ(1, 1) + z'ᵧ(1, 1).`,
+            ru: `Дана функция z(x, y) = ${a}x²y + ${b}y². Найдите z'ₓ(1, 1) + z'ᵧ(1, 1).`,
+            nom: `朱函數𠄩變 z(x, y) = ${a}x²y + ${b}y²。算總道函私 z'ₓ(1, 1) + z'ᵧ(1, 1)。`,
+            de: `Gegeben sei z(x, y) = ${a}x²y + ${b}y². Berechnen Sie z'ₓ(1, 1) + z'ᵧ(1, 1).`,
+            ja: `2変数関数 z(x, y) = ${a}x²y + ${b}y² について z'ₓ(1, 1) + z'ᵧ(1, 1) を求めよ。`,
+            hi: `z(x, y) = ${a}x²y + ${b}y² के लिए z'ₓ(1, 1) + z'ᵧ(1, 1) ज्ञात करें।`,
+            th: `กำหนด z(x, y) = ${a}x²y + ${b}y² จงหา z'ₓ(1, 1) + z'ᵧ(1, 1)`,
+            ar: `لتكن z(x, y) = ${a}x²y + ${b}y². أوجد z'ₓ(1, 1) + z'ᵧ(1, 1).`,
+          }),
+          choices: buildNumericThreeChoices(ans, 2),
+          correctChoice: String(ans),
+          hint: L({
+            en: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y; substitute (1, 1).`,
+            vi: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y; thay x = 1, y = 1.`,
+            ru: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y; подставьте (1, 1).`,
+            nom: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y；代 (1, 1)。`,
+            de: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y; (1, 1) einsetzen.`,
+            ja: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y に (1, 1) を代入。`,
+            hi: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y; (1, 1) रखें।`,
+            th: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y แทนค่า (1, 1)`,
+            ar: `z'ₓ = ${2 * a}xy, z'ᵧ = ${a}x² + ${2 * b}y؛ عوّض (1, 1).`,
+          }),
+        };
+      }
+
+      // 6. GT2: Constrained Extrema (Lagrange Multipliers)
+      if (topic === 6) {
+        const s = randInt(2, 6) * 2; // x + y = s, maximize f(x,y) = xy -> (s/2)^2
+        const ans = (s / 2) * (s / 2);
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Lagrange Extrema',
+            vi: 'HUST-er • GT2 Cực trị có điều kiện',
+            ru: 'HUST-er • Условный экстремум',
+            nom: 'HUST-er • 極值有條件',
+            de: 'HUST-er • Lagrange-Extrema',
+            ja: 'HUST-er • 条件付き極値',
+            hi: 'HUST-er • लाग्रांज चरम मान',
+            th: 'HUST-er • ค่าสุดขีดแบบมีเงื่อนไข',
+            ar: 'HUST-er • القيم القصوى المقيدة',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Using Lagrange multipliers, find the maximum value of f(x, y) = xy subject to x + y = ${s}.`,
+            vi: `Tìm giá trị cực đại có điều kiện của hàm f(x, y) = xy với điều kiện ràng buộc x + y = ${s}.`,
+            ru: `Методом Лагранжа найдите условный максимум f(x, y) = xy при условии x + y = ${s}.`,
+            nom: `尋極大有條件𧵑 f(x, y) = xy 𠇍條件 x + y = ${s}。`,
+            de: `Bestimmen Sie mit Lagrange das Maximum von f(x, y) = xy unter x + y = ${s}.`,
+            ja: `ラグランジュの未定乗数法により、条件 x + y = ${s} の下で f(x, y) = xy の最大値を求めよ。`,
+            hi: `लाग्रांज गुणक से x + y = ${s} के अधीन f(x, y) = xy का अधिकतम मान ज्ञात करें।`,
+            th: `จงหาค่าสูงสุดของ f(x, y) = xy ภายใต้เงื่อนไข x + y = ${s}`,
+            ar: `أوجد القيمة العظمى للدالة f(x, y) = xy بشرط x + y = ${s}.`,
+          }),
+          choices: buildNumericThreeChoices(ans, 3),
+          correctChoice: String(ans),
+          hint: L({
+            en: `L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}.`,
+            vi: `Hàm Lagrange L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}.`,
+            ru: `L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}.`,
+            nom: `L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}。`,
+            de: `L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}.`,
+            ja: `L = xy + λ(x + y - ${s}) より x = y = ${s / 2}。`,
+            hi: `L = xy + λ(x + y - ${s}) ⇒ x = y = ${s / 2}.`,
+            th: `L = xy + λ(x + y - ${s}) จะได้ x = y = ${s / 2}`,
+            ar: `L = xy + λ(x + y - ${s}) إذن x = y = ${s / 2}.`,
+          }),
+        };
+      }
+
+      // 7. GT2: Double Integral in Polar Coordinates
+      if (topic === 7) {
+        const R = randInt(2, 4); // ∬_{x^2+y^2 <= R^2} (x^2 + y^2) dx dy = 2π * R^4 / 4 = (R^4 / 2) π
+        const coeff = (R * R * R * R) / 2;
+        const ans = `${coeff}π`;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Double Integral',
+            vi: 'HUST-er • GT2 Tích phân bội 2',
+            ru: 'HUST-er • Двойной интеграл',
+            nom: 'HUST-er • 積分倍 2',
+            de: 'HUST-er • Doppelintegral',
+            ja: 'HUST-er • 重積分',
+            hi: 'HUST-er • द्वि-समाकल',
+            th: 'HUST-er • ปริพันธ์สองชั้น',
+            ar: 'HUST-er • التكامل الثنائي',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Evaluate the double integral I = ∬_D (x² + y²) dx dy over the disk D: x² + y² ≤ ${R * R}.`,
+            vi: `Tính tích phân bội hai I = ∬_D (x² + y²) dx dy trên miền hình tròn D: x² + y² ≤ ${R * R}.`,
+            ru: `Вычислите двойной интеграл I = ∬_D (x² + y²) dx dy по кругу D: x² + y² ≤ ${R * R}.`,
+            nom: `算積分倍𠄩 I = ∬_D (x² + y²) dx dy 𨕭圓 D: x² + y² ≤ ${R * R}。`,
+            de: `Berechnen Sie das Doppelintegral I = ∬_D (x² + y²) dx dy auf D: x² + y² ≤ ${R * R}.`,
+            ja: `円板 D: x² + y² ≤ ${R * R} 上の重積分 I = ∬_D (x² + y²) dx dy を求めよ。`,
+            hi: `वृत्त D: x² + y² ≤ ${R * R} पर द्वि-समाकल I = ∬_D (x² + y²) dx dy ज्ञात करें।`,
+            th: `จงหาค่าปริพันธ์สองชั้น I = ∬_D (x² + y²) dx dy บน D: x² + y² ≤ ${R * R}`,
+            ar: `احسب التكامل الثنائي I = ∬_D (x² + y²) dx dy على القرص D: x² + y² ≤ ${R * R}.`,
+          }),
+          choices: buildTextChoices(ans, [`${coeff * 2}π`, `${R * R}π`, `${coeff + 4}π`]),
+          correctChoice: ans,
+          hint: L({
+            en: `In polar coordinates: ∫₀^(2π) dφ ∫₀^${R} r² · r dr = 2π · (${R}⁴ / 4).`,
+            vi: `Đổi sang tọa độ cực: I = ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4).`,
+            ru: `В полярных координатах: ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4).`,
+            nom: `換坐度極：∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4)。`,
+            de: `In Polarkoordinaten: ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4).`,
+            ja: `極座標変換により ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4)。`,
+            hi: `ध्रुवीय निर्देशांक में: ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4).`,
+            th: `ใช้พิกัดเชิงขั้ว ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4)`,
+            ar: `بالإحداثيات القطبية: ∫₀^(2π) dφ ∫₀^${R} r³ dr = 2π · (${R}⁴ / 4).`,
+          }),
+        };
+      }
+
+      // 8. GT2: Triple Integral in Spherical Coordinates
+      if (topic === 8) {
+        const R = randInt(2, 3); // ∭_{x^2+y^2+z^2 <= R^2} dV = 4/3 π R^3; multiply by 3 -> 4 R^3 π
+        const coeff = 4 * R * R * R;
+        const ans = `${coeff}π`;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Triple Integral',
+            vi: 'HUST-er • GT2 Tích phân bội 3',
+            ru: 'HUST-er • Тройной интеграл',
+            nom: 'HUST-er • 積分倍 3',
+            de: 'HUST-er • Dreifachintegral',
+            ja: 'HUST-er • 三重積分',
+            hi: 'HUST-er • त्रि-समाकल',
+            th: 'HUST-er • ปริพันธ์สามชั้น',
+            ar: 'HUST-er • التكامل الثلاثي',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Evaluate the triple integral I = ∭_Ω 3 dx dy dz over the ball Ω: x² + y² + z² ≤ ${R * R}.`,
+            vi: `Tính tích phân bội ba I = ∭_Ω 3 dx dy dz trên hình cầu Ω: x² + y² + z² ≤ ${R * R}.`,
+            ru: `Вычислите тройной интеграл I = ∭_Ω 3 dx dy dz по шару Ω: x² + y² + z² ≤ ${R * R}.`,
+            nom: `算積分倍𠀧 I = ∭_Ω 3 dx dy dz 𨕭球 Ω: x² + y² + z² ≤ ${R * R}。`,
+            de: `Berechnen Sie I = ∭_Ω 3 dx dy dz über der Kugel Ω: x² + y² + z² ≤ ${R * R}.`,
+            ja: `球 Ω: x² + y² + z² ≤ ${R * R} 上の三重積分 I = ∭_Ω 3 dx dy dz を求めよ。`,
+            hi: `गोले Ω: x² + y² + z² ≤ ${R * R} पर त्रि-समाकल I = ∭_Ω 3 dx dy dz ज्ञात करें।`,
+            th: `จงหาค่าปริพันธ์สามชั้น I = ∭_Ω 3 dx dy dz บนทรงกลม Ω: x² + y² + z² ≤ ${R * R}`,
+            ar: `احسب التكامل الثلاثي I = ∭_Ω 3 dx dy dz على الكرة Ω: x² + y² + z² ≤ ${R * R}.`,
+          }),
+          choices: buildTextChoices(ans, [`${3 * R * R}π`, `${coeff + 8}π`, `${2 * R * R * R}π`]),
+          correctChoice: ans,
+          hint: L({
+            en: `Volume of ball is (4/3)πR³, so 3 · V(Ω) = 4π·${R}³.`,
+            vi: `Thể tích khối cầu V(Ω) = (4/3)πR³ ⇒ I = 3·V(Ω) = 4π·${R}³.`,
+            ru: `Объём шара V(Ω) = (4/3)πR³ ⇒ 3·V(Ω) = 4π·${R}³.`,
+            nom: `體積球 V(Ω) = (4/3)πR³ ⇒ 3·V(Ω) = 4π·${R}³。`,
+            de: `Kugelvolumen V(Ω) = (4/3)πR³ ⇒ 3·V(Ω) = 4π·${R}³.`,
+            ja: `球の体積は (4/3)πR³ なので 3·V(Ω) = 4π·${R}³。`,
+            hi: `गोले का आयतन (4/3)πR³ है, अतः 3·V(Ω) = 4π·${R}³.`,
+            th: `ปริมาตรทรงกลมคือ (4/3)πR³ ดังนั้น 3·V(Ω) = 4π·${R}³`,
+            ar: `حجم الكرة هو (4/3)πR³، إذن 3·V(Ω) = 4π·${R}³.`,
+          }),
+        };
+      }
+
+      // 9. GT2: Line Integral Type 2 & Green's Theorem
+      if (topic === 9) {
+        const a = randInt(2, 5);
+        const R = randInt(2, 3);
+        // ∮_C (-y dx + a x dy) positively oriented around x^2+y^2 = R^2 -> ∬ (a - (-1)) dA = (a+1) π R^2
+        const coeff = (a + 1) * R * R;
+        const ans = `${coeff}π`;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: "HUST-er • GT2 Green's Theorem",
+            vi: 'HUST-er • GT2 Công thức Green',
+            ru: 'HUST-er • Формула Грина',
+            nom: 'HUST-er • 公式 Green',
+            de: 'HUST-er • Satz von Green',
+            ja: 'HUST-er • グリーンの定理',
+            hi: 'HUST-er • ग्रीन प्रमेय',
+            th: 'HUST-er • ทฤษฎีบทของกรีน',
+            ar: 'HUST-er • مبرهنة غرين',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `By Green's theorem, evaluate ∮_C (-y dx + ${a}x dy) positively oriented around C: x² + y² = ${R * R}.`,
+            vi: `Áp dụng công thức Green, tính tích phân đường loại 2: I = ∮_C (-y dx + ${a}x dy) dọc đường tròn C: x² + y² = ${R * R} theo chiều dương.`,
+            ru: `По формуле Грина вычислите ∮_C (-y dx + ${a}x dy) по окружности C: x² + y² = ${R * R} в положительном направлении.`,
+            nom: `用公式 Green，算積分唐類 2：∮_C (-y dx + ${a}x dy) 沿圓 C: x² + y² = ${R * R}。`,
+            de: `Berechnen Sie mit dem Satz von Green ∮_C (-y dx + ${a}x dy) entlang C: x² + y² = ${R * R}.`,
+            ja: `グリーンの定理により、正の向きの円 C: x² + y² = ${R * R} 上の線積分 ∮_C (-y dx + ${a}x dy) を求めよ。`,
+            hi: `ग्रीन प्रमेय से C: x² + y² = ${R * R} पर ∮_C (-y dx + ${a}x dy) का मान ज्ञात करें।`,
+            th: `ใช้ทฤษฎีบทของกรีน หาค่า ∮_C (-y dx + ${a}x dy) รอบวงกลม C: x² + y² = ${R * R}`,
+            ar: `باستخدام مبرهنة غرين، احسب ∮_C (-y dx + ${a}x dy) حول الدائرة C: x² + y² = ${R * R}.`,
+          }),
+          choices: buildTextChoices(ans, [`${a * R * R}π`, `${(a - 1) * R * R}π`, `${coeff + 3}π`]),
+          correctChoice: ans,
+          hint: L({
+            en: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1}; multiply by disk area π·${R}².`,
+            vi: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1}, nhân với diện tích hình tròn π·${R}².`,
+            ru: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1}, умножьте на площадь круга π·${R}².`,
+            nom: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1}，乘面積圓 π·${R}²。`,
+            de: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1}, mal Kreisfläche π·${R}².`,
+            ja: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1} に円の面積 π·${R}² を掛ける。`,
+            hi: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1} को वृत्त के क्षेत्रफल π·${R}² से गुणा करें।`,
+            th: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1} คูณพื้นที่วงกลม π·${R}²`,
+            ar: `∂Q/∂x - ∂P/∂y = ${a} - (-1) = ${a + 1} مضروبًا في مساحة القرص π·${R}².`,
+          }),
+        };
+      }
+
+      // 10. GT2: Surface Integral Type 2 (Gauss-Ostrogradsky Divergence Theorem)
+      if (topic === 10) {
+        const a = randInt(1, 3);
+        const b = randInt(2, 4);
+        const c = randInt(1, 3);
+        // F = (ax, by, cz) over unit cube [0,1]^3 -> div F = a + b + c, volume = 1
+        const ans = a + b + c;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Gauss-Ostrogradsky',
+            vi: 'HUST-er • GT2 Gauss-Ostrogradsky',
+            ru: 'HUST-er • Гаусс-Остроградский',
+            nom: 'HUST-er • Gauss-Ostrogradsky',
+            de: 'HUST-er • Gauß-Ostrogradski',
+            ja: 'HUST-er • ガウスの発散定理',
+            hi: 'HUST-er • गॉस-ऑस्ट्रोग्रैडस्की',
+            th: 'HUST-er • เกาส์-ออสโตรกราดสกี',
+            ar: 'HUST-er • غاوس-أوستروغرادسكي',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `By Gauss-Ostrogradsky's theorem, find the outward flux ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) across the unit cube S = ∂([0,1]³).`,
+            vi: `Áp dụng công thức Gauss-Ostrogradsky, tính thông lượng ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) hướng ra ngoài mặt biên hình lập phương đơn vị [0,1]³.`,
+            ru: `По формуле Гаусса-Остроградского найдите поток ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) через границу единичного куба [0,1]³.`,
+            nom: `用公式 Gauss-Ostrogradsky，算通量 ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) 過立方單位 [0,1]³。`,
+            de: `Berechnen Sie mit Gauß-Ostrogradski den Fluss ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) über [0,1]³.`,
+            ja: `ガウスの発散定理により、単位立方体 [0,1]³ の表面を通る外向き流束 ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) を求めよ。`,
+            hi: `गॉस-ऑस्ट्रोग्रैडस्की प्रमेय से इकाई घन [0,1]³ के पार ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) का प्रवाह ज्ञात करें।`,
+            th: `ใช้ทฤษฎีบทเกาส์-ออสโตรกราดสกี หาฟลักซ์ ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) ผ่านลูกบาศก์หนึ่งหน่วย [0,1]³`,
+            ar: `بمبرهنة غاوس-أوستروغرادسكي، أوجد التدفق الخارجي ∬_S (${a}x dy dz + ${b}y dz dx + ${c}z dx dy) عبر المكعب الوحدوي [0,1]³.`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `div F = ∂P/∂x + ∂Q/∂y + ∂R/∂z = ${a} + ${b} + ${c}; cube volume = 1.`,
+            vi: `div F = ${a} + ${b} + ${c} = ${ans}; thể tích khối lập phương đơn vị bằng 1.`,
+            ru: `div F = ${a} + ${b} + ${c} = ${ans}; объём куба равен 1.`,
+            nom: `div F = ${a} + ${b} + ${c} = ${ans}；體積立方單位等 1。`,
+            de: `div F = ${a} + ${b} + ${c} = ${ans}; Würfelvolumen = 1.`,
+            ja: `div F = ${a} + ${b} + ${c} = ${ans}、立方体の体積は 1。`,
+            hi: `div F = ${a} + ${b} + ${c} = ${ans}; घन का आयतन 1 है।`,
+            th: `div F = ${a} + ${b} + ${c} = ${ans} และปริมาตรลูกบาศก์เท่ากับ 1`,
+            ar: `div F = ${a} + ${b} + ${c} = ${ans}؛ حجم المكعب يساوي 1.`,
+          }),
+        };
+      }
+
+      // 11. GT2: Vector Field Potential / curl (rot F)
+      if (topic === 11) {
+        const k = randInt(2, 7);
+        const ans = k; // For F = (2xy + z, x^2 + kz, x + ky) to be conservative (rot F = 0), ∂R/∂y = k = ∂Q/∂z
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT2 Vector Calculus',
+            vi: 'HUST-er • GT2 Trường vectơ (rot F)',
+            ru: 'HUST-er • Векторное поле (rot F)',
+            nom: 'HUST-er • 場 vectơ (rot F)',
+            de: 'HUST-er • Vektoranalysis (rot F)',
+            ja: 'HUST-er • ベクトル解析 (rot F)',
+            hi: 'HUST-er • सदिश कलन (rot F)',
+            th: 'HUST-er • แคลคูลัสเวกเตอร์ (rot F)',
+            ar: 'HUST-er • حساب المتجهات (rot F)',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Find m so that the vector field F = (2xy + z, x² + mz, x + ${k}y) is conservative (rot F = 0).`,
+            vi: `Tìm tham số m để trường vectơ F = (2xy + z, x² + mz, x + ${k}y) là trường thế (rot F = 0).`,
+            ru: `Найдите m, при котором векторное поле F = (2xy + z, x² + mz, x + ${k}y) потенциально (rot F = 0).`,
+            nom: `尋參數 m 𣦰場 vectơ F = (2xy + z, x² + mz, x + ${k}y) 𪜀場勢 (rot F = 0)。`,
+            de: `Bestimmen Sie m, sodass F = (2xy + z, x² + mz, x + ${k}y) wirbelfrei ist (rot F = 0).`,
+            ja: `ベクトル場 F = (2xy + z, x² + mz, x + ${k}y) が保存場 (rot F = 0) となる定数 m を求めよ。`,
+            hi: `m ज्ञात करें ताकि सदिश क्षेत्र F = (2xy + z, x² + mz, x + ${k}y) संरक्षी (rot F = 0) हो।`,
+            th: `จงหาค่า m ที่ทำให้สนามเวกเตอร์ F = (2xy + z, x² + mz, x + ${k}y) เป็นสนามอนุรักษ์ (rot F = 0)`,
+            ar: `أوجد m بحيث يكون الحقل المتجهي F = (2xy + z, x² + mz, x + ${k}y) محافظًا (rot F = 0).`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `rot F = 0 requires ∂R/∂y = ∂Q/∂z ⇒ ${k} = m.`,
+            vi: `Điều kiện rot F = 0 ⇔ ∂R/∂y = ∂Q/∂z ⇔ ${k} = m.`,
+            ru: `rot F = 0 ⇔ ∂R/∂y = ∂Q/∂z ⇔ ${k} = m.`,
+            nom: `rot F = 0 ⇔ ∂R/∂y = ∂Q/∂z ⇔ ${k} = m。`,
+            de: `rot F = 0 erfordert ∂R/∂y = ∂Q/∂z ⇒ ${k} = m.`,
+            ja: `rot F = 0 より ∂R/∂y = ∂Q/∂z すなわち ${k} = m。`,
+            hi: `rot F = 0 के लिए ∂R/∂y = ∂Q/∂z ⇒ ${k} = m.`,
+            th: `rot F = 0 ต้องได้ ∂R/∂y = ∂Q/∂z นั่นคือ ${k} = m`,
+            ar: `rot F = 0 يتطلب ∂R/∂y = ∂Q/∂z إذن ${k} = m.`,
+          }),
+        };
+      }
+
+      // 12. GT3: Infinite Series & Power Series Radius of Convergence
+      if (topic === 12) {
+        const r = randInt(2, 9); // ∑ (x^n / r^n) -> radius R = r
+        const ans = r;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT3 Power Series',
+            vi: 'HUST-er • GT3 Chuỗi lũy thừa',
+            ru: 'HUST-er • Степенной ряд',
+            nom: 'HUST-er • 串累承',
+            de: 'HUST-er • Potenzreihe',
+            ja: 'HUST-er • べき級数',
+            hi: 'HUST-er • घात श्रेणी',
+            th: 'HUST-er • อนุกรมกำลัง',
+            ar: 'HUST-er • متسلسلة القوى',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Find the radius of convergence R of the power series ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ].`,
+            vi: `Tìm bán kính hội tụ R của chuỗi lũy thừa ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ].`,
+            ru: `Найдите радиус сходимости R степенного ряда ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ].`,
+            nom: `尋半徑會聚 R 𧵑串累承 ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ]。`,
+            de: `Bestimmen Sie den Konvergenzradius R von ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ].`,
+            ja: `べき級数 ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ] の収束半径 R を求めよ。`,
+            hi: `घात श्रेणी ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ] की अभिसरण त्रिज्या R ज्ञात करें।`,
+            th: `จงหารัศมีการลู่เข้า R ของอนุกรมกำลัง ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ]`,
+            ar: `أوجد نصف قطر التقارب R لمتسلسلة القوى ∑_(n=1)^∞ [ (n + 1) · xⁿ / ${r}ⁿ ].`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `By Cauchy-Hadamard / D'Alembert: R = lim |aₙ / aₙ₊₁| = ${r}.`,
+            vi: `Theo tiêu chuẩn D'Alembert: R = lim |aₙ / aₙ₊₁| = ${r}.`,
+            ru: `По признаку Даламбера: R = lim |aₙ / aₙ₊₁| = ${r}.`,
+            nom: `Theo 標準 D'Alembert: R = lim |aₙ / aₙ₊₁| = ${r}。`,
+            de: `Nach D'Alembert: R = lim |aₙ / aₙ₊₁| = ${r}.`,
+            ja: `ダランベールの判定法より R = lim |aₙ / aₙ₊₁| = ${r}。`,
+            hi: `डी'अलम्बर्ट नियम से R = lim |aₙ / aₙ₊₁| = ${r}.`,
+            th: `จากเกณฑ์ของดาล็องแบร์ R = lim |aₙ / aₙ₊₁| = ${r}`,
+            ar: `باختبار دالمبير: R = lim |aₙ / aₙ₊₁| = ${r}.`,
+          }),
+        };
+      }
+
+      // 13. GT3: Series Convergence Criteria (p-series / Leibniz)
+      if (topic === 13) {
+        const k = randInt(2, 6);
+        // ∑ 1 / n^(p/k) converges iff p > k -> smallest integer p is k + 1
+        const ans = k + 1;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT3 Series Convergence',
+            vi: 'HUST-er • GT3 Sự hội tụ của chuỗi',
+            ru: 'HUST-er • Сходимость рядов',
+            nom: 'HUST-er • 會聚串數',
+            de: 'HUST-er • Reihenkonvergenz',
+            ja: 'HUST-er • 級数の収束',
+            hi: 'HUST-er • श्रेणी अभिसरण',
+            th: 'HUST-er • การลู่เข้าของอนุกรม',
+            ar: 'HUST-er • تقارب المتسلسلات',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Find the smallest positive integer p such that the Riemann series ∑_(n=1)^∞ (1 / n^(p/${k})) converges.`,
+            vi: `Tìm số nguyên dương p nhỏ nhất để chuỗi số dương ∑_(n=1)^∞ (1 / n^(p/${k})) hội tụ.`,
+            ru: `Найдите наименьшее натуральное p, при котором ряд ∑_(n=1)^∞ (1 / n^(p/${k})) сходится.`,
+            nom: `尋數原陽 p 𡮈一𣦰串數 ∑_(n=1)^∞ (1 / n^(p/${k})) 會聚。`,
+            de: `Finden Sie die kleinste natürliche Zahl p, sodass ∑_(n=1)^∞ (1 / n^(p/${k})) konvergiert.`,
+            ja: `級数 ∑_(n=1)^∞ (1 / n^(p/${k})) が収束する最小の正の整数 p を求めよ。`,
+            hi: `सबसे छोटा धनात्मक पूर्णांक p ज्ञात करें जिसके लिए ∑_(n=1)^∞ (1 / n^(p/${k})) अभिसारी हो।`,
+            th: `จงหาจำนวนเต็มบวก p ที่น้อยที่สุดที่ทำให้อนุกรม ∑_(n=1)^∞ (1 / n^(p/${k})) ลู่เข้า`,
+            ar: `أوجد أصغر عدد صحيح موجب p بحيث تتقارب المتسلسلة ∑_(n=1)^∞ (1 / n^(p/${k})).`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `Riemann p-series ∑ 1/n^α converges iff α > 1 ⇒ p/${k} > 1 ⇒ p ≥ ${k + 1}.`,
+            vi: `Chuỗi Riemann ∑ 1/n^α hội tụ khi α > 1 ⇔ p/${k} > 1 ⇔ p ≥ ${k + 1}.`,
+            ru: `Ряд Дирихле ∑ 1/n^α сходится при α > 1 ⇔ p/${k} > 1.`,
+            nom: `串 Riemann ∑ 1/n^α 會聚當 α > 1 ⇔ p/${k} > 1。`,
+            de: `Die Reihe ∑ 1/n^α konvergiert für α > 1, also p/${k} > 1.`,
+            ja: `p級数 ∑ 1/n^α は α > 1 で収束するため p/${k} > 1。`,
+            hi: `श्रेणी ∑ 1/n^α अभिसारी होती है जब α > 1 ⇒ p/${k} > 1.`,
+            th: `อนุกรมพี ∑ 1/n^α ลู่เข้าเมื่อ α > 1 นั่นคือ p/${k} > 1`,
+            ar: `تتقارب المتسلسلة ∑ 1/n^α إذا وفقط إذا كان α > 1 أي p/${k} > 1.`,
+          }),
+        };
+      }
+
+      // 14. GT3: First-Order Linear / Separable ODE
+      if (topic === 14) {
+        const k = randInt(2, 5);
+        // y' + k y = 0, y(0) = c -> y(x) = c e^(-kx); at x = ln(2)/k -> y = c/2
+        const halfVal = randInt(3, 9);
+        const c = halfVal * 2;
+        const ans = halfVal;
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT3 1st-Order ODE',
+            vi: 'HUST-er • GT3 PTVP cấp 1',
+            ru: 'HUST-er • ДУ 1-го порядка',
+            nom: 'HUST-er • 方 trình微分級 1',
+            de: 'HUST-er • DGL 1. Ordnung',
+            ja: 'HUST-er • 1階常微分方程式',
+            hi: 'HUST-er • प्रथम कोटि अवकल समीकरण',
+            th: 'HUST-er • สมการเชิงอนุพันธ์อันดับ 1',
+            ar: 'HUST-er • معادلة تفاضلية رتبة 1',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Solve y' + ${k}y = 0 with y(0) = ${c}. What is y(ln(2) / ${k})?`,
+            vi: `Giải phương trình vi phân cấp 1: y' + ${k}y = 0 thỏa mãn y(0) = ${c}. Tính y(ln(2) / ${k}).`,
+            ru: `Решите ДУ y' + ${k}y = 0 при y(0) = ${c}. Найдите y(ln(2) / ${k}).`,
+            nom: `解方程微分級 1：y' + ${k}y = 0 𠇍 y(0) = ${c}。算 y(ln(2) / ${k})。`,
+            de: `Lösen Sie y' + ${k}y = 0 mit y(0) = ${c}. Bestimmen Sie y(ln(2) / ${k}).`,
+            ja: `初期値問題 y' + ${k}y = 0, y(0) = ${c} の解について y(ln(2) / ${k}) を求めよ。`,
+            hi: `y' + ${k}y = 0, y(0) = ${c} को हल करें और y(ln(2) / ${k}) ज्ञात करें।`,
+            th: `แก้สมการ y' + ${k}y = 0 โดย y(0) = ${c} จงหาค่า y(ln(2) / ${k})`,
+            ar: `حل المعادلة y' + ${k}y = 0 مع y(0) = ${c}. ما قيمة y(ln(2) / ${k})؟`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `y(x) = ${c}·e^(-${k}x), so at x = ln(2)/${k}, e^(-ln 2) = 1/2.`,
+            vi: `Nghiệm riêng y(x) = ${c}·e^(-${k}x), tại x = ln(2)/${k} ta có e^(-ln 2) = 1/2.`,
+            ru: `y(x) = ${c}·e^(-${k}x); при x = ln(2)/${k} получаем ${c} / 2.`,
+            nom: `y(x) = ${c}·e^(-${k}x)；在 x = ln(2)/${k} 得 ${c} / 2。`,
+            de: `y(x) = ${c}·e^(-${k}x); für x = ln(2)/${k} ergibt sich ${c} / 2.`,
+            ja: `y(x) = ${c}·e^(-${k}x) に x = ln(2)/${k} を代入すると ${c} / 2。`,
+            hi: `y(x) = ${c}·e^(-${k}x); x = ln(2)/${k} पर ${c} / 2 प्राप्त होता है।`,
+            th: `y(x) = ${c}·e^(-${k}x) ที่ x = ln(2)/${k} จะได้ ${c} / 2`,
+            ar: `y(x) = ${c}·e^(-${k}x)؛ عند x = ln(2)/${k} ينتج ${c} / 2.`,
+          }),
+        };
+      }
+
+      // 15. GT3: Second-Order Linear Constant-Coefficient ODE
+      if (topic === 15) {
+        const r1 = randInt(1, 3);
+        const r2 = randInt(4, 6);
+        const b = -(r1 + r2);
+        const c = r1 * r2;
+        const ans = Math.max(r1, r2);
+        return {
+          type: 'choice',
+          tierLabel: L({
+            en: 'HUST-er • GT3 2nd-Order ODE',
+            vi: 'HUST-er • GT3 PTVP tuyến tính cấp 2',
+            ru: 'HUST-er • ЛДУ 2-го порядка',
+            nom: 'HUST-er • 方程微分級 2',
+            de: 'HUST-er • DGL 2. Ordnung',
+            ja: 'HUST-er • 2階線形微分方程式',
+            hi: 'HUST-er • द्वितीय कोटि रैखिक ODE',
+            th: 'HUST-er • สมการเชิงอนุพันธ์อันดับ 2',
+            ar: 'HUST-er • معادلة تفاضلية رتبة 2',
+          }),
+          seconds: 180,
+          points: 1500,
+          prompt: L({
+            en: `Find the larger characteristic root λ of the 2nd-order linear ODE: y'' ${b}y' + ${c}y = 0.`,
+            vi: `Tìm nghiệm đặc trưng lớn hơn λ của phương trình vi phân tuyến tính cấp 2: y'' ${b}y' + ${c}y = 0.`,
+            ru: `Найдите больший характеристический корень λ уравнения y'' ${b}y' + ${c}y = 0.`,
+            nom: `尋驗特徵𡘯欣 λ 𧵑方程微分級 2：y'' ${b}y' + ${c}y = 0。`,
+            de: `Finden Sie die größere charakteristische Wurzel λ von y'' ${b}y' + ${c}y = 0.`,
+            ja: `2階線形微分方程式 y'' ${b}y' + ${c}y = 0 の特性根のうち大きい方 λ を求めよ。`,
+            hi: `द्वितीय कोटि समीकरण y'' ${b}y' + ${c}y = 0 का बड़ा अभिलक्षणिक मूल λ ज्ञात करें।`,
+            th: `จงหารากลักษณะเฉพาะค่ามาก λ ของสมการ y'' ${b}y' + ${c}y = 0`,
+            ar: `أوجد الجذر المميز الأكبر λ للمعادلة التفاضلية y'' ${b}y' + ${c}y = 0.`,
+          }),
+          choices: buildNumericThreeChoices(ans, 1),
+          correctChoice: String(ans),
+          hint: L({
+            en: `Solve characteristic equation λ² ${b}λ + ${c} = 0.`,
+            vi: `Giải phương trình đặc trưng λ² ${b}λ + ${c} = 0.`,
+            ru: `Решите характеристическое уравнение λ² ${b}λ + ${c} = 0.`,
+            nom: `解方程特徵 λ² ${b}λ + ${c} = 0。`,
+            de: `Lösen Sie λ² ${b}λ + ${c} = 0.`,
+            ja: `特性方程式 λ² ${b}λ + ${c} = 0 を解く。`,
+            hi: `अभिलक्षणिक समीकरण λ² ${b}λ + ${c} = 0 को हल करें।`,
+            th: `แก้สมการลักษณะเฉพาะ λ² ${b}λ + ${c} = 0`,
+            ar: `حل المعادلة المميزة λ² ${b}λ + ${c} = 0.`,
+          }),
+        };
+      }
+
+      // 16. GT3: Laplace Transform & Fourier Series
+      const a = randInt(2, 7);
+      const ans = `${a} / (s² + ${a * a})`;
       return {
-        ...q,
-        prompt: `[${tag}] ${q.prompt}`,
+        type: 'choice',
+        tierLabel: L({
+          en: 'HUST-er • GT3 Laplace Transform',
+          vi: 'HUST-er • GT3 Biến đổi Laplace',
+          ru: 'HUST-er • Преобразование Лапласа',
+          nom: 'HUST-er • 變換 Laplace',
+          de: 'HUST-er • Laplace-Transformation',
+          ja: 'HUST-er • ラプラス変換',
+          hi: 'HUST-er • लाप्लास रूपांतरण',
+          th: 'HUST-er • การแปลงลาปลาซ',
+          ar: 'HUST-er • تحويل لابلاس',
+        }),
+        seconds: 180,
+        points: 1500,
+        prompt: L({
+          en: `Find the Laplace transform L{ sin(${a}t) }(s) for s > 0.`,
+          vi: `Tìm ảnh Laplace L{ sin(${a}t) }(s) của hàm gốc f(t) = sin(${a}t) (với s > 0).`,
+          ru: `Найдите изображение по Лапласу L{ sin(${a}t) }(s) при s > 0.`,
+          nom: `尋變換 Laplace L{ sin(${a}t) }(s) 𧵑函數 sin(${a}t) (s > 0)。`,
+          de: `Bestimmen Sie die Laplace-Transformierte L{ sin(${a}t) }(s) für s > 0.`,
+          ja: `s > 0 における sin(${a}t) のラプラス変換 L{ sin(${a}t) }(s) を求めよ。`,
+          hi: `s > 0 के लिए sin(${a}t) का लाप्लास रूपांतरण L{ sin(${a}t) }(s) ज्ञात करें।`,
+          th: `จงหาผลการแปลงลาปลาซ L{ sin(${a}t) }(s) สำหรับ s > 0`,
+          ar: `أوجد تحويل لابلاس L{ sin(${a}t) }(s) عندما s > 0.`,
+        }),
+        choices: buildTextChoices(ans, [
+          `s / (s² + ${a * a})`,
+          `${a} / (s² - ${a * a})`,
+          `1 / (s - ${a})`,
+        ]),
+        correctChoice: ans,
+        hint: L({
+          en: `∫₀^(+∞) e^(-st) sin(ωt) dt = ω / (s² + ω²) with ω = ${a}.`,
+          vi: `Công thức biến đổi Laplace cơ bản: L{sin(ωt)} = ω / (s² + ω²) với ω = ${a}.`,
+          ru: `L{sin(ωt)} = ω / (s² + ω²) при ω = ${a}.`,
+          nom: `L{sin(ωt)} = ω / (s² + ω²) 𠇍 ω = ${a}。`,
+          de: `L{sin(ωt)} = ω / (s² + ω²) mit ω = ${a}.`,
+          ja: `基本公式 L{sin(ωt)} = ω / (s² + ω²) に ω = ${a} を適用する。`,
+          hi: `L{sin(ωt)} = ω / (s² + ω²) जहाँ ω = ${a}.`,
+          th: `ใช้สูตร L{sin(ωt)} = ω / (s² + ω²) เมื่อ ω = ${a}`,
+          ar: `L{sin(ωt)} = ω / (s² + ω²) حيث ω = ${a}.`,
+        }),
       };
     }
 
-    function generateCheckmateGeometryQuestion() {
+    function localizeQuestionPack(q) {
+      return q;
+    }
+
+    function generateSpatialGeometryCheckmateQuestion(move) {
       const lang = state.lang;
-      const a = randInt(2, 5) * 2;
-      const ans = Number(((a * Math.sqrt(3)) / 3).toFixed(2));
+      const dx = Math.abs(move.to.c - move.from.c) || 2;
+      const dy = Math.abs(move.to.r - move.from.r) || 3;
+      const dz = randInt(2, 6);
+      const ans = Number(Math.sqrt(dx * dx + dy * dy + dz * dz).toFixed(2));
       const prompt =
         lang === 'vi'
-          ? `Cho hình lập phương ABCD.A'B'C'D' có cạnh bằng ${a}.\nKhoảng cách từ đỉnh A đến mặt phẳng (A'BD) bằng bao nhiêu (làm tròn 2 chữ số thập phân)?`
+          ? `Đòn Chiếu Bí Hình Học 3D: Quân cờ di chuyển theo vectơ không gian Δ = (${dx}; ${dy}; ${dz}). Tính độ dài đường chéo không gian |Δ| (làm tròn 2 chữ số thập phân):`
           : lang === 'ru'
-          ? `Дан куб ABCD.A'B'C'D' с ребром ${a}.\nЧему равно расстояние от вершины A до плоскости (A'BD) (округлите до сотых)?`
-          : `Cube ABCD.A'B'C'D' has edge length ${a}.\nWhat is the distance from vertex A to plane (A'BD) (rounded to 2 decimal places)?`;
-      const hint =
-        lang === 'vi'
-          ? `Khoảng cách bằng 1/3 đường chéo hình lập phương: (a√3)/3.`
-          : lang === 'ru'
-          ? `Расстояние равно 1/3 главной диагонали куба: (a√3)/3.`
-          : `The distance equals one-third of the main cube diagonal: (a√3)/3.`;
-
+          ? `Геометрический мат 3D: Фигура перемещается по пространственному вектору Δ = (${dx}; ${dy}; ${dz}). Найдите длину вектора |Δ| (до сотых):`
+          : `3D Geometry Checkmate Strike: The piece strikes along spatial vector Δ = (${dx}, ${dy}, ${dz}). Calculate the 3D Euclidean distance |Δ| (rounded to 2 decimal places):`;
+      const hint = `|Δ| = √(${dx}² + ${dy}² + ${dz}²) = √${dx * dx + dy * dy + dz * dz}`;
       return {
         type: 'typed',
         tierLabel: '3D Geometry Strike',
         seconds: 120,
         points: 1500,
         prompt,
-        numericAnswer: ans,
-        tolerance: 0.05,
+        correctNumeric: ans,
         hint,
       };
     }
 
     // =========================================================================
-    // 6. CLOCKS & MODAL MANAGEMENT
+    // 6. CLOCKS, TIMERS & MATCH FLOW
     // =========================================================================
     function formatClockMs(ms) {
-      const clamped = Math.max(0, Math.ceil(ms / 1000));
-      const mins = Math.floor(clamped / 60);
-      const secs = clamped % 60;
+      const safe = Math.max(0, ms);
+      const totalSec = Math.ceil(safe / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
       return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
@@ -2354,10 +3164,10 @@
       const bText = document.getElementById('blackClockText');
       const wBar = document.getElementById('whiteClockBar');
       const bBar = document.getElementById('blackClockBar');
-      const wBadge = document.getElementById('whiteClockStateBadge');
-      const bBadge = document.getElementById('blackClockStateBadge');
       const wPanel = document.getElementById('whiteClockPanel');
       const bPanel = document.getElementById('blackClockPanel');
+      const wBadge = document.getElementById('whiteClockStateBadge');
+      const bBadge = document.getElementById('blackClockStateBadge');
 
       if (!state.clockEnabled) {
         wText.textContent = '∞';
@@ -2376,66 +3186,122 @@
       wBar.style.width = `${Math.max(0, Math.min(100, (state.whiteTimeMs / totalMs) * 100))}%`;
       bBar.style.width = `${Math.max(0, Math.min(100, (state.blackTimeMs / totalMs) * 100))}%`;
 
-      if (!state.firstMoveCompleted) {
-        wBadge.textContent = 'Starts on 1st turn';
-        bBadge.textContent = 'Standby';
-        wPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-        bPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-        return;
-      }
+      const wActive = !state.gameOver && state.firstMoveCompleted && state.turn === 'w' && !state.pendingQuestion;
+      const bActive = !state.gameOver && state.firstMoveCompleted && state.turn === 'b' && !state.pendingQuestion;
 
-      if (state.turn === 'w' && !state.gameOver) {
-        wBadge.textContent = 'Running';
-        bBadge.textContent = 'Paused';
-        wPanel.classList.add('clock-active-ring', 'border-emerald-500/60');
-        bPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-      } else if (state.turn === 'b' && !state.gameOver) {
-        bBadge.textContent = 'Running';
-        wBadge.textContent = 'Paused';
-        bPanel.classList.add('clock-active-ring', 'border-emerald-500/60');
-        wPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-      } else {
-        wBadge.textContent = 'Stopped';
-        bBadge.textContent = 'Stopped';
-        wPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-        bPanel.classList.remove('clock-active-ring', 'border-emerald-500/60');
-      }
+      wPanel.classList.toggle('clock-active-ring', wActive);
+      wPanel.classList.toggle('border-emerald-500/60', wActive);
+      bPanel.classList.toggle('clock-active-ring', bActive);
+      bPanel.classList.toggle('border-emerald-500/60', bActive);
+
+      wBadge.textContent = !state.firstMoveCompleted ? 'Starts on 1st turn' : wActive ? 'Running' : 'Standby';
+      bBadge.textContent = bActive ? 'Running' : 'Standby';
     }
 
     function startMatchClockLoop() {
       if (state.clockIntervalId) clearInterval(state.clockIntervalId);
-      let lastTick = Date.now();
       state.clockIntervalId = setInterval(() => {
-        const now = Date.now();
-        const dt = now - lastTick;
-        lastTick = now;
-
-        if (!state.clockEnabled || !state.firstMoveCompleted || state.gameOver || state.pendingMove) {
-          return;
-        }
-
+        if (state.gameOver || !state.clockEnabled || !state.firstMoveCompleted || state.pendingQuestion) return;
         if (state.turn === 'w') {
-          state.whiteTimeMs -= dt;
+          state.whiteTimeMs -= 250;
           if (state.whiteTimeMs <= 0) {
             state.whiteTimeMs = 0;
             updateClockDisplays();
-            triggerGameOver('Black Wins on Time!', 'White ran out of match clock time.');
+            endGame('Black Wins on Time!', 'White ran out of clock time.', '♚');
             return;
           }
         } else {
-          state.blackTimeMs -= dt;
+          state.blackTimeMs -= 250;
           if (state.blackTimeMs <= 0) {
             state.blackTimeMs = 0;
             updateClockDisplays();
-            triggerGameOver('White Wins on Time!', 'Black ran out of match clock time.');
+            endGame('White Wins on Time!', 'Black ran out of clock time.', '♔');
             return;
           }
         }
         updateClockDisplays();
-      }, 200);
+      }, 250);
     }
 
-    function closeQuestionModal() {
+    function endGame(title, reason, icon = '♔') {
+      state.gameOver = true;
+      closeMathModal();
+      updateClockDisplays();
+      document.getElementById('gameOverIcon').textContent = icon;
+      document.getElementById('gameOverTitle').textContent = title;
+      document.getElementById('gameOverReason').textContent = reason;
+      const modal = document.getElementById('gameOverModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 7. QUESTION MODAL & MOVE EXECUTION
+    // =========================================================================
+    function openQuestionForMove(move, isGeoStrike, isHijack) {
+      const q = isGeoStrike
+        ? generateSpatialGeometryCheckmateQuestion(move)
+        : localizeQuestionPack(generateStandardMathQuestion(isHijack ? 'hard' : state.difficulty));
+
+      state.pendingMove = move;
+      state.pendingQuestion = q;
+      state.questionSecondsLeft = q.seconds;
+
+      const t = I18N[state.lang] || I18N.en;
+      document.getElementById('mathModeBadge').textContent = q.tierLabel;
+      document.getElementById('mathMovePreview').textContent = `${coordsToAlg(move.from.r, move.from.c)} → ${coordsToAlg(move.to.r, move.to.c)}`;
+      document.getElementById('mathModalTitle').textContent = isGeoStrike ? t.checkmateStrikeTitle : t.solveTitle;
+      document.getElementById('mathQuestionText').textContent = q.prompt;
+      document.getElementById('mathHintText').textContent = q.hint || '';
+      document.getElementById('mathFeedbackText').textContent = '';
+
+      const choicesGrid = document.getElementById('mathChoicesGrid');
+      const typedBox = document.getElementById('mathTypedAnswerBox');
+      choicesGrid.innerHTML = '';
+
+      if (q.type === 'typed') {
+        choicesGrid.classList.add('hidden');
+        typedBox.classList.remove('hidden');
+        const inp = document.getElementById('mathAnswerInput');
+        inp.value = '';
+        setTimeout(() => inp.focus(), 50);
+      } else {
+        typedBox.classList.add('hidden');
+        choicesGrid.classList.remove('hidden');
+        q.choices.forEach((choice, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl bg-slate-950 hover:bg-indigo-600/25 border border-slate-700 hover:border-indigo-400 text-sm font-mono font-bold text-slate-100 transition cursor-pointer flex items-center gap-3';
+          btn.innerHTML = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-indigo-300 flex items-center justify-center text-xs">${String.fromCharCode(65 + idx)}</span><span>${choice}</span>`;
+          btn.addEventListener('click', () => handleChoiceAnswer(choice));
+          choicesGrid.appendChild(btn);
+        });
+      }
+
+      const timerText = document.getElementById('questionTimerText');
+      if (!state.questionTimerEnabled) {
+        timerText.textContent = t.noLimit;
+      } else {
+        timerText.textContent = `${state.questionSecondsLeft}s`;
+        if (state.questionTimerId) clearInterval(state.questionTimerId);
+        state.questionTimerId = setInterval(() => {
+          state.questionSecondsLeft -= 1;
+          timerText.textContent = `${Math.max(0, state.questionSecondsLeft)}s`;
+          if (state.questionSecondsLeft <= 0) {
+            clearInterval(state.questionTimerId);
+            state.questionTimerId = null;
+            handleFailedQuestion(t.timeoutTurnLost);
+          }
+        }, 1000);
+      }
+
+      const modal = document.getElementById('mathModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateClockDisplays();
+    }
+
+    function closeMathModal() {
       if (state.questionTimerId) {
         clearInterval(state.questionTimerId);
         state.questionTimerId = null;
@@ -2447,193 +3313,63 @@
       modal.classList.remove('flex');
     }
 
-    function passTurnAfterFailedAnswer(reasonText) {
-      closeQuestionModal();
+    function handleChoiceAnswer(selected) {
+      if (!state.pendingQuestion || !state.pendingMove) return;
+      const t = I18N[state.lang] || I18N.en;
+      if (String(selected) === String(state.pendingQuestion.correctChoice)) {
+        state.score += state.pendingQuestion.points || 100;
+        document.getElementById('scoreBadge').textContent = `Score: ${state.score} pts`;
+        const move = state.pendingMove;
+        closeMathModal();
+        commitMove(move);
+      } else {
+        handleFailedQuestion(t.wrongTurnLost);
+      }
+    }
+
+    function handleTypedAnswer() {
+      if (!state.pendingQuestion || !state.pendingMove) return;
+      const t = I18N[state.lang] || I18N.en;
+      const raw = document.getElementById('mathAnswerInput').value.trim().replace(',', '.');
+      const val = parseFloat(raw);
+      if (!Number.isNaN(val) && Math.abs(val - state.pendingQuestion.correctNumeric) <= 0.05) {
+        state.score += state.pendingQuestion.points || 1500;
+        document.getElementById('scoreBadge').textContent = `Score: ${state.score} pts`;
+        const move = state.pendingMove;
+        closeMathModal();
+        commitMove(move);
+      } else {
+        handleFailedQuestion(t.wrongTurnLost);
+      }
+    }
+
+    function handleFailedQuestion(reasonMsg) {
+      closeMathModal();
       state.selectedSquare = null;
       state.legalMovesForSelected = [];
-
-      if (state.clockEnabled && state.clockMinutes === 1 && state.firstMoveCompleted) {
-        if (state.turn === 'w') state.whiteTimeMs += 1000;
-        else state.blackTimeMs += 1000;
-      }
-
       state.turn = state.turn === 'w' ? 'b' : 'w';
-      updateClockDisplays();
       renderBoard();
-      updateTurnBanner(reasonText);
-      maybeTriggerAiTurn();
-    }
-
-    function openQuestionModal(move, question) {
-      state.pendingMove = move;
-      state.pendingQuestion = question;
-      state.questionSecondsLeft = question.seconds;
-
-      const t = I18N[state.lang];
-      const modal = document.getElementById('mathModal');
-      const badge = document.getElementById('mathModeBadge');
-      const preview = document.getElementById('mathMovePreview');
-      const title = document.getElementById('mathModalTitle');
-      const qText = document.getElementById('mathQuestionText');
-      const choicesGrid = document.getElementById('mathChoicesGrid');
-      const typedBox = document.getElementById('mathTypedAnswerBox');
-      const inputEl = document.getElementById('mathAnswerInput');
-      const hintEl = document.getElementById('mathHintText');
-      const feedbackEl = document.getElementById('mathFeedbackText');
-      const timerEl = document.getElementById('questionTimerText');
-
-      badge.textContent = question.tierLabel;
-      preview.textContent = `${coordsToAlg(move.from.r, move.from.c)} → ${coordsToAlg(move.to.r, move.to.c)}`;
-      title.textContent = question.type === 'typed' ? t.checkmateStrikeTitle : t.solveTitle;
-      qText.textContent = question.prompt;
-      hintEl.textContent = question.hint || '';
-      feedbackEl.textContent = '';
-
-      if (state.questionTimerEnabled) {
-        timerEl.textContent = `${state.questionSecondsLeft}s`;
-      } else {
-        timerEl.textContent = t.noLimit;
-      }
-
-      choicesGrid.innerHTML = '';
-      if (question.type === 'choice') {
-        choicesGrid.classList.remove('hidden');
-        typedBox.classList.add('hidden');
-        question.choices.forEach((choiceStr) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className =
-            'w-full text-left px-4 py-3 rounded-xl bg-slate-950/90 hover:bg-indigo-600/25 border border-slate-700 hover:border-indigo-400 text-sm sm:text-base font-bold text-slate-100 transition cursor-pointer';
-          btn.textContent = choiceStr;
-          btn.addEventListener('click', () => handleChoiceAnswer(choiceStr));
-          choicesGrid.appendChild(btn);
-        });
-      } else {
-        choicesGrid.classList.add('hidden');
-        typedBox.classList.remove('hidden');
-        inputEl.value = '';
-        setTimeout(() => inputEl.focus(), 50);
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      if (state.questionTimerId) {
-        clearInterval(state.questionTimerId);
-        state.questionTimerId = null;
-      }
-
-      if (state.questionTimerEnabled) {
-        state.questionTimerId = setInterval(() => {
-          state.questionSecondsLeft -= 1;
-          timerEl.textContent = `${Math.max(0, state.questionSecondsLeft)}s`;
-          if (state.questionSecondsLeft <= 0) {
-            passTurnAfterFailedAnswer(I18N[state.lang].timeoutTurnLost);
-          }
-        }, 1000);
+      updateTurnBanner(reasonMsg);
+      updateClockDisplays();
+      if (!state.gameOver && state.gameMode === 'ai' && state.turn === 'b') {
+        triggerAiTurn();
       }
     }
 
-    function handleChoiceAnswer(selectedChoice) {
-      if (!state.pendingMove || !state.pendingQuestion) return;
-      const move = state.pendingMove;
-      const question = state.pendingQuestion;
-
-      if (String(selectedChoice).trim() === String(question.correctChoice).trim()) {
-        state.score += question.points;
-        document.getElementById('scoreBadge').textContent = `Score: ${state.score} pts`;
-        closeQuestionModal();
-        executeMoveOnBoard(move);
-      } else {
-        passTurnAfterFailedAnswer(I18N[state.lang].wrongTurnLost);
-      }
-    }
-
-    function handleTypedDecimalSubmit() {
-      if (!state.pendingMove || !state.pendingQuestion) return;
-      const raw = document.getElementById('mathAnswerInput').value.trim().replace(',', '.');
-      const parsed = Number(raw);
-      const feedbackEl = document.getElementById('mathFeedbackText');
-
-      if (!raw || Number.isNaN(parsed)) {
-        feedbackEl.className = 'text-xs font-semibold text-amber-300';
-        feedbackEl.textContent = 'Please enter a valid number.';
-        return;
-      }
-
-      const move = state.pendingMove;
-      const question = state.pendingQuestion;
-      if (Math.abs(parsed - question.numericAnswer) <= (question.tolerance || 0.05)) {
-        state.score += question.points;
-        document.getElementById('scoreBadge').textContent = `Score: ${state.score} pts`;
-        closeQuestionModal();
-        executeMoveOnBoard(move);
-      } else {
-        passTurnAfterFailedAnswer(I18N[state.lang].wrongTurnLost);
-      }
-    }
-
-    // =========================================================================
-    // 7. MOVE EXECUTION, UNDO, BOARD RENDERING & AI TURN
-    // =========================================================================
-    function initiatePlayerMove(move) {
-      if (state.gameOver || state.pendingMove) return;
-
-      const isMate = isCheckmateMove(state.board, move);
-
-      if (isMate) {
-        if (state.geoStrikeMode) {
-          const geoQuestion = generateCheckmateGeometryQuestion();
-          openQuestionModal(move, geoQuestion);
-        } else {
-          executeMoveOnBoard(move);
-        }
-        return;
-      }
-
-      if (state.clockEnabled && (state.clockMinutes === 1 || state.clockMinutes === 3)) {
-        executeMoveOnBoard(move);
-        return;
-      }
-
-      let tier = state.difficulty;
-      if (move.isHijack) {
-        const escalation = {
-          easy: 'medium',
-          medium: 'hard',
-          hard: 'extreme',
-          extreme: 'superExtreme',
-          superExtreme: 'huster',
-          spatial: 'huster',
-          huster: 'huster',
-        };
-        tier = escalation[tier] || 'hard';
-      }
-
-      const question = generateStandardMathQuestion(tier);
-      openQuestionModal(move, question);
-    }
-
-    function executeMoveOnBoard(move) {
-      const boardBefore = cloneBoard(state.board);
-
+    function commitMove(move) {
       state.undoStack.push({
-        board: boardBefore,
+        board: cloneBoard(state.board),
         turn: state.turn,
         castlingRights: { ...state.castlingRights },
         lastMove: state.lastMove,
         captured: { w: state.captured.w.slice(), b: state.captured.b.slice() },
         moveHistory: state.moveHistory.slice(),
-        hijackCharges: { ...state.hijackCharges },
-        score: state.score,
-        firstMoveCompleted: state.firstMoveCompleted,
-        whiteTimeMs: state.whiteTimeMs,
-        blackTimeMs: state.blackTimeMs,
       });
+      document.getElementById('undoMoveBtn').disabled = false;
 
+      const boardBefore = cloneBoard(state.board);
       const boardAfter = simulateMove(boardBefore, move);
-      const san = formatMoveSan(boardBefore, move, boardAfter);
-      const evalInfo = evaluatePlayedMove(boardBefore, move, boardAfter);
+      const moverColor = state.turn;
 
       if (move.piece === 'wK') {
         state.castlingRights.wK = false;
@@ -2642,251 +3378,133 @@
         state.castlingRights.bK = false;
         state.castlingRights.bQ = false;
       }
-      if ((move.from.r === 7 && move.from.c === 0) || (move.to.r === 7 && move.to.c === 0)) {
-        state.castlingRights.wQ = false;
-      }
-      if ((move.from.r === 7 && move.from.c === 7) || (move.to.r === 7 && move.to.c === 7)) {
-        state.castlingRights.wK = false;
-      }
-      if ((move.from.r === 0 && move.from.c === 0) || (move.to.r === 0 && move.to.c === 0)) {
-        state.castlingRights.bQ = false;
-      }
-      if ((move.from.r === 0 && move.from.c === 7) || (move.to.r === 0 && move.to.c === 7)) {
-        state.castlingRights.bK = false;
+      if (move.from.r === 7 && move.from.c === 0) state.castlingRights.wQ = false;
+      if (move.from.r === 7 && move.from.c === 7) state.castlingRights.wK = false;
+      if (move.from.r === 0 && move.from.c === 0) state.castlingRights.bQ = false;
+      if (move.from.r === 0 && move.from.c === 7) state.castlingRights.bK = false;
+
+      if (move.captured) {
+        state.captured[moverColor].push(move.captured);
       }
 
-      if (move.isHijack) {
-        state.hijackCharges[state.turn] = Math.max(0, (state.hijackCharges[state.turn] || 0) - 1);
-      }
+      const san = formatMoveSan(boardBefore, move, boardAfter);
+      const evalInfo = evaluatePlayedMove(boardBefore, move, boardAfter);
 
       state.board = boardAfter;
-      if (move.captured) {
-        state.captured[state.turn].push(move.captured);
-      }
-
-      if (!state.firstMoveCompleted) {
-        state.firstMoveCompleted = true;
-      } else if (state.clockEnabled && state.clockMinutes === 1) {
-        if (state.turn === 'w') state.whiteTimeMs += 1000;
-        else state.blackTimeMs += 1000;
-      }
-
       state.lastMove = move;
       state.selectedSquare = null;
       state.legalMovesForSelected = [];
 
-      const moverName = state.turn === 'w' ? 'White' : 'Black';
+      if (state.clockEnabled && state.firstMoveCompleted && state.clockMinutes === 1) {
+        if (moverColor === 'w') state.whiteTimeMs += 1000;
+        else state.blackTimeMs += 1000;
+      }
+      state.firstMoveCompleted = true;
+
       state.moveHistory.push({
-        ply: state.moveHistory.length + 1,
-        mover: moverName,
+        mover: moverColor,
         san,
-        evalCp: evalInfo.afterCp,
-        label: evalInfo.label,
-        badgeClass: evalInfo.badgeClass,
+        evalInfo,
       });
 
       updateEvaluationBar(evalInfo.afterCp);
-      updateLastMoveCard(moverName, san, evalInfo);
+      updateLastMoveCard(san, evalInfo);
       renderCapturedPieces();
       renderMoveHistory();
 
-      const nextTurn = state.turn === 'w' ? 'b' : 'w';
+      const nextTurn = moverColor === 'w' ? 'b' : 'w';
       state.turn = nextTurn;
-      syncControlButtonsUI();
-      updateClockDisplays();
       renderBoard();
+      updateClockDisplays();
 
-      if (move.geoStrike || move.captured === 'wK' || move.captured === 'bK') {
-        triggerGameOver(
-          `${moverName} Wins by Geometry Strike!`,
-          `${moverName} solved the 3D spatial geometry strike and captured the enemy King (${san}).`
+      if (move.geoStrike) {
+        endGame(
+          moverColor === 'w' ? 'White Wins by 3D Geometry Strike!' : 'Black Wins by 3D Geometry Strike!',
+          `Executed ${san} with exact spatial geometry.`,
+          moverColor === 'w' ? '♔' : '♚'
         );
         return;
       }
 
-      const nextLegal = generateLegalMovesForColor(state.board, nextTurn);
-      if (nextLegal.length === 0) {
+      const legalReplies = generateLegalMovesForColor(state.board, nextTurn);
+      if (legalReplies.length === 0) {
         if (isKingInCheck(state.board, nextTurn)) {
-          triggerGameOver(
-            `${moverName} Wins by Checkmate!`,
-            `Checkmate delivered with ${san}.`
+          endGame(
+            moverColor === 'w' ? 'Checkmate — White Wins!' : 'Checkmate — Black Wins!',
+            `${san} delivered checkmate.`,
+            moverColor === 'w' ? '♔' : '♚'
           );
         } else {
-          triggerGameOver('Draw by Stalemate', `${nextTurn === 'w' ? 'White' : 'Black'} has no legal moves.`);
+          endGame('Draw by Stalemate', 'No legal moves remaining.', '½');
         }
         return;
       }
 
       updateTurnBanner();
-      maybeTriggerAiTurn();
+      if (state.gameMode === 'ai' && state.turn === 'b' && !state.gameOver) {
+        triggerAiTurn();
+      }
     }
 
-    function maybeTriggerAiTurn() {
-      if (state.gameMode !== 'ai' || state.turn !== 'b' || state.gameOver || state.pendingMove) {
-        return;
-      }
+    function triggerAiTurn() {
       state.aiThinking = true;
       updateTurnBanner();
       setTimeout(() => {
         state.aiThinking = false;
-        if (state.gameOver || state.turn !== 'b' || state.gameMode !== 'ai') return;
+        if (state.gameOver || state.turn !== 'b') return;
         const aiMove = chooseBestAiMove(state.board);
-        if (aiMove) {
-          executeMoveOnBoard(aiMove);
-        }
+        if (aiMove) commitMove(aiMove);
       }, 360);
     }
 
-    function undoLastMove() {
-      if (state.undoStack.length === 0 || state.pendingMove || state.aiThinking) return;
-
-      let steps = 1;
-      if (state.gameMode === 'ai' && state.turn === 'w' && state.undoStack.length >= 2) {
-        steps = 2;
-      }
-
-      let snap = null;
-      for (let i = 0; i < steps; i++) {
-        snap = state.undoStack.pop();
-      }
-      if (!snap) return;
-
-      state.board = cloneBoard(snap.board);
-      state.turn = snap.turn;
-      if (snap.castlingRights) {
-        state.castlingRights = { ...snap.castlingRights };
-      }
-      state.lastMove = snap.lastMove;
-      state.captured = { w: snap.captured.w.slice(), b: snap.captured.b.slice() };
-      state.moveHistory = snap.moveHistory.slice();
-      state.hijackCharges = { ...snap.hijackCharges };
-      state.score = snap.score;
-      state.firstMoveCompleted = snap.firstMoveCompleted;
-      state.whiteTimeMs = snap.whiteTimeMs;
-      state.blackTimeMs = snap.blackTimeMs;
-      state.selectedSquare = null;
-      state.legalMovesForSelected = [];
-      state.gameOver = false;
-
-      const modal = document.getElementById('gameOverModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-
-      document.getElementById('scoreBadge').textContent = `Score: ${state.score} pts`;
-      updateEvaluationBar(evaluateBoardCentipawns(state.board));
-      renderCapturedPieces();
-      renderMoveHistory();
-      syncControlButtonsUI();
-      updateClockDisplays();
-      renderBoard();
-      updateTurnBanner();
-    }
-
-    function handleSquareClick(r, c) {
-      if (state.gameOver || state.pendingMove || state.aiThinking) return;
-      if (state.gameMode === 'ai' && state.turn === 'b') return;
-
-      const chosenMove = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
-      if (chosenMove) {
-        initiatePlayerMove(chosenMove);
-        return;
-      }
-
-      const clickedPiece = state.board[r][c];
-      if (!clickedPiece) {
-        state.selectedSquare = null;
-        state.legalMovesForSelected = [];
-        renderBoard();
-        return;
-      }
-
-      const pColor = pieceColor(clickedPiece);
-      if (pColor === state.turn) {
-        state.selectedSquare = { r, c };
-        state.legalMovesForSelected = generateLegalMovesFromSquare(state.board, r, c);
-        renderBoard();
-        return;
-      }
-
-      if (
-        state.hijackMode &&
-        pColor !== state.turn &&
-        pieceType(clickedPiece) !== 'k' &&
-        (state.hijackCharges[state.turn] || 0) > 0
-      ) {
-        state.selectedSquare = { r, c };
-        state.legalMovesForSelected = generatePseudoMovesForPiece(state.board, r, c)
-          .filter((m) => !m.captured || pieceType(m.captured) !== 'k')
-          .map((m) => ({ ...m, isHijack: true }));
-        renderBoard();
-        return;
-      }
-
-      state.selectedSquare = null;
-      state.legalMovesForSelected = [];
-      renderBoard();
-    }
-
+    // =========================================================================
+    // 8. BOARD RENDERING & UI UPDATES
+    // =========================================================================
     function renderBoard() {
       const boardEl = document.getElementById('chessboard');
-      boardEl.innerHTML = '';
+      if (!boardEl || !state.board) return;
       const theme = getActiveTheme();
-
-      const whiteKingInCheck = isKingInCheck(state.board, 'w');
-      const blackKingInCheck = isKingInCheck(state.board, 'b');
+      boardEl.innerHTML = '';
 
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          const isLight = (r + c) % 2 === 0;
-          const piece = state.board[r][c];
-          const isSelected = state.selectedSquare && state.selectedSquare.r === r && state.selectedSquare.c === c;
-          const targetMove = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
-          const isLastFrom = state.lastMove && state.lastMove.from.r === r && state.lastMove.from.c === c;
-          const isLastTo = state.lastMove && state.lastMove.to.r === r && state.lastMove.to.c === c;
-          const isCheckedKing =
-            (piece === 'wK' && whiteKingInCheck) || (piece === 'bK' && blackKingInCheck);
-
           const sq = document.createElement('button');
           sq.type = 'button';
-          sq.setAttribute('aria-label', `${coordsToAlg(r, c)}${piece ? ' ' + piece : ''}`);
+          const isLight = (r + c) % 2 === 0;
+          const isLastFrom = state.lastMove && state.lastMove.from.r === r && state.lastMove.from.c === c;
+          const isLastTo = state.lastMove && state.lastMove.to.r === r && state.lastMove.to.c === c;
+          const isSelected = state.selectedSquare && state.selectedSquare.r === r && state.selectedSquare.c === c;
+          const legalTarget = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
 
-          let bgHex = isLight ? theme.lightSq : theme.darkSq;
-          let extraClass = '';
+          let bg = isLight ? theme.lightSq : theme.darkSq;
           if (isLastFrom || isLastTo) {
-            bgHex = isLight ? theme.lastLight : theme.lastDark;
+            bg = isLight ? theme.lastLight : theme.lastDark;
           }
+
+          sq.className = 'chess-square relative flex items-center justify-center w-full h-full focus:outline-none cursor-pointer';
+          sq.style.backgroundColor = bg;
           if (isSelected) {
-            bgHex = '#6366f1';
-            extraClass = 'ring-2 ring-inset ring-white';
-          }
-          if (isCheckedKing) {
-            bgHex = '#e11d48';
-            extraClass = 'animate-pulse';
+            sq.style.boxShadow = 'inset 0 0 0 3px #6366f1';
           }
 
-          sq.style.backgroundColor = bgHex;
-          sq.className = `chess-square relative flex items-center justify-center w-full h-full cursor-pointer ${extraClass}`;
-
+          const piece = state.board[r][c];
           if (piece) {
-            const span = document.createElement('span');
-            span.className = 'piece-glyph flex items-center justify-center w-full h-full select-none pointer-events-none';
-            span.innerHTML = renderPieceSvg(piece);
-            sq.appendChild(span);
+            const holder = document.createElement('span');
+            holder.className = 'piece-glyph w-full h-full flex items-center justify-center pointer-events-none';
+            holder.innerHTML = renderPieceSvg(piece);
+            sq.appendChild(holder);
           }
 
-          if (targetMove) {
-            const marker = document.createElement('span');
-            if (targetMove.captured) {
-              marker.className =
-                'absolute inset-1 rounded-full border-4 border-rose-500/85 pointer-events-none';
-            } else if (targetMove.castle) {
-              marker.className =
-                'w-4 h-4 rounded-full bg-emerald-400/90 ring-2 ring-slate-950/60 pointer-events-none';
+          if (legalTarget) {
+            const dot = document.createElement('span');
+            if (legalTarget.geoStrike) {
+              dot.className = 'absolute inset-1 rounded-lg border-2 border-amber-400 bg-amber-400/20 pointer-events-none';
+            } else if (piece) {
+              dot.className = 'absolute inset-1 rounded-full border-4 border-indigo-500/75 pointer-events-none';
             } else {
-              marker.className =
-                'w-3.5 h-3.5 rounded-full bg-indigo-500/85 pointer-events-none';
+              dot.className = 'w-3.5 h-3.5 rounded-full bg-indigo-500/75 pointer-events-none';
             }
-            sq.appendChild(marker);
+            sq.appendChild(dot);
           }
 
           sq.addEventListener('click', () => handleSquareClick(r, c));
@@ -2895,70 +3513,50 @@
       }
     }
 
-    function updateLastMoveCard(moverName, san, evalInfo) {
-      const pill = document.getElementById('lastMoveClassPill');
-      const detail = document.getElementById('lastMoveDetailText');
-      pill.textContent = evalInfo.label;
-      pill.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${evalInfo.badgeClass}`;
-      const evalStr = evalInfo.afterCp > 0 ? `+${(evalInfo.afterCp / 100).toFixed(2)}` : (evalInfo.afterCp / 100).toFixed(2);
-      detail.textContent = `${moverName} played ${san} • Evaluation: ${evalStr}`;
-    }
+    function handleSquareClick(r, c) {
+      if (state.gameOver || state.aiThinking || state.pendingQuestion) return;
+      if (state.gameMode === 'ai' && state.turn === 'b') return;
 
-    function renderCapturedPieces() {
-      const byWhite = document.getElementById('capturedByWhite');
-      const byBlack = document.getElementById('capturedByBlack');
-      byWhite.innerHTML = state.captured.w.length
-        ? `<span class="inline-flex flex-wrap items-center gap-0.5">${state.captured.w
-            .map((p) => `<span class="inline-block w-5 h-5">${renderPieceSvg(p)}</span>`)
-            .join('')}</span>`
-        : '—';
-      byBlack.innerHTML = state.captured.b.length
-        ? `<span class="inline-flex flex-wrap items-center gap-0.5">${state.captured.b
-            .map((p) => `<span class="inline-block w-5 h-5">${renderPieceSvg(p)}</span>`)
-            .join('')}</span>`
-        : '—';
-    }
-
-    function renderMoveHistory() {
-      const list = document.getElementById('moveHistoryList');
-      const countBadge = document.getElementById('moveCountBadge');
-      countBadge.textContent = `${state.moveHistory.length} moves`;
-
-      if (state.moveHistory.length === 0) {
-        list.innerHTML =
-          '<div class="text-slate-500 italic py-4 text-center">Moves and evaluations will appear here.</div>';
+      const clickedLegal = state.legalMovesForSelected.find((m) => m.to.r === r && m.to.c === c);
+      if (clickedLegal) {
+        const isBlitzNoMath = state.clockEnabled && (state.clockMinutes === 1 || state.clockMinutes === 3);
+        const isHijack = pieceColor(clickedLegal.piece) !== state.turn;
+        if (clickedLegal.geoStrike) {
+          openQuestionForMove(clickedLegal, true, false);
+        } else if (isBlitzNoMath && !isHijack) {
+          commitMove(clickedLegal);
+        } else {
+          openQuestionForMove(clickedLegal, false, isHijack);
+        }
         return;
       }
 
-      list.innerHTML = state.moveHistory
-        .map((item) => {
-          const evalStr = item.evalCp > 0 ? `+${(item.evalCp / 100).toFixed(2)}` : (item.evalCp / 100).toFixed(2);
-          return `
-            <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-950/75 border border-slate-800/80">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-slate-500">${item.ply}.</span>
-                <span class="font-bold text-slate-200">${item.mover}:</span>
-                <span class="font-mono font-bold text-indigo-300">${item.san}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeClass}">${item.label}</span>
-                <span class="font-mono text-slate-400">${evalStr}</span>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-      list.scrollTop = list.scrollHeight;
+      const piece = state.board[r][c];
+      if (!piece) {
+        state.selectedSquare = null;
+        state.legalMovesForSelected = [];
+        renderBoard();
+        return;
+      }
+
+      const pCol = pieceColor(piece);
+      const canHijack = state.hijackMode && pCol !== state.turn && state.hijackCharges[state.turn] > 0 && pieceType(piece) !== 'k';
+      if (pCol === state.turn || canHijack) {
+        state.selectedSquare = { r, c };
+        state.legalMovesForSelected = generateLegalMovesFromSquare(state.board, r, c);
+        renderBoard();
+      } else {
+        state.selectedSquare = null;
+        state.legalMovesForSelected = [];
+        renderBoard();
+      }
     }
 
     function updateTurnBanner(customText = null) {
-      const banner = document.getElementById('statusBanner');
+      const t = I18N[state.lang] || I18N.en;
       const dot = document.getElementById('turnDot');
-      const t = I18N[state.lang];
-
-      dot.className = `w-3 h-3 rounded-full shrink-0 ${
-        state.turn === 'w' ? 'bg-white' : 'bg-slate-950 border border-slate-400'
-      }`;
+      const banner = document.getElementById('statusBanner');
+      dot.className = `w-3 h-3 rounded-full shrink-0 ${state.turn === 'w' ? 'bg-white' : 'bg-slate-950 border border-slate-400'}`;
 
       if (customText) {
         banner.textContent = customText;
@@ -2970,87 +3568,100 @@
       }
       if (!state.firstMoveCompleted && state.turn === 'w') {
         banner.textContent = t.whiteFirstTurn;
+      } else {
+        banner.textContent = state.turn === 'w' ? t.whiteTurn : t.blackTurn;
+      }
+    }
+
+    function updateLastMoveCard(san, evalInfo) {
+      const pill = document.getElementById('lastMoveClassPill');
+      const detail = document.getElementById('lastMoveDetailText');
+      pill.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${evalInfo.badgeClass}`;
+      pill.textContent = `${san} · ${evalInfo.label}`;
+      const pawns = (evalInfo.afterCp / 100).toFixed(2);
+      detail.textContent = `Evaluation: ${evalInfo.afterCp > 0 ? '+' : ''}${pawns} (${evalInfo.deltaForMover >= 0 ? '+' : ''}${(evalInfo.deltaForMover / 100).toFixed(2)} swing).`;
+    }
+
+    function renderCapturedPieces() {
+      const theme = getActiveTheme();
+      const renderList = (arr) =>
+        arr.length === 0
+          ? '—'
+          : arr.map((p) => `<span class="inline-block w-5 h-5 align-middle">${buildPieceSvg(p, theme)}</span>`).join('');
+      document.getElementById('capturedByWhite').innerHTML = renderList(state.captured.w);
+      document.getElementById('capturedByBlack').innerHTML = renderList(state.captured.b);
+    }
+
+    function renderMoveHistory() {
+      const list = document.getElementById('moveHistoryList');
+      const badge = document.getElementById('moveCountBadge');
+      badge.textContent = `${state.moveHistory.length} moves`;
+      if (state.moveHistory.length === 0) {
+        list.innerHTML = '<div class="text-slate-500 italic py-4 text-center">Moves and evaluations will appear here.</div>';
         return;
       }
-      banner.textContent = state.turn === 'w' ? t.whiteTurn : t.blackTurn;
+      list.innerHTML = state.moveHistory
+        .map(
+          (item, idx) => `
+          <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
+            <span class="font-mono text-slate-300"><span class="text-slate-500 mr-1.5">${idx + 1}.</span>${item.mover === 'w' ? '♔' : '♚'} ${item.san}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${item.evalInfo.badgeClass}">${item.evalInfo.label}</span>
+          </div>`
+        )
+        .join('');
+      list.scrollTop = list.scrollHeight;
     }
 
-    function triggerGameOver(title, reason) {
-      state.gameOver = true;
-      updateClockDisplays();
-      document.getElementById('gameOverTitle').textContent = title;
-      document.getElementById('gameOverReason').textContent = reason;
-      const modal = document.getElementById('gameOverModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    // =========================================================================
-    // 8. UI CONTROLS, THEMES GRID, SLIDE SWITCHING & INITIALIZATION
-    // =========================================================================
     function renderThemesGrid() {
       const grid = document.getElementById('themesGrid');
       if (!grid) return;
+      const t = I18N[state.lang] || I18N.en;
       grid.innerHTML = '';
 
+      const miniLayout = [
+        ['bR', null, 'bB', 'bQ'],
+        [null, null, null, null],
+        [null, null, null, null],
+        ['wP', 'wN', null, 'wK'],
+      ];
+
       BOARD_THEMES.forEach((theme) => {
-        const isSelected = state.themeId === theme.id;
+        const active = theme.id === state.themeId;
+        const label = theme.name[state.lang] || theme.name.en;
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `text-left p-3.5 rounded-2xl border transition cursor-pointer flex items-center gap-3.5 ${
-          isSelected
-            ? 'bg-indigo-950/50 border-indigo-400 ring-2 ring-indigo-400/50 shadow-lg'
-            : 'bg-slate-950/80 border-slate-800 hover:border-slate-600'
-        }`;
+        card.className = active
+          ? 'w-full p-4 rounded-2xl border-2 border-indigo-400/90 bg-indigo-950/45 shadow-lg shadow-indigo-950/50 text-left transition cursor-pointer flex items-center justify-between gap-4'
+          : 'w-full p-4 rounded-2xl border border-slate-800 bg-slate-950/85 hover:border-slate-600 text-left transition cursor-pointer flex items-center justify-between gap-4';
 
-        const miniBoard = document.createElement('div');
-        miniBoard.className = 'w-16 h-16 rounded-xl overflow-hidden grid grid-cols-4 grid-rows-4 shrink-0 border border-slate-700';
-        const previewPieces = {
-          0: 'bR',
-          2: 'bB',
-          3: 'bQ',
-          12: 'wP',
-          13: 'wN',
-          15: 'wK',
-        };
-        for (let idx = 0; idx < 16; idx++) {
-          const r = Math.floor(idx / 4);
-          const c = idx % 4;
-          const cell = document.createElement('div');
-          cell.className = 'flex items-center justify-center w-full h-full';
-          cell.style.backgroundColor = (r + c) % 2 === 0 ? theme.lightSq : theme.darkSq;
-          if (previewPieces[idx]) {
-            cell.innerHTML = buildPieceSvg(previewPieces[idx], theme);
+        let miniCellsHtml = '';
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const isLight = (r + c) % 2 === 0;
+            const bg = isLight ? theme.lightSq : theme.darkSq;
+            const piece = miniLayout[r][c];
+            miniCellsHtml += `<div style="background:${bg}" class="flex items-center justify-center w-full h-full">${
+              piece ? buildPieceSvg(piece, theme) : ''
+            }</div>`;
           }
-          miniBoard.appendChild(cell);
         }
 
-        const info = document.createElement('div');
-        info.className = 'min-w-0 flex-1';
-
-        const topRow = document.createElement('div');
-        topRow.className = 'flex items-center justify-between gap-2';
-
-        const nameEl = document.createElement('div');
-        nameEl.className = 'text-sm font-bold text-white truncate';
-        nameEl.textContent = theme.name[state.lang] || theme.name.en;
-
-        const tagEl = document.createElement('span');
-        tagEl.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 shrink-0';
-        tagEl.textContent = theme.tag;
-
-        topRow.appendChild(nameEl);
-        topRow.appendChild(tagEl);
-
-        const activeEl = document.createElement('div');
-        activeEl.className = `text-xs mt-1 font-semibold ${isSelected ? 'text-indigo-300' : 'text-slate-400'}`;
-        activeEl.textContent = isSelected ? '✓ Active' : 'Tap to apply';
-
-        info.appendChild(topRow);
-        info.appendChild(activeEl);
-
-        card.appendChild(miniBoard);
-        card.appendChild(info);
+        card.innerHTML = `
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-20 h-20 rounded-xl overflow-hidden border border-slate-700/90 grid grid-cols-4 grid-rows-4 shrink-0 shadow-md">
+              ${miniCellsHtml}
+            </div>
+            <div class="min-w-0">
+              <div class="text-base font-extrabold text-white truncate">${label}</div>
+              <div class="text-xs font-semibold mt-1.5 ${active ? 'text-indigo-300' : 'text-slate-400'}">
+                ${active ? (t.activeThemeStatus || '✓ Active') : (t.tapToApplyStatus || 'Tap to apply')}
+              </div>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/70 shrink-0">
+            ${theme.tag}
+          </span>
+        `;
 
         card.addEventListener('click', () => {
           state.themeId = theme.id;
@@ -3058,61 +3669,45 @@
           renderBoard();
           renderCapturedPieces();
         });
-
         grid.appendChild(card);
       });
     }
 
-    function setActiveSlide(slideName) {
-      state.activeSlide = slideName;
-      const boardSlide = document.getElementById('boardSlide');
-      const modesSlide = document.getElementById('modesSlide');
-      const themesSlide = document.getElementById('themesSlide');
-      const langSlide = document.getElementById('langSlide');
-      const boardBtn = document.getElementById('slideBoardBtn');
-      const modesBtn = document.getElementById('slideModesBtn');
-      const themesBtn = document.getElementById('slideThemesBtn');
-      const langBtn = document.getElementById('slideLangBtn');
+    // =========================================================================
+    // 9. SLIDE SWITCHING, LANGUAGE & CONTROLS BINDING
+    // =========================================================================
+    function setActiveSlide(slide) {
+      state.activeSlide = slide;
+      const slides = {
+        board: document.getElementById('boardSlide'),
+        modes: document.getElementById('modesSlide'),
+        themes: document.getElementById('themesSlide'),
+        lang: document.getElementById('langSlide'),
+      };
+      const btns = {
+        board: document.getElementById('slideBoardBtn'),
+        modes: document.getElementById('slideModesBtn'),
+        themes: document.getElementById('slideThemesBtn'),
+        lang: document.getElementById('slideLangBtn'),
+      };
 
-      const activeTabClass =
-        'px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
-      const inactiveTabClass =
-        'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
-
-      boardSlide.classList.add('hidden');
-      modesSlide.classList.add('hidden');
-      themesSlide.classList.add('hidden');
-      langSlide.classList.add('hidden');
-      [boardBtn, modesBtn, themesBtn, langBtn].forEach((b) => {
-        b.className = inactiveTabClass;
-        b.setAttribute('aria-selected', 'false');
+      Object.keys(slides).forEach((key) => {
+        if (slides[key]) slides[key].classList.toggle('hidden', key !== slide);
+        if (btns[key]) {
+          const isAct = key === slide;
+          btns[key].setAttribute('aria-selected', String(isAct));
+          btns[key].className = isAct
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+        }
       });
-
-      if (slideName === 'modes') {
-        modesSlide.classList.remove('hidden');
-        modesBtn.className = activeTabClass;
-        modesBtn.setAttribute('aria-selected', 'true');
-      } else if (slideName === 'themes') {
-        themesSlide.classList.remove('hidden');
-        themesBtn.className = activeTabClass;
-        themesBtn.setAttribute('aria-selected', 'true');
-        renderThemesGrid();
-      } else if (slideName === 'language') {
-        langSlide.classList.remove('hidden');
-        langBtn.className = activeTabClass;
-        langBtn.setAttribute('aria-selected', 'true');
-      } else {
-        boardSlide.classList.remove('hidden');
-        boardBtn.className = activeTabClass;
-        boardBtn.setAttribute('aria-selected', 'true');
-      }
     }
 
     function applyLanguageUI() {
       const t = I18N[state.lang] || I18N.en;
       const setText = (id, val) => {
         const el = document.getElementById(id);
-        if (el && val !== undefined) el.textContent = val;
+        if (el) el.textContent = val;
       };
 
       setText('slideBoardLabel', t.slideBoard);
@@ -3144,86 +3739,68 @@
       setText('themesDesc', t.themesDesc);
       setText('answerTimerSettingLabel', t.answerTimerLabel);
       setText('answerTimerSettingDesc', t.answerTimerDesc);
+      setText('toggleAnswerTimerBtn', state.questionTimerEnabled ? t.answerTimerOn : t.answerTimerOff);
       setText('backToBoardBtn', t.backToBoard);
       setText('backFromThemesBtn', t.backToBoard);
       setText('backFromLangBtn', t.backToBoard);
       setText('newGameBtn', t.newMatch);
       setText('undoMoveBtn', t.undo);
       setText('whiteLabel', t.white);
-      setText(
-        'blackLabel',
-        state.gameMode === 'ai' ? t.blackAi(state.aiLevel, AI_ELO_MAP[state.aiLevel]) : t.blackPvp
-      );
+      setText('blackLabel', state.gameMode === 'ai' ? t.blackAi(state.aiLevel, AI_ELO_MAP[state.aiLevel]) : t.blackPvp);
       setText('questionTimerLabel', t.qTimer);
       setText('typedAnswerLabel', t.typedLabel);
-      const inputEl = document.getElementById('mathAnswerInput');
-      if (inputEl && t.typedPlaceholder) inputEl.placeholder = t.typedPlaceholder;
       setText('submitTypedAnswerBtn', t.submitBtn);
       setText('cancelQuestionBtn', t.cancelBtn);
       setText('playAgainBtn', t.playAgain);
 
-      const qTimerBtn = document.getElementById('toggleAnswerTimerBtn');
-      if (qTimerBtn) {
-        qTimerBtn.textContent = state.questionTimerEnabled ? t.answerTimerOn : t.answerTimerOff;
-      }
+      const ansInput = document.getElementById('mathAnswerInput');
+      if (ansInput) ansInput.placeholder = t.typedPlaceholder;
 
       document.querySelectorAll('[data-pick-lang]').forEach((btn) => {
-        const code = btn.getAttribute('data-pick-lang');
-        btn.className =
-          state.lang === code
-            ? 'px-3 py-2.5 rounded-xl bg-indigo-600 border border-indigo-400 text-xs font-bold text-white shadow transition cursor-pointer'
-            : 'px-3 py-2.5 rounded-xl bg-slate-950 hover:bg-indigo-600/25 border border-slate-700 text-xs font-bold text-white transition cursor-pointer';
+        const active = btn.getAttribute('data-pick-lang') === state.lang;
+        btn.className = active
+          ? 'px-3 py-2.5 rounded-xl bg-indigo-600 border border-indigo-400 text-xs font-bold text-white shadow transition cursor-pointer'
+          : 'px-3 py-2.5 rounded-xl bg-slate-950 hover:bg-indigo-600/25 border border-slate-700 text-xs font-bold text-white transition cursor-pointer';
       });
 
-      if (state.activeSlide === 'themes') {
-        renderThemesGrid();
-      }
       updateTurnBanner();
+      renderThemesGrid();
     }
 
-    function syncControlButtonsUI() {
-      const activePill = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
-      const inactivePill = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+    function updateSettingsButtonsUI() {
+      const modeAiBtn = document.getElementById('modeAiBtn');
+      const modePvpBtn = document.getElementById('modePvpBtn');
+      const aiLvlCont = document.getElementById('aiLevelContainer');
 
-      document.getElementById('modeAiBtn').className = state.gameMode === 'ai' ? activePill : inactivePill;
-      document.getElementById('modePvpBtn').className = state.gameMode === 'pvp' ? activePill : inactivePill;
+      if (modeAiBtn && modePvpBtn) {
+        modeAiBtn.className = state.gameMode === 'ai'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        modePvpBtn.className = state.gameMode === 'pvp'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+      }
+      if (aiLvlCont) {
+        aiLvlCont.classList.toggle('opacity-40', state.gameMode !== 'ai');
+        aiLvlCont.classList.toggle('pointer-events-none', state.gameMode !== 'ai');
+      }
 
       [1, 2, 3, 4].forEach((lvl) => {
-        const btn = document.getElementById(`aiLvl${lvl}Btn`);
-        btn.className =
-          state.aiLevel === lvl
+        const b = document.getElementById(`aiLvl${lvl}Btn`);
+        if (b) {
+          b.className = state.aiLevel === lvl
             ? 'px-1.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 text-white transition cursor-pointer'
             : 'px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer';
+        }
       });
 
-      const toggleTimeBtn = document.getElementById('toggleTimeBtn');
-      const clockGrid = document.getElementById('clockButtonsGrid');
-      if (state.clockEnabled) {
-        toggleTimeBtn.textContent = 'Clock: ON';
-        toggleTimeBtn.className =
-          'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/30 transition cursor-pointer';
-        clockGrid.classList.remove('opacity-45', 'pointer-events-none');
-      } else {
-        toggleTimeBtn.textContent = 'Clock: OFF';
-        toggleTimeBtn.className =
-          'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white transition cursor-pointer';
-        clockGrid.classList.add('opacity-45', 'pointer-events-none');
-      }
-
-      const toggleAnswerTimerBtn = document.getElementById('toggleAnswerTimerBtn');
-      if (toggleAnswerTimerBtn) {
-        toggleAnswerTimerBtn.setAttribute('aria-pressed', String(state.questionTimerEnabled));
-        toggleAnswerTimerBtn.className = state.questionTimerEnabled
-          ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/30 transition cursor-pointer shrink-0'
-          : 'px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white transition cursor-pointer shrink-0';
-      }
-
       [1, 3, 10, 20, 30].forEach((m) => {
-        const btn = document.getElementById(`clock${m}Btn`);
-        btn.className =
-          state.clockMinutes === m
+        const b = document.getElementById(`clock${m}Btn`);
+        if (b) {
+          b.className = state.clockMinutes === m
             ? 'clock-btn px-2 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
             : 'clock-btn px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        }
       });
 
       const diffMap = {
@@ -3236,120 +3813,124 @@
         huster: 'diffHusterBtn',
       };
       Object.entries(diffMap).forEach(([key, id]) => {
-        const btn = document.getElementById(id);
+        const b = document.getElementById(id);
+        if (!b) return;
         if (key === 'huster') {
-          btn.className =
-            state.difficulty === 'huster'
-              ? 'diff-btn col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white ring-2 ring-amber-300 shadow-lg shadow-amber-500/30 transition cursor-pointer'
-              : 'diff-btn col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 text-amber-200 border border-amber-400/60 shadow-sm shadow-amber-500/15 hover:border-amber-300 hover:text-white transition cursor-pointer';
+          b.className = state.difficulty === 'huster'
+            ? 'diff-btn col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 border border-amber-300 shadow-md transition cursor-pointer'
+            : 'diff-btn col-span-2 sm:col-span-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 text-amber-200 border border-amber-400/60 shadow-sm shadow-amber-500/15 hover:border-amber-300 hover:text-white transition cursor-pointer';
         } else {
-          btn.className =
-            state.difficulty === key
-              ? 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white transition cursor-pointer'
-              : 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          b.className = state.difficulty === key
+            ? 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white transition cursor-pointer'
+            : 'diff-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
         }
       });
 
-      const undoBtn = document.getElementById('undoMoveBtn');
-      undoBtn.disabled = state.undoStack.length === 0;
-
-      applyLanguageUI();
+      const clockGrid = document.getElementById('clockButtonsGrid');
+      if (clockGrid) {
+        clockGrid.classList.toggle('opacity-40', !state.clockEnabled);
+        clockGrid.classList.toggle('pointer-events-none', !state.clockEnabled);
+      }
     }
 
-    function resetGame() {
-      closeQuestionModal();
+    function resetMatch() {
+      closeMathModal();
       const goModal = document.getElementById('gameOverModal');
-      goModal.classList.add('hidden');
-      goModal.classList.remove('flex');
+      if (goModal) {
+        goModal.classList.add('hidden');
+        goModal.classList.remove('flex');
+      }
 
       state.board = createInitialBoard();
       state.turn = 'w';
       state.castlingRights = { wK: true, wQ: true, bK: true, bQ: true };
+      state.hijackCharges = { w: 3, b: 3 };
       state.selectedSquare = null;
       state.legalMovesForSelected = [];
       state.lastMove = null;
       state.captured = { w: [], b: [] };
       state.moveHistory = [];
       state.undoStack = [];
-      state.hijackCharges = { w: 3, b: 3 };
       state.whiteTimeMs = state.clockMinutes * 60 * 1000;
       state.blackTimeMs = state.clockMinutes * 60 * 1000;
       state.firstMoveCompleted = false;
       state.gameOver = false;
       state.aiThinking = false;
 
-      document.getElementById('lastMoveClassPill').textContent = 'No moves yet';
-      document.getElementById('lastMoveClassPill').className =
-        'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
-      document.getElementById('lastMoveDetailText').textContent =
-        'Play a move to see centipawn evaluation, position advantage, and move quality classification.';
+      const undoBtn = document.getElementById('undoMoveBtn');
+      if (undoBtn) undoBtn.disabled = true;
 
       updateEvaluationBar(0);
       renderCapturedPieces();
       renderMoveHistory();
-      syncControlButtonsUI();
-      updateClockDisplays();
       renderBoard();
-      updateTurnBanner();
+      updateClockDisplays();
+      applyLanguageUI();
     }
 
     function bindEvents() {
-      document.getElementById('slideBoardBtn').addEventListener('click', () => setActiveSlide('board'));
-      document.getElementById('slideModesBtn').addEventListener('click', () => setActiveSlide('modes'));
-      document.getElementById('slideThemesBtn').addEventListener('click', () => setActiveSlide('themes'));
-      document.getElementById('slideLangBtn').addEventListener('click', () => setActiveSlide('language'));
-      document.getElementById('backToBoardBtn').addEventListener('click', () => setActiveSlide('board'));
-      document.getElementById('backFromThemesBtn').addEventListener('click', () => setActiveSlide('board'));
-      document.getElementById('backFromLangBtn').addEventListener('click', () => setActiveSlide('board'));
+      const on = (id, evt, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(evt, fn);
+      };
+
+      on('slideBoardBtn', 'click', () => setActiveSlide('board'));
+      on('slideModesBtn', 'click', () => setActiveSlide('modes'));
+      on('slideThemesBtn', 'click', () => setActiveSlide('themes'));
+      on('slideLangBtn', 'click', () => setActiveSlide('lang'));
+      on('backToBoardBtn', 'click', () => setActiveSlide('board'));
+      on('backFromThemesBtn', 'click', () => setActiveSlide('board'));
+      on('backFromLangBtn', 'click', () => setActiveSlide('board'));
 
       document.querySelectorAll('[data-pick-lang]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const chosen = btn.getAttribute('data-pick-lang') || 'en';
-          state.lang = I18N[chosen] ? chosen : 'en';
+        btn.addEventListener('click', () => {
+          state.lang = btn.getAttribute('data-pick-lang') || 'en';
           applyLanguageUI();
         });
       });
 
-      document.getElementById('modeAiBtn').addEventListener('click', () => {
+      on('modeAiBtn', 'click', () => {
         state.gameMode = 'ai';
-        resetGame();
+        updateSettingsButtonsUI();
+        applyLanguageUI();
       });
-
-      document.getElementById('modePvpBtn').addEventListener('click', () => {
+      on('modePvpBtn', 'click', () => {
         state.gameMode = 'pvp';
-        resetGame();
+        updateSettingsButtonsUI();
+        applyLanguageUI();
       });
 
       [1, 2, 3, 4].forEach((lvl) => {
-        document.getElementById(`aiLvl${lvl}Btn`).addEventListener('click', () => {
+        on(`aiLvl${lvl}Btn`, 'click', () => {
           state.aiLevel = lvl;
-          syncControlButtonsUI();
-          if (state.gameMode === 'ai' && state.turn === 'b' && !state.gameOver && !state.aiThinking) {
-            maybeTriggerAiTurn();
-          }
+          updateSettingsButtonsUI();
+          applyLanguageUI();
         });
       });
 
-      document.getElementById('toggleTimeBtn').addEventListener('click', () => {
+      on('toggleTimeBtn', 'click', () => {
         state.clockEnabled = !state.clockEnabled;
-        syncControlButtonsUI();
+        updateSettingsButtonsUI();
         updateClockDisplays();
+        applyLanguageUI();
       });
 
-      document.getElementById('toggleAnswerTimerBtn').addEventListener('click', () => {
+      on('toggleAnswerTimerBtn', 'click', () => {
         state.questionTimerEnabled = !state.questionTimerEnabled;
-        syncControlButtonsUI();
+        applyLanguageUI();
       });
 
-      [1, 3, 10, 20, 30].forEach((m) => {
-        document.getElementById(`clock${m}Btn`).addEventListener('click', () => {
-          state.clockMinutes = m;
-          resetGame();
+      [1, 3, 10, 20, 30].forEach((mins) => {
+        on(`clock${mins}Btn`, 'click', () => {
+          state.clockMinutes = mins;
+          state.whiteTimeMs = mins * 60 * 1000;
+          state.blackTimeMs = mins * 60 * 1000;
+          updateSettingsButtonsUI();
+          updateClockDisplays();
         });
       });
 
-      const diffButtons = [
+      const diffs = [
         ['diffEasyBtn', 'easy'],
         ['diffMediumBtn', 'medium'],
         ['diffHardBtn', 'hard'],
@@ -3358,47 +3939,62 @@
         ['diffSpatialBtn', 'spatial'],
         ['diffHusterBtn', 'huster'],
       ];
-      diffButtons.forEach(([id, key]) => {
-        document.getElementById(id).addEventListener('click', () => {
+      diffs.forEach(([id, key]) => {
+        on(id, 'click', () => {
           state.difficulty = key;
-          syncControlButtonsUI();
+          updateSettingsButtonsUI();
         });
       });
 
-      document.getElementById('hijackModeToggle').addEventListener('change', (e) => {
-        state.hijackMode = e.target.checked;
+      on('hijackModeToggle', 'change', (e) => {
+        state.hijackMode = Boolean(e.target.checked);
       });
-      document.getElementById('geoStrikeModeToggle').addEventListener('change', (e) => {
-        state.geoStrikeMode = e.target.checked;
+      on('geoStrikeModeToggle', 'change', (e) => {
+        state.geoStrikeMode = Boolean(e.target.checked);
       });
 
-      document.getElementById('newGameBtn').addEventListener('click', resetGame);
-      document.getElementById('playAgainBtn').addEventListener('click', resetGame);
-      document.getElementById('undoMoveBtn').addEventListener('click', undoLastMove);
+      on('newGameBtn', 'click', resetMatch);
+      on('playAgainBtn', 'click', resetMatch);
 
-      document.getElementById('submitTypedAnswerBtn').addEventListener('click', handleTypedDecimalSubmit);
-      document.getElementById('mathAnswerInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleTypedDecimalSubmit();
+      on('undoMoveBtn', 'click', () => {
+        if (state.undoStack.length === 0 || state.gameOver || state.pendingQuestion) return;
+        const snap = state.undoStack.pop();
+        state.board = snap.board;
+        state.turn = snap.turn;
+        state.castlingRights = snap.castlingRights;
+        state.lastMove = snap.lastMove;
+        state.captured = snap.captured;
+        state.moveHistory = snap.moveHistory;
+        state.selectedSquare = null;
+        state.legalMovesForSelected = [];
+        document.getElementById('undoMoveBtn').disabled = state.undoStack.length === 0;
+        renderBoard();
+        renderCapturedPieces();
+        renderMoveHistory();
+        updateTurnBanner();
       });
-      document.getElementById('cancelQuestionBtn').addEventListener('click', () => {
-        closeQuestionModal();
+
+      on('submitTypedAnswerBtn', 'click', handleTypedAnswer);
+      on('mathAnswerInput', 'keydown', (e) => {
+        if (e.key === 'Enter') handleTypedAnswer();
+      });
+      on('cancelQuestionBtn', 'click', () => {
+        closeMathModal();
         state.selectedSquare = null;
         state.legalMovesForSelected = [];
         renderBoard();
+        updateClockDisplays();
       });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
         bindEvents();
-      } catch (err) {
-        console.error('bindEvents error:', err);
-      }
-      try {
-        resetGame();
+        updateSettingsButtonsUI();
+        resetMatch();
         startMatchClockLoop();
       } catch (err) {
-        console.error('init error:', err);
+        console.error('Initialization error:', err);
       }
     });
   </script>
