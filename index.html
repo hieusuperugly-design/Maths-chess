@@ -248,18 +248,18 @@
               AI Bot Level
             </div>
             <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
-              <button id="aiLvl1Btn" type="button" title="Beginner (800 Elo)" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">
-                Lv.1 · 800
-              </button>
-              <button id="aiLvl2Btn" type="button" title="Club (1200 Elo)" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 text-white transition cursor-pointer">
-                Lv.2 · 1200
-              </button>
-              <button id="aiLvl3Btn" type="button" title="Tactical (1600 Elo)" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">
-                Lv.3 · 1600
-              </button>
-              <button id="aiLvl4Btn" type="button" title="Master (2100 Elo)" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">
-                Lv.4 · 2100
-              </button>
+              <button id="aiLvl1Btn" type="button" title="Lv.1 • 1000 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.1 · 1000</button>
+              <button id="aiLvl2Btn" type="button" title="Lv.2 • 1200 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 text-white transition cursor-pointer">Lv.2 · 1200</button>
+              <button id="aiLvl3Btn" type="button" title="Lv.3 • 1420 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.3 · 1420</button>
+              <button id="aiLvl4Btn" type="button" title="Lv.4 • 1650 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.4 · 1650</button>
+              <button id="aiLvl5Btn" type="button" title="Lv.5 • 1880 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.5 · 1880</button>
+              <button id="aiLvl6Btn" type="button" title="Lv.6 • 2100 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.6 · 2100</button>
+              <button id="aiLvl7Btn" type="button" title="Lv.7 • 2320 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.7 · 2320</button>
+              <button id="aiLvl8Btn" type="button" title="Lv.8 • 2540 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.8 · 2540</button>
+              <button id="aiLvl9Btn" type="button" title="Lv.9 • 2750 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.9 · 2750</button>
+              <button id="aiLvl10Btn" type="button" title="Lv.10 • 2950 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.10 · 2950</button>
+              <button id="aiLvl11Btn" type="button" title="Lv.11 • 3120 Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer">Lv.11 · 3120</button>
+              <button id="aiLvl12Btn" type="button" title="Lv.12 • 3250+ Elo" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-amber-300 hover:text-white transition cursor-pointer">Lv.12 · 3250+</button>
             </div>
           </div>
         </div>
@@ -965,7 +965,35 @@
       [20,  30, 10,  0,  0, 10, 30, 20],
     ];
 
-    const AI_ELO_MAP = { 1: 800, 2: 1200, 3: 1600, 4: 2100 };
+    const AI_ELO_MAP = {
+      1: 1000,
+      2: 1200,
+      3: 1420,
+      4: 1650,
+      5: 1880,
+      6: 2100,
+      7: 2320,
+      8: 2540,
+      9: 2750,
+      10: 2950,
+      11: 3120,
+      12: '3250+',
+    };
+
+    const AI_LEVEL_CONFIG = {
+      1: { depth: 1, jitter: 160, mobilityWeight: 2, centerBonus: 4 },
+      2: { depth: 1, jitter: 95, mobilityWeight: 4, centerBonus: 7 },
+      3: { depth: 2, jitter: 65, mobilityWeight: 6, centerBonus: 10 },
+      4: { depth: 2, jitter: 35, mobilityWeight: 8, centerBonus: 13 },
+      5: { depth: 2, jitter: 12, mobilityWeight: 11, centerBonus: 16 },
+      6: { depth: 3, jitter: 10, mobilityWeight: 13, centerBonus: 19 },
+      7: { depth: 3, jitter: 4, mobilityWeight: 16, centerBonus: 22 },
+      8: { depth: 3, jitter: 0, mobilityWeight: 19, centerBonus: 25 },
+      9: { depth: 4, jitter: 2, mobilityWeight: 21, centerBonus: 28 },
+      10: { depth: 4, jitter: 0, mobilityWeight: 23, centerBonus: 30 },
+      11: { depth: 4, jitter: 0, mobilityWeight: 25, centerBonus: 32 },
+      12: { depth: 5, jitter: 0, mobilityWeight: 28, centerBonus: 36 },
+    };
 
     // =========================================================================
     // 2. APPLICATION STATE & LOCALIZATION
@@ -983,7 +1011,7 @@
         opponentModeLabel: 'Opponent Mode',
         modeAi: 'vs AI Bot',
         modePvp: '2 Players',
-        aiLevelLabel: 'AI Bot Level',
+        aiLevelLabel: 'AI Bot Level (1–12 • 1000–3250+ Elo)',
         matchClockLabel: 'Match Clock',
         clockOn: 'Clock: ON',
         clockOff: 'Clock: OFF',
@@ -1038,7 +1066,7 @@
         opponentModeLabel: 'Режим соперника',
         modeAi: 'Против ИИ',
         modePvp: '2 игрока',
-        aiLevelLabel: 'Уровень ИИ',
+        aiLevelLabel: 'Уровень ИИ (1–12)',
         matchClockLabel: 'Часы партии',
         clockOn: 'Часы: ВКЛ',
         clockOff: 'Часы: ВЫКЛ',
@@ -1093,7 +1121,7 @@
         opponentModeLabel: 'Chế Độ Đối Thủ',
         modeAi: 'Đấu Máy',
         modePvp: '2 Người Chơi',
-        aiLevelLabel: 'Cấp Độ Máy',
+        aiLevelLabel: 'Cấp Độ Máy (1–12)',
         matchClockLabel: 'Đồng Hồ Ván Đấu',
         clockOn: 'Đồng hồ: BẬT',
         clockOff: 'Đồng hồ: TẮT',
@@ -1148,7 +1176,7 @@
         opponentModeLabel: '制對手',
         modeAi: '𢢲機',
         modePvp: '𠄩𠊛𢢲',
-        aiLevelLabel: '級機',
+        aiLevelLabel: '級機 (1–12)',
         matchClockLabel: '銅湖盤棋',
         clockOn: '銅湖: 𢵰',
         clockOff: '銅湖: 沒',
@@ -1203,7 +1231,7 @@
         opponentModeLabel: 'Gegnermodus',
         modeAi: 'vs KI-Bot',
         modePvp: '2 Spieler',
-        aiLevelLabel: 'KI-Stufe',
+        aiLevelLabel: 'KI-Stufe (1–12)',
         matchClockLabel: 'Partieuhr',
         clockOn: 'Uhr: AN',
         clockOff: 'Uhr: AUS',
@@ -1258,7 +1286,7 @@
         opponentModeLabel: '対戦モード',
         modeAi: 'vs AIボット',
         modePvp: '2人対戦',
-        aiLevelLabel: 'AIレベル',
+        aiLevelLabel: 'AIレベル (1–12)',
         matchClockLabel: '対局時計',
         clockOn: '時計: オン',
         clockOff: '時計: オフ',
@@ -1313,7 +1341,7 @@
         opponentModeLabel: 'प्रतिद्वंद्वी मोड',
         modeAi: 'vs AI बॉट',
         modePvp: '2 खिलाड़ी',
-        aiLevelLabel: 'AI स्तर',
+        aiLevelLabel: 'AI स्तर (1–12)',
         matchClockLabel: 'मैच घड़ी',
         clockOn: 'घड़ी: चालू',
         clockOff: 'घड़ी: बंद',
@@ -1368,7 +1396,7 @@
         opponentModeLabel: 'โหมดผู้เล่น',
         modeAi: 'สู้กับ AI',
         modePvp: '2 ผู้เล่น',
-        aiLevelLabel: 'ระดับ AI',
+        aiLevelLabel: 'ระดับ AI (1–12)',
         matchClockLabel: 'นาฬิกาการแข่งขัน',
         clockOn: 'นาฬิกา: เปิด',
         clockOff: 'นาฬิกา: ปิด',
@@ -1423,7 +1451,7 @@
         opponentModeLabel: 'نمط المنافس',
         modeAi: 'ضد الذكاء',
         modePvp: 'لاعبان',
-        aiLevelLabel: 'مستوى الذكاء',
+        aiLevelLabel: 'مستوى الذكاء (1–12)',
         matchClockLabel: 'ساعة المباراة',
         clockOn: 'الساعة: تشغيل',
         clockOff: 'الساعة: إيقاف',
@@ -1837,7 +1865,7 @@
     // =========================================================================
     // 4. POSITION EVALUATION ENGINE & MINIMAX AI BOT
     // =========================================================================
-    function evaluateBoardCentipawns(board) {
+    function evaluateBoardCentipawns(board, cfg = AI_LEVEL_CONFIG[state.aiLevel] || AI_LEVEL_CONFIG[2]) {
       let score = 0;
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
@@ -1855,7 +1883,9 @@
           else if (type === 'q') pos = PST_QUEEN[tableRow][c];
           else if (type === 'k') pos = PST_KING[tableRow][c];
 
-          const total = base + pos;
+          const isCenter = (r === 3 || r === 4) && (c === 3 || c === 4);
+          const centerTerm = isCenter ? cfg.centerBonus : 0;
+          const total = base + pos + centerTerm;
           score += color === 'w' ? total : -total;
         }
       }
@@ -1910,25 +1940,32 @@
       blackFill.style.height = `${blackPct}%`;
     }
 
-    function minimax(board, depth, alpha, beta, maximizingWhite) {
+    function scoreMoveForOrdering(move) {
+      let s = 0;
+      if (move.captured) s += (PIECE_VALUES[pieceType(move.captured)] || 100) * 10 - (PIECE_VALUES[pieceType(move.piece)] || 100);
+      if (move.promotion) s += 800;
+      if (move.castle) s += 120;
+      return s;
+    }
+
+
+    function minimax(board, depth, alpha, beta, maximizingWhite, cfg) {
       const color = maximizingWhite ? 'w' : 'b';
       const moves = generateLegalMovesForColor(board, color);
       if (depth === 0 || moves.length === 0) {
         if (moves.length === 0) {
-          if (isKingInCheck(board, color)) {
-            return maximizingWhite ? -99999 - depth : 99999 + depth;
-          }
+          if (isKingInCheck(board, color)) return maximizingWhite ? -99999 - depth : 99999 + depth;
           return 0;
         }
-        return evaluateBoardCentipawns(board);
+        return evaluateBoardCentipawns(board, cfg);
       }
 
-      moves.sort((a, b) => (b.captured ? 1 : 0) - (a.captured ? 1 : 0));
+      moves.sort((a, b) => scoreMoveForOrdering(b) - scoreMoveForOrdering(a));
 
       if (maximizingWhite) {
         let maxEval = -Infinity;
         for (const m of moves) {
-          const ev = minimax(simulateMove(board, m), depth - 1, alpha, beta, false);
+          const ev = minimax(simulateMove(board, m), depth - 1, alpha, beta, false, cfg);
           if (ev > maxEval) maxEval = ev;
           if (ev > alpha) alpha = ev;
           if (beta <= alpha) break;
@@ -1937,7 +1974,7 @@
       } else {
         let minEval = Infinity;
         for (const m of moves) {
-          const ev = minimax(simulateMove(board, m), depth - 1, alpha, beta, true);
+          const ev = minimax(simulateMove(board, m), depth - 1, alpha, beta, true, cfg);
           if (ev < minEval) minEval = ev;
           if (ev < beta) beta = ev;
           if (beta <= alpha) break;
@@ -1949,25 +1986,22 @@
     function chooseBestAiMove(board) {
       const legalMoves = generateLegalMovesForColor(board, 'b');
       if (legalMoves.length === 0) return null;
+      const cfg = AI_LEVEL_CONFIG[state.aiLevel] || AI_LEVEL_CONFIG[2];
+      const ordered = legalMoves.slice().sort((a, b) => scoreMoveForOrdering(b) - scoreMoveForOrdering(a));
 
-      const levelConfig = {
-        1: { depth: 1, jitter: 160 },
-        2: { depth: 2, jitter: 55 },
-        3: { depth: 3, jitter: 15 },
-        4: { depth: 3, jitter: 0 },
-      };
-      const cfg = levelConfig[state.aiLevel] || levelConfig[2];
-
-      let bestMove = legalMoves[0];
+      let bestMove = ordered[0];
       let bestScore = Infinity;
 
-      for (const m of legalMoves) {
+      for (const m of ordered) {
         const after = simulateMove(board, m);
-        const baseEval = minimax(after, cfg.depth - 1, -Infinity, Infinity, true);
+        const whiteMobility = generateLegalMovesForColor(after, 'w').length;
+        const blackMobility = generateLegalMovesForColor(after, 'b').length;
+        const mobilityDiff = (whiteMobility - blackMobility) * cfg.mobilityWeight;
+        const baseEval = minimax(after, cfg.depth - 1, -Infinity, Infinity, true, cfg) + mobilityDiff;
         const noise = cfg.jitter > 0 ? (Math.random() - 0.5) * cfg.jitter : 0;
-        const score = baseEval + noise;
-        if (score < bestScore) {
-          bestScore = score;
+        const totalScore = baseEval + noise;
+        if (totalScore < bestScore) {
+          bestScore = totalScore;
           bestMove = m;
         }
       }
@@ -2099,7 +2133,9 @@
       }
 
       if (tier === 'extreme') {
-        if (Math.random() < 0.5) {
+        const mode = randInt(0, 3);
+
+        if (mode === 0) {
           const ax = randInt(-3, 5);
           const ay = randInt(-3, 5);
           const az = randInt(-3, 5);
@@ -2108,167 +2144,209 @@
           const bz = randInt(-2, 7);
           const axis = randInt(0, 2);
           const ans = axis === 0 ? bx - ax : axis === 1 ? by - ay : bz - az;
-          const axisVi = axis === 0 ? 'hoành độ (x)' : axis === 1 ? 'tung độ (y)' : 'cao độ (z)';
-          const axisRu = axis === 0 ? 'координату x' : axis === 1 ? 'координату y' : 'координату z';
-          const axisEn = axis === 0 ? 'x-coordinate' : axis === 1 ? 'y-coordinate' : 'z-coordinate';
-
-          const prompt =
-            lang === 'vi'
-              ? `Trong không gian Oxyz, cho hai điểm A(${ax}; ${ay}; ${az}) và B(${bx}; ${by}; ${bz}).\nTìm ${axisVi} của vectơ AB.`
-              : lang === 'ru'
-              ? `В пространстве Oxyz даны точки A(${ax}; ${ay}; ${az}) и B(${bx}; ${by}; ${bz}).\nНайдите ${axisRu} вектора AB.`
-              : `In 3D space Oxyz, given points A(${ax}, ${ay}, ${az}) and B(${bx}, ${by}, ${bz}).\nFind the ${axisEn} of vector AB.`;
-          const hint =
-            lang === 'vi'
-              ? `Vectơ AB = (xB - xA; yB - yA; zB - zA).`
-              : lang === 'ru'
-              ? `Вектор AB = (xB - xA; yB - yA; zB - zA).`
-              : `Vector AB = (xB - xA, yB - yA, zB - zA).`;
+          const axisLabel = axis === 0 ? 'x' : axis === 1 ? 'y' : 'z';
           return {
             type: 'choice',
             tierLabel: 'Extreme • 3D Vector',
             seconds: 45,
-            points: 600,
-            prompt,
+            points: 650,
+            prompt:
+              lang === 'vi'
+                ? `Cho A(${ax}; ${ay}; ${az}) và B(${bx}; ${by}; ${bz}). Tìm tọa độ ${axisLabel} của vectơ AB.`
+                : lang === 'ru'
+                ? `Даны A(${ax}; ${ay}; ${az}) и B(${bx}; ${by}; ${bz}). Найдите координату ${axisLabel} вектора AB.`
+                : `Given A(${ax}, ${ay}, ${az}) and B(${bx}, ${by}, ${bz}), find the ${axisLabel}-coordinate of vector AB.`,
             choices: buildNumericChoices(ans, 1),
             correctChoice: String(ans),
-            hint,
+            hint: 'AB = (x₂ - x₁, y₂ - y₁, z₂ - z₁)',
           };
         }
 
-        const c = randInt(1, 3);
-        const k = randInt(1, 4);
-        const lower = randInt(0, 1);
-        const upper = randInt(2, 3);
-        const F = (x) => c * x * x * x + k * x * x;
-        const ans = F(upper) - F(lower);
-        const prompt =
-          lang === 'vi'
-            ? `Tính tích phân xác định I = ∫_${lower}^${upper} (${3 * c}x² + ${2 * k}x) dx.\nGiá trị của I bằng bao nhiêu?`
-            : lang === 'ru'
-            ? `Вычислите определённый интеграл I = ∫_${lower}^${upper} (${3 * c}x² + ${2 * k}x) dx.\nЧему равно значение I?`
-            : `Evaluate the definite integral I = ∫_${lower}^${upper} (${3 * c}x² + ${2 * k}x) dx.\nWhat is the value of I?`;
-        const hint =
-          lang === 'vi'
-            ? `Nguyên hàm F(x) = ${c}x³ + ${k}x², tính F(${upper}) - F(${lower}).`
-            : lang === 'ru'
-            ? `Первообразная F(x) = ${c}x³ + ${k}x², вычислите F(${upper}) - F(${lower}).`
-            : `Antiderivative F(x) = ${c}x³ + ${k}x², compute F(${upper}) - F(${lower}).`;
+        if (mode === 1) {
+          const a = randInt(2, 4);
+          const b = randInt(1, 3);
+          const c = randInt(2, 6);
+          const x0 = randInt(1, 3);
+          const ans = 3 * a * x0 * x0 + 2 * a * x0 + (b - c);
+          return {
+            type: 'choice',
+            tierLabel: 'Extreme • Derivative',
+            seconds: 45,
+            points: 650,
+            prompt:
+              lang === 'vi'
+                ? `Cho f(x) = (${a}x² + ${b})(x + 1) - ${c}x. Tính giá trị đạo hàm f'(${x0}).`
+                : lang === 'ru'
+                ? `Дана f(x) = (${a}x² + ${b})(x + 1) - ${c}x. Найдите f'(${x0}).`
+                : `Given f(x) = (${a}x² + ${b})(x + 1) - ${c}x, find f'(${x0}).`,
+            choices: buildNumericChoices(ans, 3),
+            correctChoice: String(ans),
+            hint: '(u·v)\' = u\'v + uv\',  (xⁿ)\' = n·xⁿ⁻¹',
+          };
+        }
+
+        if (mode === 2) {
+          const k = randInt(2, 6);
+          const ans = 8 * k + 16;
+          return {
+            type: 'choice',
+            tierLabel: 'Extreme • Integral',
+            seconds: 45,
+            points: 650,
+            prompt:
+              lang === 'vi'
+                ? `Tính tích phân xác định I = ∫₀⁴ (${k}x + 3√x) dx.`
+                : lang === 'ru'
+                ? `Вычислите определённый интеграл I = ∫₀⁴ (${k}x + 3√x) dx.`
+                : `Evaluate the definite integral I = ∫₀⁴ (${k}x + 3√x) dx.`,
+            choices: buildNumericChoices(ans, 4),
+            correctChoice: String(ans),
+            hint: '∫ (3cx² + 2kx) dx = cx³ + kx² + C',
+          };
+        }
+
+        const denomPool = [4, 5, 8, 10];
+        const bCount = denomPool[randInt(0, denomPool.length - 1)];
+        const abCount = randInt(1, bCount - 1);
+        const ans = Number((abCount / bCount).toFixed(2));
         return {
           type: 'choice',
-          tierLabel: 'Extreme • Integral',
+          tierLabel: 'Extreme • Cond. Probability',
           seconds: 45,
-          points: 600,
-          prompt,
-          choices: buildNumericChoices(ans, 2),
+          points: 700,
+          prompt:
+            lang === 'vi'
+              ? `Trong một nhóm, có ${bCount} học sinh thích cờ vua (sự kiện B), trong đó ${abCount} học sinh vừa thích cờ vua vừa thích giải tích (sự kiện A ∩ B). Tính xác suất có điều kiện P(A | B) (làm tròn 2 chữ số thập phân).`
+              : lang === 'ru'
+              ? `В группе ${bCount} человек любят шахматы (событие B), из них ${abCount} любят и шахматы, и анализ (A ∩ B). Найдите условную вероятность P(A | B) (до сотых).`
+              : `Among ${bCount} players who like chess (event B), ${abCount} also like calculus (event A ∩ B). Find the conditional probability P(A | B) (to 2 decimal places).`,
+          choices: buildNumericChoices(ans, 0.15),
           correctChoice: String(ans),
-          hint,
+          hint: 'P(A | B) = P(A ∩ B) / P(B)',
         };
       }
 
       if (tier === 'superExtreme') {
-        const variant = randInt(0, 2);
+        const mode = randInt(0, 4);
 
-        if (variant === 0) {
-          const ax = randInt(-4, 6);
-          const ay = randInt(-4, 6);
-          const az = randInt(-4, 6);
-          const bx = randInt(-4, 6);
-          const by = randInt(-4, 6);
-          const bz = randInt(-4, 6);
-          const cx = randInt(-3, 5);
-          const cy = randInt(-3, 5);
-          const cz = randInt(-3, 5);
+        if (mode === 0) {
+          const ax = randInt(-3, 4);
+          const ay = randInt(-3, 4);
+          const az = randInt(-3, 4);
+          const bx = randInt(-2, 5);
+          const by = randInt(-2, 5);
+          const bz = randInt(-2, 5);
+          const cx = randInt(-2, 4);
+          const cy = randInt(-2, 4);
+          const cz = randInt(-2, 4);
           const k = randInt(2, 3);
           const axis = randInt(0, 2);
-
           const ans =
             axis === 0
               ? bx - ax + k * cx
               : axis === 1
               ? by - ay + k * cy
               : bz - az + k * cz;
-
-          const axisVi = axis === 0 ? 'hoành độ (x)' : axis === 1 ? 'tung độ (y)' : 'cao độ (z)';
-          const axisRu = axis === 0 ? 'координату x' : axis === 1 ? 'координату y' : 'координату z';
-          const axisEn = axis === 0 ? 'x-coordinate' : axis === 1 ? 'y-coordinate' : 'z-coordinate';
-
-          const prompt =
-            lang === 'vi'
-              ? `Trong không gian Oxyz, cho hai điểm A(${ax}; ${ay}; ${az}), B(${bx}; ${by}; ${bz}) và vectơ c = (${cx}; ${cy}; ${cz}).\nTìm ${axisVi} của vectơ u = AB + ${k}c.`
-              : lang === 'ru'
-              ? `В пространстве Oxyz даны точки A(${ax}; ${ay}; ${az}), B(${bx}; ${by}; ${bz}) и вектор c = (${cx}; ${cy}; ${cz}).\nНайдите ${axisRu} вектора u = AB + ${k}c.`
-              : `In 3D space Oxyz, given points A(${ax}, ${ay}, ${az}), B(${bx}, ${by}, ${bz}), and vector c = (${cx}, ${cy}, ${cz}).\nFind the ${axisEn} of vector u = AB + ${k}c.`;
-          const hint =
-            lang === 'vi'
-              ? `Tính AB = (xB - xA; yB - yA; zB - zA), sau đó cộng với ${k}c.`
-              : lang === 'ru'
-              ? `Вычислите AB = (xB - xA; yB - yA; zB - zA), затем прибавьте ${k}c.`
-              : `Compute AB = (xB - xA, yB - yA, zB - zA), then add ${k}c.`;
+          const axisLabel = axis === 0 ? 'x' : axis === 1 ? 'y' : 'z';
           return {
             type: 'choice',
-            tierLabel: 'Super Ext • 3D Vector',
+            tierLabel: 'Super Ext • 3D Linear Combo',
             seconds: 45,
-            points: 900,
-            prompt,
-            choices: buildNumericChoices(ans, 1),
+            points: 950,
+            prompt:
+              lang === 'vi'
+                ? `Cho A(${ax}; ${ay}; ${az}), B(${bx}; ${by}; ${bz}), c = (${cx}; ${cy}; ${cz}) và u = AB + ${k}c. Tìm tọa độ ${axisLabel} của u.`
+                : lang === 'ru'
+                ? `Даны A(${ax}; ${ay}; ${az}), B(${bx}; ${by}; ${bz}), c = (${cx}; ${cy}; ${cz}) и u = AB + ${k}c. Найдите координату ${axisLabel} вектора u.`
+                : `Given A(${ax}, ${ay}, ${az}), B(${bx}, ${by}, ${bz}), c = (${cx}, ${cy}, ${cz}), and u = AB + ${k}c, find the ${axisLabel}-coordinate of u.`,
+            choices: buildNumericChoices(ans, 2),
             correctChoice: String(ans),
-            hint,
+            hint: 'u = AB + k·c',
           };
         }
 
-        if (variant === 1) {
-          const k = randInt(2, 6);
+        if (mode === 1) {
+          const a = randInt(2, 5);
+          const b = randInt(2, 6);
+          const ans = 3 * a + 2 * b;
+          return {
+            type: 'choice',
+            tierLabel: 'Super Ext • Product Derivative',
+            seconds: 45,
+            points: 950,
+            prompt:
+              lang === 'vi'
+                ? `Cho f(x) = (${a}x² + ${b}x)·eˣ. Đạo hàm tại x = 1 có dạng f'(1) = M·e. Tìm hệ số nguyên M.`
+                : lang === 'ru'
+                ? `Дана f(x) = (${a}x² + ${b}x)·eˣ. Производная при x = 1 равна f'(1) = M·e. Найдите M.`
+                : `Given f(x) = (${a}x² + ${b}x)·eˣ, its derivative at x = 1 is f'(1) = M·e. Find the integer M.`,
+            choices: buildNumericChoices(ans, 3),
+            correctChoice: String(ans),
+            hint: '(u·v)\' = u\'v + uv\',  (xⁿ)\' = n·xⁿ⁻¹',
+          };
+        }
+
+        if (mode === 2) {
+          const k = randInt(2, 9);
           const ans = k;
-          const prompt =
-            lang === 'vi'
-              ? `Tính tích phân xác định I = ∫₀^(π/2) (${k}·cos(x)) dx.\nGiá trị của I bằng bao nhiêu?`
-              : lang === 'ru'
-              ? `Вычислите определённый интеграл I = ∫₀^(π/2) (${k}·cos(x)) dx.\nЧему равно значение I?`
-              : `Evaluate the definite integral I = ∫₀^(π/2) (${k}·cos(x)) dx.\nWhat is the value of I?`;
-          const hint =
-            lang === 'vi'
-              ? `Nguyên hàm của ${k}cos(x) là ${k}sin(x); sin(π/2) = 1, sin(0) = 0.`
-              : lang === 'ru'
-              ? `Первообразная ${k}cos(x) равна ${k}sin(x); sin(π/2) = 1, sin(0) = 0.`
-              : `Antiderivative of ${k}cos(x) is ${k}sin(x); sin(π/2) = 1, sin(0) = 0.`;
           return {
             type: 'choice',
-            tierLabel: 'Super Ext • Integral',
+            tierLabel: 'Super Ext • Trig Integral',
             seconds: 45,
-            points: 900,
-            prompt,
+            points: 950,
+            prompt:
+              lang === 'vi'
+                ? `Tính tích phân xác định I = ∫₀^(π/2) (${k}·cos(x)) dx.`
+                : lang === 'ru'
+                ? `Вычислите определённый интеграл I = ∫₀^(π/2) (${k}·cos(x)) dx.`
+                : `Evaluate the definite integral I = ∫₀^(π/2) (${k}·cos(x)) dx.`,
             choices: buildNumericChoices(ans, 1),
             correctChoice: String(ans),
-            hint,
+            hint: '∫ cos(u) du = sin(u) + C',
           };
         }
 
-        const a = randInt(2, 5);
-        const b = randInt(1, 4);
-        const x0 = randInt(2, 4);
-        const ans = 3 * a * x0 * x0 + 2 * b * x0;
-        const prompt =
-          lang === 'vi'
-            ? `Cho hàm số f(x) = ${a}x³ + ${b}x² - 7. Đạo hàm f'(${x0}) tại điểm x = ${x0} bằng bao nhiêu?`
-            : lang === 'ru'
-            ? `Дана функция f(x) = ${a}x³ + ${b}x² - 7. Чему равна производная f'(${x0}) в точке x = ${x0}?`
-            : `Given f(x) = ${a}x³ + ${b}x² - 7, what is the derivative f'(${x0}) at x = ${x0}?`;
-        const hint =
-          lang === 'vi'
-            ? `f'(x) = ${3 * a}x² + ${2 * b}x, thay x = ${x0}.`
-            : lang === 'ru'
-            ? `f'(x) = ${3 * a}x² + ${2 * b}x, подставьте x = ${x0}.`
-            : `f'(x) = ${3 * a}x² + ${2 * b}x, then substitute x = ${x0}.`;
+        if (mode === 3) {
+          const r1 = randInt(2, 8);
+          const r2 = randInt(2, 8);
+          const evenSum = (r1 + r2) % 2 === 0 ? r1 + r2 : r1 + r2 + 1;
+          const r2Adj = Math.min(9, evenSum - r1);
+          const actualSum = r1 + r2Adj;
+          const ans = Number((actualSum / 20).toFixed(2));
+          return {
+            type: 'choice',
+            tierLabel: 'Super Ext • Total Probability',
+            seconds: 45,
+            points: 1000,
+            prompt:
+              lang === 'vi'
+                ? `Hộp I có ${r1} bi đỏ và ${10 - r1} bi xanh; Hộp II có ${r2Adj} bi đỏ và ${10 - r2Adj} bi xanh. Chọn ngẫu nhiên một hộp (xác suất 0.5 mỗi hộp) rồi rút 1 bi. Tính xác suất rút được bi đỏ (làm tròn 2 chữ số thập phân).`
+                : lang === 'ru'
+                ? `В урне I ${r1} красных и ${10 - r1} синих шаров; в урне II ${r2Adj} красных и ${10 - r2Adj} синих. Выбирают урну случайно (0.5/0.5) и берут шар. Найдите P(красный) (до сотых).`
+                : `Urn I has ${r1} red & ${10 - r1} blue balls; Urn II has ${r2Adj} red & ${10 - r2Adj} blue balls. Pick an urn uniformly (0.5 each) and draw 1 ball. Find P(Red) (to 2 decimals).`,
+            choices: buildNumericChoices(ans, 0.05),
+            correctChoice: String(ans),
+            hint: 'P(A) = ∑ P(Hᵢ)·P(A | Hᵢ)',
+          };
+        }
+
+        const b = randInt(6, 12);
+        const inter = randInt(2, b - 2);
+        const ans = Number((inter / b).toFixed(2));
         return {
           type: 'choice',
-          tierLabel: 'Super Extreme',
+          tierLabel: 'Super Ext • Bayes / Cond. Prob.',
           seconds: 45,
-          points: 900,
-          prompt,
-          choices: buildNumericChoices(ans, 3),
+          points: 1000,
+          prompt:
+            lang === 'vi'
+              ? `Cho hai biến cố A và B có P(B) = ${b}/20 và P(A ∩ B) = ${inter}/20. Tính xác suất có điều kiện P(A | B) (làm tròn 2 chữ số thập phân).`
+              : lang === 'ru'
+              ? `Для событий A и B известно P(B) = ${b}/20 и P(A ∩ B) = ${inter}/20. Найдите условную вероятность P(A | B) (до сотых).`
+              : `For events A and B, P(B) = ${b}/20 and P(A ∩ B) = ${inter}/20. Compute conditional probability P(A | B) (to 2 decimal places).`,
+          choices: buildNumericChoices(ans, 0.05),
           correctChoice: String(ans),
-          hint,
+          hint: 'P(A | B) = P(A ∩ B) / P(B)',
         };
       }
 
@@ -3125,25 +3203,152 @@
 
     function generateSpatialGeometryCheckmateQuestion(move) {
       const lang = state.lang;
-      const dx = Math.abs(move.to.c - move.from.c) || 2;
-      const dy = Math.abs(move.to.r - move.from.r) || 3;
-      const dz = randInt(2, 6);
-      const ans = Number(Math.sqrt(dx * dx + dy * dy + dz * dz).toFixed(2));
-      const prompt =
-        lang === 'vi'
-          ? `Đòn Chiếu Bí Hình Học 3D: Quân cờ di chuyển theo vectơ không gian Δ = (${dx}; ${dy}; ${dz}). Tính độ dài đường chéo không gian |Δ| (làm tròn 2 chữ số thập phân):`
-          : lang === 'ru'
-          ? `Геометрический мат 3D: Фигура перемещается по пространственному вектору Δ = (${dx}; ${dy}; ${dz}). Найдите длину вектора |Δ| (до сотых):`
-          : `3D Geometry Checkmate Strike: The piece strikes along spatial vector Δ = (${dx}, ${dy}, ${dz}). Calculate the 3D Euclidean distance |Δ| (rounded to 2 decimal places):`;
-      const hint = `|Δ| = √(${dx}² + ${dy}² + ${dz}²) = √${dx * dx + dy * dy + dz * dz}`;
+      const mode = randInt(0, 3);
+
+      // Mode 0: Angle (in degrees) between two 3D vectors u and v (orthogonal or 60-deg construction)
+      if (mode === 0) {
+        const angleType = randInt(0, 1);
+        if (angleType === 0) {
+          // Angle = 90 deg: u = (a, b, c), v = (b, -a, 0) => u . v = ab - ab = 0
+          const a = randInt(2, 6);
+          const b = randInt(2, 6);
+          const c = randInt(1, 5);
+          const ux = a, uy = b, uz = c;
+          const vx = b, vy = -a, vz = 0;
+          const prompts = {
+            en: `3D Checkmate Strike (Vector Angle): Find the angle θ (in degrees) between u = (${ux}, ${uy}, ${uz}) and v = (${vx}, ${vy}, ${vz}).`,
+            ru: `Геометрический мат 3D (Угол векторов): Найдите угол θ (в градусах) между u = (${ux}; ${uy}; ${uz}) и v = (${vx}; ${vy}; ${vz}).`,
+            vi: `Đòn Chiếu Bí Hình Học 3D (Góc Hai Vectơ): Tính góc θ (độ) giữa u = (${ux}; ${uy}; ${uz}) và v = (${vx}; ${vy}; ${vz}).`,
+            nom: `𨁥照秘幾何 3D（角向量）：算角 θ（度）間 u = (${ux}; ${uy}; ${uz}) 共 v = (${vx}; ${vy}; ${vz})。`,
+            de: `3D-Geometrie-Mattstoß (Vektorwinkel): Berechnen Sie den Winkel θ (in Grad) zwischen u = (${ux}, ${uy}, ${uz}) und v = (${vx}, ${vy}, ${vz}).`,
+            ja: `3D幾何チェックメイト（ベクトル角）：u = (${ux}, ${uy}, ${uz}) と v = (${vx}, ${vy}, ${vz}) のなす角 θ（度）を求めよ。`,
+            hi: `3D ज्यामिति चेकमेट (सदिश कोण): u = (${ux}, ${uy}, ${uz}) और v = (${vx}, ${vy}, ${vz}) के बीच का कोण θ (अंश में) ज्ञात करें।`,
+            th: `โจมตีรุกฆาตเรขาคณิต 3D (มุมระหว่างเวกเตอร์): หามุม θ (องศา) ระหว่าง u = (${ux}, ${uy}, ${uz}) และ v = (${vx}, ${vy}, ${vz})`,
+            ar: `ضربة كش مات هندسية 3D (زاوية المتجهات): أوجد الزاوية θ (بالدرجات) بين u = (${ux}, ${uy}, ${uz}) و v = (${vx}, ${vy}, ${vz}).`,
+          };
+          return {
+            type: 'choice',
+            tierLabel: '3D Strike • Vector Angle',
+            seconds: 120,
+            points: 1600,
+            prompt: prompts[lang] || prompts.en,
+            choices: shuffleArray(['90', '60', '45', '30']),
+            correctChoice: '90',
+            hint: 'cos θ = (u · v) / (|u|·|v|)',
+          };
+        } else {
+          // Angle = 60 deg: u = (k, 0, 0), v = (k, k*sqrt(3), 0) -> cos(60) = 0.5
+          const k = randInt(2, 5);
+          const s3 = Number((k * Math.sqrt(3)).toFixed(2));
+          const prompts = {
+            en: `3D Checkmate Strike (Vector Angle): Let u = (${k}, 0, 0) and v = (${k}, ${s3}, 0). Find θ (in degrees, rounded to nearest integer).`,
+            ru: `Геометрический мат 3D (Угол векторов): Пусть u = (${k}; 0; 0) и v = (${k}; ${s3}; 0). Найдите θ (в градусах, до целого).`,
+            vi: `Đòn Chiếu Bí Hình Học 3D (Góc Hai Vectơ): Cho u = (${k}; 0; 0) và v = (${k}; ${s3}; 0). Tìm góc θ (độ, làm tròn số nguyên).`,
+            nom: `𨁥照秘幾何 3D（角向量）：設 u = (${k}; 0; 0) 共 v = (${k}; ${s3}; 0)。算 θ（度，圓整數）。`,
+            de: `3D-Geometrie-Mattstoß (Vektorwinkel): Gegeben sind u = (${k}, 0, 0) und v = (${k}, ${s3}, 0). Berechnen Sie θ (in Grad, ganzzahlig).`,
+            ja: `3D幾何チェックメイト（ベクトル角）：u = (${k}, 0, 0)、v = (${k}, ${s3}, 0) とする。角 θ（度・整数）を求めよ。`,
+            hi: `3D ज्यामिति चेकमेट (सदिश कोण): u = (${k}, 0, 0) और v = (${k}, ${s3}, 0) के लिए कोण θ (अंश, पूर्णांक में) ज्ञात करें।`,
+            th: `โจมตีรุกฆาตเรขาคณิต 3D (มุมระหว่างเวกเตอร์): กำหนด u = (${k}, 0, 0) และ v = (${k}, ${s3}, 0) หามุม θ (องศา จำนวนเต็ม)`,
+            ar: `ضربة كش مات هندسية 3D (زاوية المتجهات): ليكن u = (${k}, 0, 0) و v = (${k}, ${s3}, 0). أوجد الزاوية θ (بالدرجات لأقرب عدد صحيح).`,
+          };
+          return {
+            type: 'choice',
+            tierLabel: '3D Strike • Vector Angle',
+            seconds: 120,
+            points: 1650,
+            prompt: prompts[lang] || prompts.en,
+            choices: shuffleArray(['60', '30', '45', '120']),
+            correctChoice: '60',
+            hint: 'cos θ = (u · v) / (|u|·|v|)',
+          };
+        }
+      }
+
+      // Mode 1: Dot product & exact cosine of angle between 3D vectors
+      if (mode === 1) {
+        const ax = randInt(1, 4), ay = randInt(-3, 4), az = randInt(1, 4);
+        const bx = randInt(-3, 4), by = randInt(1, 4), bz = randInt(-2, 4);
+        const dot = ax * bx + ay * by + az * bz;
+        const normA = Math.sqrt(ax * ax + ay * ay + az * az);
+        const normB = Math.sqrt(bx * bx + by * by + bz * bz);
+        const cosVal = Number((dot / (normA * normB)).toFixed(2));
+        const prompts = {
+          en: `3D Checkmate Strike (Cosine of Angle): Given a = (${ax}, ${ay}, ${az}) and b = (${bx}, ${by}, ${bz}), compute cos(a, b) (rounded to 2 decimal places):`,
+          ru: `Геометрический мат 3D (Косинус угла): Даны a = (${ax}; ${ay}; ${az}) и b = (${bx}; ${by}; ${bz}). Вычислите cos(a, b) (до сотых):`,
+          vi: `Đòn Chiếu Bí Hình Học 3D (Côsin Góc): Cho a = (${ax}; ${ay}; ${az}) và b = (${bx}; ${by}; ${bz}). Tính cos(a, b) (làm tròn 2 chữ số thập phân):`,
+          nom: `𨁥照秘幾何 3D（餘弦角）：設 a = (${ax}; ${ay}; ${az}) 共 b = (${bx}; ${by}; ${bz})。算 cos(a, b)（圓 2 數十𤰿）：`,
+          de: `3D-Geometrie-Mattstoß (Kosinus des Winkels): Gegeben sind a = (${ax}, ${ay}, ${az}) und b = (${bx}, ${by}, ${bz}). Berechnen Sie cos(a, b) (auf 2 Nachkommastellen):`,
+          ja: `3D幾何チェックメイト（余弦）：a = (${ax}, ${ay}, ${az})、b = (${bx}, ${by}, ${bz}) のとき cos(a, b) を求めよ（小数第2位）：`,
+          hi: `3D ज्यामिति चेकमेट (कोण की कोज्या): a = (${ax}, ${ay}, ${az}) और b = (${bx}, ${by}, ${bz}) के लिए cos(a, b) (2 दशमलव स्थानों तक) निकालें:`,
+          th: `โจมตีรุกฆาตเรขาคณิต 3D (โคไซน์ของมุม): กำหนด a = (${ax}, ${ay}, ${az}) และ b = (${bx}, ${by}, ${bz}) จงหา cos(a, b) (ทศนิยม 2 ตำแหน่ง):`,
+          ar: `ضربة كش مات هندسية 3D (جيب تمام الزاوية): للمتجهين a = (${ax}, ${ay}, ${az}) و b = (${bx}, ${by}, ${bz})، احسب cos(a, b) (لمنزلتين عشريتين):`,
+        };
+        return {
+          type: 'typed',
+          tierLabel: '3D Strike • Cos(u, v)',
+          seconds: 120,
+          points: 1750,
+          prompt: prompts[lang] || prompts.en,
+          correctNumeric: cosVal,
+          hint: 'cos θ = (a₁b₁ + a₂b₂ + a₃b₃) / (√(a₁²+a₂²+a₃²) · √(b₁²+b₂²+b₃²))',
+        };
+      }
+
+      // Mode 2: Magnitude of cross product |u x v| (parallelogram area in 3D)
+      if (mode === 2) {
+        const ux = randInt(1, 3), uy = randInt(0, 3), uz = randInt(0, 3);
+        const vx = randInt(0, 3), vy = randInt(1, 3), vz = randInt(0, 3);
+        const cx = uy * vz - uz * vy;
+        const cy = uz * vx - ux * vz;
+        const cz = ux * vy - uy * vx;
+        const mag = Number(Math.sqrt(cx * cx + cy * cy + cz * cz).toFixed(2));
+        const prompts = {
+          en: `3D Checkmate Strike (Cross Product Norm): Find |u × v| for u = (${ux}, ${uy}, ${uz}) and v = (${vx}, ${vy}, ${vz}) (rounded to 2 decimal places):`,
+          ru: `Геометрический мат 3D (Модуль векторного произведения): Найдите |u × v| для u = (${ux}; ${uy}; ${uz}) и v = (${vx}; ${vy}; ${vz}) (до сотых):`,
+          vi: `Đòn Chiếu Bí Hình Học 3D (Độ Dài Tích Có Hướng): Tính |u × v| với u = (${ux}; ${uy}; ${uz}) và v = (${vx}; ${vy}; ${vz}) (làm tròn 2 chữ số thập phân):`,
+          nom: `𨁥照秘幾何 3D（積有向長）：算 |u × v| 與 u = (${ux}; ${uy}; ${uz}) 共 v = (${vx}; ${vy}; ${vz})（圓 2 數十𤰿）：`,
+          de: `3D-Geometrie-Mattstoß (Kreuzproduktbetrag): Berechnen Sie |u × v| für u = (${ux}, ${uy}, ${uz}) und v = (${vx}, ${vy}, ${vz}) (auf 2 Nachkommastellen):`,
+          ja: `3D幾何チェックメイト（外積の大きさ）：u = (${ux}, ${uy}, ${uz})、v = (${vx}, ${vy}, ${vz}) の |u × v| を求めよ（小数第2位）：`,
+          hi: `3D ज्यामिति चेकमेट (सदिश गुणन का परिमाण): u = (${ux}, ${uy}, ${uz}) और v = (${vx}, ${vy}, ${vz}) के लिए |u × v| (2 दशमलव स्थानों तक) ज्ञात करें:`,
+          th: `โจมตีรุกฆาตเรขาคณิต 3D (ขนาดผลคูณไขว้): หา |u × v| สำหรับ u = (${ux}, ${uy}, ${uz}) และ v = (${vx}, ${vy}, ${vz}) (ทศนิยม 2 ตำแหน่ง):`,
+          ar: `ضربة كش مات هندسية 3D (معيار الضرب الاتجاهي): أوجد |u × v| للمتجهين u = (${ux}, ${uy}, ${uz}) و v = (${vx}, ${vy}, ${vz}) (لمنزلتين عشريتين):`,
+        };
+        return {
+          type: 'typed',
+          tierLabel: '3D Strike • |u × v|',
+          seconds: 120,
+          points: 1850,
+          prompt: prompts[lang] || prompts.en,
+          correctNumeric: mag,
+          hint: '|u × v| = √((u₂v₃ - u₃v₂)² + (u₃v₁ - u₁v₃)² + (u₁v₂ - u₂v₁)²)',
+        };
+      }
+
+      // Mode 3: Distance from point M(x0, y0, z0) to plane Ax + By + Cz + D = 0
+      const A = randInt(1, 4), B = randInt(1, 4), C = randInt(1, 4);
+      const x0 = randInt(1, 5), y0 = randInt(1, 5), z0 = randInt(1, 5);
+      const D = randInt(-10, 10);
+      const dist = Number((Math.abs(A * x0 + B * y0 + C * z0 + D) / Math.sqrt(A * A + B * B + C * C)).toFixed(2));
+      const signD = D >= 0 ? `+ ${D}` : `- ${Math.abs(D)}`;
+      const prompts = {
+        en: `3D Checkmate Strike (Point to Plane): Find distance d from M(${x0}, ${y0}, ${z0}) to plane ${A}x + ${B}y + ${C}z ${signD} = 0 (rounded to 2 decimal places):`,
+        ru: `Геометрический мат 3D (От точки до плоскости): Найдите расстояние d от M(${x0}; ${y0}; ${z0}) до плоскости ${A}x + ${B}y + ${C}z ${signD} = 0 (до сотых):`,
+        vi: `Đòn Chiếu Bí Hình Học 3D (Khoảng Cách Điểm Tới Mặt Phẳng): Tính khoảng cách d từ M(${x0}; ${y0}; ${z0}) tới mặt phẳng ${A}x + ${B}y + ${C}z ${signD} = 0 (làm tròn 2 chữ số thập phân):`,
+        nom: `𨁥照秘幾何 3D（距點至面）：算距 d 從 M(${x0}; ${y0}; ${z0}) 至面 ${A}x + ${B}y + ${C}z ${signD} = 0（圓 2 數十𤰿）：`,
+        de: `3D-Geometrie-Mattstoß (Abstand Punkt-Ebene): Berechnen Sie den Abstand d von M(${x0}, ${y0}, ${z0}) zur Ebene ${A}x + ${B}y + ${C}z ${signD} = 0 (auf 2 Nachkommastellen):`,
+        ja: `3D幾何チェックメイト（点と平面の距離）：点 M(${x0}, ${y0}, ${z0}) から平面 ${A}x + ${B}y + ${C}z ${signD} = 0 までの距離 d を求めよ（小数第2位）：`,
+        hi: `3D ज्यामिति चेकमेट (बिंदु से समतल की दूरी): बिंदु M(${x0}, ${y0}, ${z0}) से समतल ${A}x + ${B}y + ${C}z ${signD} = 0 की दूरी d (2 दशमलव स्थानों तक) ज्ञात करें:`,
+        th: `โจมตีรุกฆาตเรขาคณิต 3D (ระยะจากจุดถึงระนาบ): หาระยะ d จากจุด M(${x0}, ${y0}, ${z0}) ถึงระนาบ ${A}x + ${B}y + ${C}z ${signD} = 0 (ทศนิยม 2 ตำแหน่ง):`,
+        ar: `ضربة كش مات هندسية 3D (بعد نقطة عن مستوى): أوجد البعد d من النقطة M(${x0}, ${y0}, ${z0}) إلى المستوى ${A}x + ${B}y + ${C}z ${signD} = 0 (لمنزلتين عشريتين):`,
+      };
       return {
         type: 'typed',
-        tierLabel: '3D Geometry Strike',
+        tierLabel: '3D Strike • Point-Plane',
         seconds: 120,
-        points: 1500,
-        prompt,
-        correctNumeric: ans,
-        hint,
+        points: 1900,
+        prompt: prompts[lang] || prompts.en,
+        correctNumeric: dist,
+        hint: 'd = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²)',
       };
     }
 
@@ -3785,12 +3990,16 @@
         aiLvlCont.classList.toggle('pointer-events-none', state.gameMode !== 'ai');
       }
 
-      [1, 2, 3, 4].forEach((lvl) => {
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach((lvl) => {
         const b = document.getElementById(`aiLvl${lvl}Btn`);
         if (b) {
-          b.className = state.aiLevel === lvl
-            ? 'px-1.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 text-white transition cursor-pointer'
-            : 'px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer';
+          const isActive = state.aiLevel === lvl;
+          const isTitan = lvl === 12;
+          if (isActive) {
+            b.className = isTitan ? 'px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-500 text-slate-950 shadow transition cursor-pointer' : 'px-1.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-600 text-white transition cursor-pointer';
+          } else {
+            b.className = isTitan ? 'px-1.5 py-1 rounded-lg text-[10px] font-bold text-amber-300 hover:text-white transition cursor-pointer' : 'px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition cursor-pointer';
+          }
         }
       });
 
@@ -3900,7 +4109,7 @@
         applyLanguageUI();
       });
 
-      [1, 2, 3, 4].forEach((lvl) => {
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach((lvl) => {
         on(`aiLvl${lvl}Btn`, 'click', () => {
           state.aiLevel = lvl;
           updateSettingsButtonsUI();
@@ -4022,6 +4231,16 @@
           .catch(function () { return null; });
       }
 
+      function showToast(text) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'alert');
+        t.textContent = text;
+        t.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;padding:10px 16px;border-radius:999px;background:#fbbf24;color:#1c1917;box-shadow:0 8px 30px rgba(0,0,0,.45);font:700 14px Inter,system-ui,sans-serif;transition:opacity .4s;';
+        document.body.appendChild(t);
+        setTimeout(function () { t.style.opacity = '0'; }, 3500);
+        setTimeout(function () { t.remove(); }, 4000);
+      }
+
       function showBanner() {
         if (shown) return;
         shown = true;
@@ -4053,7 +4272,15 @@
       }
 
       window.addEventListener('load', function () {
-        fetchHash().then(function (h) { baseline = h; });
+        fetchHash().then(function (h) {
+          baseline = h;
+          if (!h) return;
+          try {
+            var prev = localStorage.getItem('mc_ver');
+            localStorage.setItem('mc_ver', h);
+            if (prev && prev !== h) showToast('Đã cập nhật lên bản mới nhất ✓');
+          } catch (e) {}
+        });
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') check();
         });
