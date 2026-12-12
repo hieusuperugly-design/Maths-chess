@@ -70,6 +70,16 @@
       background: rgba(100, 116, 139, 0.45);
       border-radius: 9999px;
     }
+
+    /* ---- Maths Chess extras ---- */
+    .mc-math{font-family:'STIX Two Text','Cambria Math','Latin Modern Math','Times New Roman',serif;font-size:1.08rem;white-space:pre-line;word-break:break-word}
+    #mathQuestionText{font-family:'STIX Two Text','Cambria Math','Latin Modern Math','Times New Roman',serif;white-space:pre-line}
+    .mc-rpb{padding:.55rem .9rem;border-radius:.75rem;background:#1e293b;color:#f1f5f9;border:1px solid #334155;font-weight:700;cursor:pointer}
+    .mc-rpb:hover{background:#334155}
+    html.mc-hc body{filter:contrast(1.25) saturate(1.1)}
+    html.mc-hc button,html.mc-hc input,html.mc-hc select{outline:1px solid rgba(255,255,255,.55)}
+    html.mc-rm *,html.mc-rm *::before,html.mc-rm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -402,6 +412,18 @@
         >
           Play on Board →
         </button>
+      </div>
+
+      <div id="lookPanel" class="mb-4 p-3 sm:p-4 rounded-2xl border border-slate-800 bg-slate-950/60 space-y-3">
+        <div>
+          <div id="pieceStyleLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Piece style</div>
+          <div id="pieceStyleChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <div id="bgLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Background</div>
+          <div id="bgChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <button id="randomLookBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-md transition cursor-pointer">🎲 Random look</button>
       </div>
 
       <div id="themesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -862,7 +884,7 @@
       return BOARD_THEMES.find((t) => t.id === state.themeId) || BOARD_THEMES[0];
     }
 
-    function buildPieceSvg(pieceCode, theme) {
+    function buildPieceSvgBase(pieceCode, theme) {
       const isWhite = pieceCode[0] === 'w';
       const type = pieceCode[1].toLowerCase();
       const fill = isWhite ? theme.wFill : theme.bFill;
@@ -1026,6 +1048,9 @@
         whiteCapturedLabel: 'White captured:',
         themesTitle: 'Themes & Skins (14 Presets)',
         themesDesc: 'Choose a board color theme and piece skin style — applies immediately on the board.',
+        pieceStyleLabel: 'Piece style',
+        bgLabel: 'Background',
+        randomLook: 'Random look',
         activeThemeStatus: '✓ Active',
         tapToApplyStatus: 'Tap to apply',
         answerTimerLabel: 'Question Answer Timer',
@@ -1081,6 +1106,9 @@
         whiteCapturedLabel: 'Взято белыми:',
         themesTitle: 'Темы и скины (14 наборов)',
         themesDesc: 'Выберите тему доски и стиль фигур — применяется сразу на доске.',
+        pieceStyleLabel: 'Стиль фигур',
+        bgLabel: 'Фон',
+        randomLook: 'Случайный вид',
         activeThemeStatus: '✓ Активна',
         tapToApplyStatus: 'Нажмите, чтобы применить',
         answerTimerLabel: 'Таймер ответа на вопрос',
@@ -1136,6 +1164,9 @@
         whiteCapturedLabel: 'Trắng ăn:',
         themesTitle: 'Chủ Đề & Giao Diện (14 Bộ Mẫu)',
         themesDesc: 'Chọn màu bàn cờ và kiểu quân cờ — cập nhật ngay lập tức trên bàn cờ.',
+        pieceStyleLabel: 'Kiểu quân cờ',
+        bgLabel: 'Nền',
+        randomLook: 'Ngẫu nhiên',
         activeThemeStatus: '✓ Đang dùng',
         tapToApplyStatus: 'Chạm để áp dụng',
         answerTimerLabel: 'Đồng Hồ Trả Lời Câu Hỏi',
@@ -1246,6 +1277,9 @@
         whiteCapturedLabel: 'Weiß geschlagen:',
         themesTitle: 'Themes & Skins (14 Vorlagen)',
         themesDesc: 'Wähle Brettfarben und Figuren-Stil.',
+        pieceStyleLabel: 'Figurenstil',
+        bgLabel: 'Hintergrund',
+        randomLook: 'Zufälliger Look',
         activeThemeStatus: '✓ Aktiv',
         tapToApplyStatus: 'Tippen zum Anwenden',
         answerTimerLabel: 'Fragen-Timer',
@@ -1301,6 +1335,9 @@
         whiteCapturedLabel: '白が取った駒:',
         themesTitle: 'テーマと駒スキン (14種)',
         themesDesc: '盤面カラーと駒スタイルを選択します。',
+        pieceStyleLabel: '駒のスタイル',
+        bgLabel: '背景',
+        randomLook: 'おまかせ',
         activeThemeStatus: '✓ 使用中',
         tapToApplyStatus: 'タップして適用',
         answerTimerLabel: '問題タイマー',
@@ -1356,6 +1393,9 @@
         whiteCapturedLabel: 'सफ़ेद ने लिए:',
         themesTitle: 'थीम और स्किन (14 विकल्प)',
         themesDesc: 'बिसात का रंग और मोहरों की शैली चुनें।',
+        pieceStyleLabel: 'मोहरों की शैली',
+        bgLabel: 'पृष्ठभूमि',
+        randomLook: 'यादृच्छिक रूप',
         activeThemeStatus: '✓ सक्रिय',
         tapToApplyStatus: 'लागू करने के लिए टैप करें',
         answerTimerLabel: 'प्रश्न टाइमर',
@@ -1411,6 +1451,9 @@
         whiteCapturedLabel: 'ขาวกินได้:',
         themesTitle: 'ธีมและสกิน (14 แบบ)',
         themesDesc: 'เลือกสีกระดานและรูปแบบตัวหมาก',
+        pieceStyleLabel: 'สไตล์หมาก',
+        bgLabel: 'พื้นหลัง',
+        randomLook: 'สุ่มลุค',
         activeThemeStatus: '✓ ใช้งานอยู่',
         tapToApplyStatus: 'แตะเพื่อใช้งาน',
         answerTimerLabel: 'ตัวจับเวลาคำถาม',
@@ -1466,6 +1509,9 @@
         whiteCapturedLabel: 'أسر الأبيض:',
         themesTitle: 'السمات والمظاهر (14 نمطًا)',
         themesDesc: 'اختر لون الرقعة وشكل القطع.',
+        pieceStyleLabel: 'نمط القطع',
+        bgLabel: 'الخلفية',
+        randomLook: 'مظهر عشوائي',
         activeThemeStatus: '✓ نشط',
         tapToApplyStatus: 'انقر للتطبيق',
         answerTimerLabel: 'مؤقت السؤال',
@@ -1503,6 +1549,8 @@
       lang: 'en',
       activeSlide: 'board',
       themeId: 'classic-slate',
+      pieceStyle: 'classic',
+      bgId: 'midnight',
       gameMode: 'ai',
       aiLevel: 2,
       clockEnabled: true,
@@ -3817,9 +3865,149 @@
       list.scrollTop = list.scrollHeight;
     }
 
+
+    // =========================================================================
+    // APPEARANCE: piece styles, page backgrounds, saved preferences
+    // =========================================================================
+    const PIECE_STYLES = [
+      { id: 'classic', name: { en: 'Classic', vi: 'Cổ điển', ru: 'Классика' } },
+      { id: 'bold', name: { en: 'Bold', vi: 'Đậm nét', ru: 'Жирный' } },
+      { id: 'soft', name: { en: 'Soft', vi: 'Mềm mại', ru: 'Мягкий' } },
+      { id: 'neon', name: { en: 'Neon', vi: 'Neon', ru: 'Неон' } },
+      { id: 'glyph', name: { en: 'Glyph', vi: 'Ký tự', ru: 'Символы' } },
+    ];
+
+    const BG_STYLES = [
+      { id: 'midnight', name: { en: 'Midnight', vi: 'Nửa đêm', ru: 'Полночь' }, css: '#070c18' },
+      { id: 'aurora', name: { en: 'Aurora', vi: 'Cực quang', ru: 'Аврора' }, css: 'radial-gradient(1100px 560px at 12% -8%, #3730a3 0%, transparent 62%), radial-gradient(900px 480px at 92% 0%, #0f766e 0%, transparent 58%), #070c18' },
+      { id: 'ember', name: { en: 'Ember', vi: 'Than hồng', ru: 'Угли' }, css: 'radial-gradient(1000px 520px at 85% -8%, #9a3412 0%, transparent 62%), #120a05' },
+      { id: 'forest', name: { en: 'Forest', vi: 'Rừng đêm', ru: 'Лес' }, css: 'radial-gradient(1000px 560px at 10% -8%, #166534 0%, transparent 62%), #04110a' },
+      { id: 'rose', name: { en: 'Rose', vi: 'Hồng nhung', ru: 'Роза' }, css: 'radial-gradient(1000px 520px at 88% -8%, #9d174d 0%, transparent 62%), #14060d' },
+      { id: 'grid', name: { en: 'Math grid', vi: 'Giấy kẻ ô', ru: 'Клетка' }, css: 'linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px) 0 0 / 32px 32px, #070c18' },
+      { id: 'rainbow', name: { en: 'Rainbow', vi: 'Cầu vồng', ru: 'Радуга' }, css: 'linear-gradient(120deg, rgba(239,68,68,.55) 0%, rgba(245,158,11,.50) 20%, rgba(34,197,94,.45) 40%, rgba(6,182,212,.50) 58%, rgba(99,102,241,.55) 78%, rgba(217,70,239,.58) 100%), #070c18' },
+      { id: 'oled', name: { en: 'Pure black', vi: 'Đen tuyền', ru: 'Чёрный' }, css: '#000000' },
+    ];
+
+    const GLYPHS = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+
+    function buildPieceSvg(pieceCode, theme, styleId) {
+      const style = styleId || state.pieceStyle || 'classic';
+      const isWhite = pieceCode[0] === 'w';
+      const type = pieceCode[1].toLowerCase();
+      const fill = isWhite ? theme.wFill : theme.bFill;
+      const stroke = isWhite ? theme.wStroke : theme.bStroke;
+
+      if (style === 'glyph') {
+        return `<svg viewBox="0 0 45 45" class="w-4/5 h-4/5"><text x="22.5" y="35.5" text-anchor="middle" font-size="40" fill="${fill}" stroke="${stroke}" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round" style="font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Noto Sans Symbols','DejaVu Sans','Arial Unicode MS',serif">${GLYPHS[type] || GLYPHS.p}︎</text></svg>`;
+      }
+
+      let svg = buildPieceSvgBase(pieceCode, theme);
+      if (style === 'bold') {
+        return svg.replace(/stroke-width="2(?:\.\d+)?"/g, 'stroke-width="3.4"').replace('<svg ', '<svg style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))" ');
+      }
+      if (style === 'soft') {
+        return svg.replace(/stroke-width="2(?:\.\d+)?"/g, 'stroke-width="1"').replace('<svg ', '<svg style="filter:drop-shadow(0 2px 2.5px rgba(0,0,0,.55))" ');
+      }
+      if (style === 'neon') {
+        const glow = isWhite ? '#67e8f9' : '#f472b6';
+        svg = svg
+          .split(`fill="${fill}"`).join(`fill="${glow}" fill-opacity=".22"`)
+          .split(`stroke="${stroke}"`).join(`stroke="${glow}"`)
+          .split(`fill="${stroke}"`).join(`fill="${glow}"`);
+        return svg.replace('<svg ', `<svg style="filter:drop-shadow(0 0 2.5px ${glow}) drop-shadow(0 0 6px ${glow}66)" `);
+      }
+      return svg;
+    }
+
+    const PREF_KEY = 'mc_prefs_v1';
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify({ themeId: state.themeId, pieceStyle: state.pieceStyle, bgId: state.bgId, lang: state.lang }));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+        if (BOARD_THEMES.some((t) => t.id === p.themeId)) state.themeId = p.themeId;
+        if (PIECE_STYLES.some((t) => t.id === p.pieceStyle)) state.pieceStyle = p.pieceStyle;
+        if (BG_STYLES.some((t) => t.id === p.bgId)) state.bgId = p.bgId;
+        if (p.lang && I18N[p.lang]) state.lang = p.lang;
+      } catch (e) {}
+    }
+
+    function applyBackground() {
+      const bg = BG_STYLES.find((b) => b.id === state.bgId) || BG_STYLES[0];
+      document.body.style.background = bg.css;
+      document.body.style.backgroundAttachment = 'fixed';
+    }
+
+    function applyAppearance() {
+      applyBackground();
+      savePrefs();
+      renderThemesGrid();
+      renderBoard();
+      renderCapturedPieces();
+    }
+
+    function lookText(key, fallback) {
+      const t = I18N[state.lang] || I18N.en;
+      return t[key] || (I18N.vi && state.lang === 'nom' && I18N.vi[key]) || I18N.en[key] || fallback;
+    }
+
+    function renderLookChips() {
+      const theme = getActiveTheme();
+      const pl = document.getElementById('pieceStyleLabel');
+      const bl = document.getElementById('bgLabel');
+      const rb = document.getElementById('randomLookBtn');
+      if (pl) pl.textContent = lookText('pieceStyleLabel', 'Piece style');
+      if (bl) bl.textContent = lookText('bgLabel', 'Background');
+      if (rb) rb.textContent = '🎲 ' + lookText('randomLook', 'Random look');
+
+      const chipOn = 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-400 transition cursor-pointer flex items-center gap-1.5';
+      const chipOff = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-950/85 text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      const nameOf = (o) => o.name[state.lang] || (state.lang === 'nom' && o.name.vi) || o.name.en;
+
+      const pc = document.getElementById('pieceStyleChips');
+      if (pc) {
+        pc.innerHTML = '';
+        PIECE_STYLES.forEach((ps) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = ps.id === state.pieceStyle ? chipOn : chipOff;
+          b.innerHTML = `<span style="display:inline-flex;width:22px;height:22px;border-radius:6px;overflow:hidden;align-items:center;justify-content:center;background:${theme.darkSq}">${buildPieceSvg('wN', theme, ps.id)}</span><span>${nameOf(ps)}</span>`;
+          b.addEventListener('click', () => { state.pieceStyle = ps.id; applyAppearance(); });
+          pc.appendChild(b);
+        });
+      }
+      const bc = document.getElementById('bgChips');
+      if (bc) {
+        bc.innerHTML = '';
+        BG_STYLES.forEach((bg) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = bg.id === state.bgId ? chipOn : chipOff;
+          b.innerHTML = `<span style="display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid rgba(148,163,184,.4);background:${bg.css}"></span><span>${nameOf(bg)}</span>`;
+          b.addEventListener('click', () => { state.bgId = bg.id; applyAppearance(); });
+          bc.appendChild(b);
+        });
+      }
+    }
+
+    function randomLook() {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      state.themeId = pick(BOARD_THEMES).id;
+      state.pieceStyle = pick(PIECE_STYLES).id;
+      state.bgId = pick(BG_STYLES).id;
+      applyAppearance();
+    }
+
     function renderThemesGrid() {
       const grid = document.getElementById('themesGrid');
       if (!grid) return;
+      renderLookChips();
+      savePrefs();
       const t = I18N[state.lang] || I18N.en;
       grid.innerHTML = '';
 
@@ -4117,6 +4305,8 @@
         });
       });
 
+      on('randomLookBtn', 'click', () => randomLook());
+
       on('toggleTimeBtn', 'click', () => {
         state.clockEnabled = !state.clockEnabled;
         updateSettingsButtonsUI();
@@ -4198,6 +4388,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        loadPrefs();
+        applyBackground();
         bindEvents();
         updateSettingsButtonsUI();
         resetMatch();
@@ -4206,6 +4398,1483 @@
         console.error('Initialization error:', err);
       }
     });
+  </script>
+  <script id="mc-extras">
+// =============================================================================
+// MATHS CHESS EXTRAS: profile, stats, badges, daily/practice/review quizzes,
+// hints, replay + PGN, save/resume, sound + haptics, keypad, accessibility, install.
+// Loaded after the main game script; wraps existing functions instead of editing them.
+// =============================================================================
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- strings
+  const NET = window.MCNET = { active: false, color: 'w' };
+  const EX = {
+    en: {
+      navProfile: '5. Profile', profTitle: 'Profile & Progress', profDesc: 'Your stats, daily challenge, practice, review and settings.',
+      back: 'Play on Board →',
+      statGames: 'Games', statWins: 'Wins', statAnswered: 'Answered', statAccuracy: 'Accuracy', statDaily: 'Daily streak', statRun: 'Best run',
+      chartTitle: 'Accuracy by topic', noData: 'No answers yet. Solve a few questions to see your strengths.',
+      c_integral: 'Integrals', c_derivative: 'Derivatives', c_vector: 'Vectors', c_prob: 'Probability', c_limit: 'Limits', c_series: 'Series & ODE', c_geo3d: '3D geometry', c_arith: 'Arithmetic & algebra',
+      dailyTitle: 'Daily question', dailyDesc: 'One hard question a day, the same for everyone. Solve it to grow your streak.', dailyStart: 'Solve today\'s question',
+      dailyOk: '✓ Solved today', dailyBad: '✗ Missed today. A new question comes tomorrow.', dailyStreak: 'Streak', dailyBest: 'best',
+      practiceTitle: 'Practice (questions only)', practiceTier: 'Level', practiceCount: 'Questions', practiceStart: 'Start practice',
+      t_easy: 'Easy', t_medium: 'Medium', t_hard: 'Hard', t_extreme: 'Extreme', t_superExtreme: 'Super Extreme', t_huster: 'HUST-er', t_spatial: '3D geometry',
+      reviewTitle: 'Review mistakes', reviewDesc: 'Questions you got wrong. Answer a question correctly twice to clear it.', reviewStart: 'Review now', reviewEmpty: 'No mistakes to review. Nice work.',
+      badgesTitle: 'Badges', unlocked: 'Badge unlocked',
+      setTitle: 'Settings', sound: 'Sound effects', haptic: 'Vibration', fontSize: 'Text size', contrast: 'High contrast', reduceMotion: 'Reduce motion', keypad: 'Big number keypad',
+      install: 'Install app', installHow: 'Use your browser menu: Install app or Add to Home screen.', installed: 'App is installed.', resetData: 'Reset stats & badges', confirmReset: 'Delete all stats, badges and mistakes?',
+      on: 'On', off: 'Off',
+      hint: 'Hint', hintTitle: 'Suggest a move (−100 pts)', hintNone: 'No hints left this game.', hintNow: 'Hint', hintWait: 'Not available right now.',
+      replay: 'Replay', replayTitle: 'Game replay', noMoves: 'No moves yet.', start: 'Start', copy: 'Copy', copied: 'Copied ✓', download: 'Download .pgn', close: 'Close',
+      pgn: 'PGN',
+      resumeMsg: (n) => `Unfinished game found (${n} moves).`, resume: 'Resume', discard: 'Discard',
+      quizNext: 'Next', quizFinish: 'Finish', quizOk: 'Correct!', quizBad: 'Not quite.', quizAnswer: 'Answer', quizHint: 'Hint', quizScore: 'Score', quizSubmit: 'Submit', quizQ: (i, n) => `Question ${i} / ${n}`, quizDone: 'Done', quizResult: (a, b) => `${a} of ${b} correct`,
+      typedHint: 'Type your answer',
+      solTitle: 'How to solve it', solAns: 'Answer', solClose: 'Got it', solRetry: 'Add to review',
+      blitzTitle: '60-second blitz', blitzDesc: 'Answer as many questions as you can in 60 seconds. Wrong answers just skip ahead.', blitzStart: 'Start blitz', blitzBest: 'Best', blitzTime: 'Time', blitzEnd: (n) => `Time is up! ${n} correct.`, blitzNew: 'New record!', blitzAgain: 'Play again',
+      b_blitz10: 'Lightning', d_blitz10: 'Get 10 correct in one blitz round.',
+      dataTitle: 'Progress backup', exportData: 'Export progress', importData: 'Import progress', importOk: 'Progress imported.', importBad: 'This file is not a valid backup.', confirmImport: 'Replace current progress with this backup?',
+      flip: 'Flip board for Black (2 players, one device)',
+      b_first_win: 'First victory', b_win_ai8: 'AI slayer', b_geo3: '3D strikes ×3', b_run5: '5 in a row', b_run10: '10 in a row', b_hard10: 'Tough nut ×10', b_daily3: '3-day streak', b_daily7: '7-day streak', b_review10: 'Mistake fixer', b_acc90: 'Sharp mind', b_ok100: 'Century', b_practice30: 'Practice ×30',
+      d_first_win: 'Win a game.', d_win_ai8: 'Beat AI level 8 or higher.', d_geo3: 'Win by 3D geometry strike three times.', d_run5: 'Answer 5 questions correctly in a row.', d_run10: 'Answer 10 questions correctly in a row.', d_hard10: 'Solve 10 Extreme or harder questions.', d_daily3: 'Solve the daily question 3 days in a row.', d_daily7: 'Solve the daily question 7 days in a row.', d_review10: 'Clear 10 reviewed mistakes.', d_acc90: '90% accuracy over at least 20 answers.', d_ok100: '100 correct answers.', d_practice30: 'Answer 30 practice questions.',
+    },
+    vi: {
+      navProfile: '5. Hồ sơ', profTitle: 'Hồ sơ & Tiến bộ', profDesc: 'Thống kê, câu hỏi hằng ngày, luyện tập, ôn câu sai và cài đặt.',
+      back: 'Chơi trên bàn cờ →',
+      statGames: 'Ván đã chơi', statWins: 'Thắng', statAnswered: 'Câu đã làm', statAccuracy: 'Tỉ lệ đúng', statDaily: 'Chuỗi ngày', statRun: 'Chuỗi đúng dài nhất',
+      chartTitle: 'Tỉ lệ đúng theo chủ đề', noData: 'Chưa có câu trả lời nào. Làm vài câu để xem điểm mạnh của bạn.',
+      c_integral: 'Tích phân', c_derivative: 'Đạo hàm', c_vector: 'Vectơ', c_prob: 'Xác suất', c_limit: 'Giới hạn', c_series: 'Chuỗi & PTVP', c_geo3d: 'Hình học 3D', c_arith: 'Số học & đại số',
+      dailyTitle: 'Câu hỏi hằng ngày', dailyDesc: 'Mỗi ngày một câu khó, giống nhau cho mọi người. Làm đúng để tăng chuỗi ngày.', dailyStart: 'Làm câu hôm nay',
+      dailyOk: '✓ Hôm nay bạn đã làm đúng', dailyBad: '✗ Hôm nay bạn làm sai. Ngày mai có câu mới.', dailyStreak: 'Chuỗi', dailyBest: 'cao nhất',
+      practiceTitle: 'Luyện tập (chỉ câu hỏi)', practiceTier: 'Mức độ', practiceCount: 'Số câu', practiceStart: 'Bắt đầu luyện',
+      t_easy: 'Dễ', t_medium: 'Vừa', t_hard: 'Khó', t_extreme: 'Cực khó', t_superExtreme: 'Siêu cực khó', t_huster: 'HUST-er', t_spatial: 'Hình học 3D',
+      reviewTitle: 'Ôn câu sai', reviewDesc: 'Những câu bạn từng làm sai. Làm đúng một câu hai lần để xoá khỏi danh sách.', reviewStart: 'Ôn ngay', reviewEmpty: 'Không có câu sai nào cần ôn. Tốt lắm.',
+      badgesTitle: 'Huy hiệu', unlocked: 'Mở khoá huy hiệu',
+      setTitle: 'Cài đặt', sound: 'Âm thanh', haptic: 'Rung', fontSize: 'Cỡ chữ', contrast: 'Tương phản cao', reduceMotion: 'Giảm hiệu ứng chuyển động', keypad: 'Bàn phím số lớn',
+      install: 'Cài app', installHow: 'Dùng menu trình duyệt: Cài đặt ứng dụng hoặc Thêm vào màn hình chính.', installed: 'App đã được cài.', resetData: 'Xoá thống kê và huy hiệu', confirmReset: 'Xoá toàn bộ thống kê, huy hiệu và câu sai?',
+      on: 'Bật', off: 'Tắt',
+      hint: 'Gợi ý', hintTitle: 'Gợi ý nước đi (−100 điểm)', hintNone: 'Hết lượt gợi ý trong ván này.', hintNow: 'Gợi ý', hintWait: 'Chưa dùng được lúc này.',
+      replay: 'Xem lại', replayTitle: 'Xem lại ván cờ', noMoves: 'Chưa có nước đi.', start: 'Đầu ván', copy: 'Sao chép', copied: 'Đã chép ✓', download: 'Tải .pgn', close: 'Đóng',
+      pgn: 'PGN',
+      resumeMsg: (n) => `Có ván dở chưa chơi xong (${n} nước).`, resume: 'Tiếp tục', discard: 'Bỏ',
+      quizNext: 'Câu tiếp', quizFinish: 'Kết thúc', quizOk: 'Chính xác!', quizBad: 'Chưa đúng.', quizAnswer: 'Đáp án', quizHint: 'Gợi ý', quizScore: 'Điểm', quizSubmit: 'Gửi', quizQ: (i, n) => `Câu ${i} / ${n}`, quizDone: 'Hoàn thành', quizResult: (a, b) => `Đúng ${a} trên ${b} câu`,
+      typedHint: 'Nhập đáp án',
+      solTitle: 'Cách giải', solAns: 'Đáp án', solClose: 'Đã hiểu', solRetry: 'Thêm vào ôn tập',
+      blitzTitle: 'Đố nhanh 60 giây', blitzDesc: 'Trả lời được càng nhiều câu càng tốt trong 60 giây. Trả lời sai thì bỏ qua câu đó.', blitzStart: 'Bắt đầu', blitzBest: 'Cao nhất', blitzTime: 'Thời gian', blitzEnd: (n) => `Hết giờ! Đúng ${n} câu.`, blitzNew: 'Kỷ lục mới!', blitzAgain: 'Chơi lại',
+      b_blitz10: 'Tia chớp', d_blitz10: 'Đúng 10 câu trong một lượt đố nhanh.',
+      dataTitle: 'Sao lưu tiến độ', exportData: 'Xuất tiến độ', importData: 'Nhập tiến độ', importOk: 'Đã nhập tiến độ.', importBad: 'File này không phải bản sao lưu hợp lệ.', confirmImport: 'Thay tiến độ hiện tại bằng bản sao lưu này?',
+      flip: 'Xoay bàn cờ cho quân Đen (2 người, một máy)',
+      b_first_win: 'Chiến thắng đầu tiên', b_win_ai8: 'Khắc tinh của máy', b_geo3: 'Đòn 3D ×3', b_run5: '5 câu liên tiếp', b_run10: '10 câu liên tiếp', b_hard10: 'Gặm xương ×10', b_daily3: 'Chuỗi 3 ngày', b_daily7: 'Chuỗi 7 ngày', b_review10: 'Sửa lỗi', b_acc90: 'Đầu óc sắc bén', b_ok100: 'Trăm câu đúng', b_practice30: 'Luyện ×30',
+      d_first_win: 'Thắng một ván.', d_win_ai8: 'Thắng máy từ cấp 8 trở lên.', d_geo3: 'Thắng bằng đòn hình học 3D ba lần.', d_run5: 'Trả lời đúng 5 câu liên tiếp.', d_run10: 'Trả lời đúng 10 câu liên tiếp.', d_hard10: 'Giải 10 câu từ mức Cực khó trở lên.', d_daily3: 'Làm đúng câu hằng ngày 3 ngày liên tiếp.', d_daily7: 'Làm đúng câu hằng ngày 7 ngày liên tiếp.', d_review10: 'Xoá 10 câu sai khỏi danh sách ôn.', d_acc90: 'Tỉ lệ đúng 90% trên ít nhất 20 câu.', d_ok100: '100 câu trả lời đúng.', d_practice30: 'Làm 30 câu luyện tập.',
+    },
+    ru: {
+      navProfile: '5. Профиль', profTitle: 'Профиль и прогресс', profDesc: 'Статистика, задача дня, тренировка, разбор ошибок и настройки.',
+      back: 'Играть на доске →',
+      statGames: 'Партии', statWins: 'Победы', statAnswered: 'Ответов', statAccuracy: 'Точность', statDaily: 'Серия дней', statRun: 'Лучшая серия',
+      chartTitle: 'Точность по темам', noData: 'Пока нет ответов.',
+      dailyTitle: 'Задача дня', dailyStart: 'Решить задачу дня', practiceTitle: 'Тренировка', practiceStart: 'Начать', reviewTitle: 'Разбор ошибок', reviewStart: 'Повторить',
+      badgesTitle: 'Награды', setTitle: 'Настройки', sound: 'Звуки', haptic: 'Вибрация', fontSize: 'Размер текста', contrast: 'Высокий контраст', reduceMotion: 'Меньше анимации', keypad: 'Крупная цифровая клавиатура',
+      hint: 'Подсказка', replay: 'Повтор', replayTitle: 'Повтор партии', copy: 'Копировать', close: 'Закрыть', resume: 'Продолжить', discard: 'Сбросить',
+      quizNext: 'Далее', quizFinish: 'Завершить', quizOk: 'Верно!', quizBad: 'Неверно.', quizAnswer: 'Ответ',
+    },
+  };
+  const LANG_FALLBACK = { nom: 'vi' };
+  function X(key, ...args) {
+    const l = state.lang;
+    const v = (EX[l] && EX[l][key]) ?? (EX[LANG_FALLBACK[l]] && EX[LANG_FALLBACK[l]][key]) ?? EX.en[key] ?? key;
+    return typeof v === 'function' ? v(...args) : v;
+  }
+
+  // ---------------------------------------------------------------- storage
+  const KEY = 'mc_data_v1';
+  const SAVE_KEY = 'mc_save_v1';
+  const defaults = () => ({
+    cat: {}, tot: { ok: 0, bad: 0 }, run: 0, bestRun: 0, geoWins: 0, hardOk: 0, practiceN: 0, cleared: 0,
+    games: { p: 0, w: 0, l: 0, d: 0, bestLvl: 0 }, bestScore: 0,
+    daily: { last: '', streak: 0, best: 0, tried: '', res: '' },
+    badges: {}, wrong: [],
+    set: { sound: true, haptic: true, font: 90, hc: false, rm: false, keypad: 'auto', flip: false },
+    blitz: {},
+  });
+  let D = defaults();
+  function load() {
+    try {
+      const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (x && typeof x === 'object') {
+        const d = defaults();
+        D = { ...d, ...x, games: { ...d.games, ...(x.games || {}) }, daily: { ...d.daily, ...(x.daily || {}) }, set: { ...d.set, ...(x.set || {}) }, tot: { ...d.tot, ...(x.tot || {}) } };
+      }
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+
+  // ---------------------------------------------------------------- helpers
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const yesterdayStr = () => { const d = new Date(); d.setDate(d.getDate() - 1); return todayStr(d); };
+
+  // ---------------------------------------------------------------- sound + haptics
+  let ac = null;
+  function audio() {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { ac = null; }
+    return ac;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const a = audio(); if (!a) return;
+    const t0 = a.currentTime + (delay || 0);
+    const o = a.createOscillator(); const g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  const SND = {
+    move: () => tone(520, 0.06, 'triangle', 0.1),
+    capture: () => { tone(230, 0.09, 'square', 0.08); tone(150, 0.14, 'sawtooth', 0.07, 0.03); },
+    ok: () => { tone(660, 0.09, 'sine', 0.12); tone(880, 0.14, 'sine', 0.12, 0.09); },
+    bad: () => { tone(220, 0.18, 'sawtooth', 0.09); tone(165, 0.24, 'sawtooth', 0.09, 0.12); },
+    win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, 'triangle', 0.12, i * 0.12)); },
+    lose: () => { [392, 330, 262].forEach((f, i) => tone(f, 0.24, 'sine', 0.1, i * 0.16)); },
+    badge: () => { [784, 988, 1175].forEach((f, i) => tone(f, 0.12, 'sine', 0.1, i * 0.08)); },
+  };
+  function sfx(name) { if (!D.set.sound) return; try { SND[name](); } catch (e) {} }
+  function buzz(p) { if (D.set.haptic && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+  document.addEventListener('pointerdown', () => { if (D.set.sound) audio(); }, { once: true });
+
+  // ---------------------------------------------------------------- toast
+  function toast(text, ms) {
+    const t = el('div', '', esc(text));
+    t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99998;max-width:92vw;padding:10px 16px;border-radius:999px;background:#fbbf24;color:#1c1917;box-shadow:0 8px 30px rgba(0,0,0,.45);font:700 14px Inter,system-ui,sans-serif;text-align:center;transition:opacity .4s;';
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; }, (ms || 3200));
+    setTimeout(() => t.remove(), (ms || 3200) + 450);
+  }
+
+  // ---------------------------------------------------------------- stats + topics
+  const CATS = [
+    ['integral', /∫|integral|tích phân|интеграл|Integral|積分/i],
+    ['derivative', /d\/dx|derivative|đạo hàm|производн|Ableitung|導関数|f[′']\(|y[′']/i],
+    ['vector', /vector|vectơ|véc|вектор|Vektor|ベクトル|वेक्टर|เวกเตอร์|متجه|\bu = \(|\|u\|/i],
+    ['prob', /probab|xác suất|вероятн|Wahrscheinlichkeit|確率|\bP\(/i],
+    ['limit', /\blim\b|giới hạn|предел/i],
+    ['series', /series|chuỗi|ряд|Laplace|ODE|y″|y''|DGL|微分方程/i],
+  ];
+  function classify(q) {
+    if (/3D (Geometry )?Strike/i.test(q.tierLabel || '')) return 'geo3d';
+    const text = `${q.prompt || ''} ${q.tierLabel || ''}`;
+    for (const [id, re] of CATS) if (re.test(text)) return id;
+    if (/Spatial|3D/i.test(q.tierLabel || '')) return 'geo3d';
+    return 'arith';
+  }
+
+  function judgeTyped(q, raw) {
+    const val = parseFloat(String(raw).trim().replace(',', '.'));
+    return !Number.isNaN(val) && Math.abs(val - q.correctNumeric) <= 0.05;
+  }
+  function judge(q, answer) {
+    return q.type === 'typed' ? judgeTyped(q, answer) : String(answer) === String(q.correctChoice);
+  }
+
+  function addWrong(q, cat) {
+    const key = q.prompt;
+    const i = D.wrong.findIndex((w) => w.p === key);
+    const item = { t: q.type, p: q.prompt, c: q.choices || null, a: q.type === 'typed' ? q.correctNumeric : q.correctChoice, h: q.hint || '', cat, tl: q.tierLabel || '', pts: q.points || 0, ok: 0, ts: Date.now() };
+    if (i >= 0) D.wrong[i] = { ...D.wrong[i], ok: 0 };
+    else { D.wrong.push(item); if (D.wrong.length > 40) D.wrong.shift(); }
+  }
+
+  function record(q, ok, ctx) {
+    const cat = classify(q);
+    const c = (D.cat[cat] = D.cat[cat] || { ok: 0, bad: 0 });
+    if (ok) { c.ok++; D.tot.ok++; D.run++; if (D.run > D.bestRun) D.bestRun = D.run; } else { c.bad++; D.tot.bad++; D.run = 0; }
+    if (ok && /Extreme|Super|HUST|3D/i.test(q.tierLabel || '')) D.hardOk++;
+    if (!ok && ctx !== 'review' && ctx !== 'blitz') addWrong(q, cat);
+    if (!ok && ctx === 'game') showSolution(q);
+    if (ctx === 'practice') D.practiceN++;
+    checkBadges();
+    save();
+    return cat;
+  }
+
+  // ---------------------------------------------------------------- badges
+  const BADGES = [
+    ['first_win', () => D.games.w >= 1, '🏆'],
+    ['win_ai8', () => D.games.bestLvl >= 8, '🤖'],
+    ['geo3', () => D.geoWins >= 3, '📐'],
+    ['run5', () => D.bestRun >= 5, '🔥'],
+    ['run10', () => D.bestRun >= 10, '⚡'],
+    ['hard10', () => D.hardOk >= 10, '🧠'],
+    ['daily3', () => D.daily.best >= 3, '📅'],
+    ['daily7', () => D.daily.best >= 7, '🗓️'],
+    ['review10', () => D.cleared >= 10, '🛠️'],
+    ['acc90', () => D.tot.ok + D.tot.bad >= 20 && D.tot.ok / (D.tot.ok + D.tot.bad) >= 0.9, '🎯'],
+    ['ok100', () => D.tot.ok >= 100, '💯'],
+    ['practice30', () => D.practiceN >= 30, '📚'],
+    ['blitz10', () => Object.values(D.blitz || {}).some((v) => v >= 10), '⏱️'],
+  ];
+  function checkBadges() {
+    BADGES.forEach(([id, test]) => {
+      if (!D.badges[id] && test()) {
+        D.badges[id] = Date.now();
+        sfx('badge'); buzz([30, 40, 30]);
+        toast(`🏅 ${X('unlocked')}: ${X('b_' + id)}`, 3800);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- hook the game
+  let skipFail = false;
+  let hintsLeft = 3;
+  const timeline = [];
+
+  const _choice = window.handleChoiceAnswer;
+  window.handleChoiceAnswer = function (sel) {
+    const q = state.pendingQuestion;
+    if (!q) return _choice(sel);
+    const ok = judge(q, sel);
+    record(q, ok, 'game'); sfx(ok ? 'ok' : 'bad'); buzz(ok ? 20 : [60, 40, 60]);
+    skipFail = true;
+    try { return _choice(sel); } finally { skipFail = false; }
+  };
+  const _typed = window.handleTypedAnswer;
+  window.handleTypedAnswer = function () {
+    const q = state.pendingQuestion;
+    if (!q) return _typed();
+    const ok = judge(q, $('mathAnswerInput').value);
+    record(q, ok, 'game'); sfx(ok ? 'ok' : 'bad'); buzz(ok ? 20 : [60, 40, 60]);
+    skipFail = true;
+    try { return _typed(); } finally { skipFail = false; }
+  };
+  const _failed = window.handleFailedQuestion;
+  window.handleFailedQuestion = function (msg) {
+    const q = state.pendingQuestion;
+    if (q && !skipFail) { record(q, false, 'game'); sfx('bad'); buzz([60, 40, 60]); }
+    const r = _failed(msg);
+    autosave();
+    return r;
+  };
+
+  const _commit = window.commitMove;
+  window.commitMove = function (move) {
+    if (offerOpen) { offerOpen = false; const rb = document.getElementById('mcResumeBar'); if (rb) rb.remove(); }
+    timeline.length = Math.min(timeline.length, state.moveHistory.length);
+    const was = !!move.captured;
+    const geo = !!move.geoStrike;
+    const r = _commit(move);
+    if (state.moveHistory.length === timeline.length + 1) {
+      const h = state.moveHistory[state.moveHistory.length - 1];
+      timeline.push({ board: state.board.map((row) => row.slice()), last: move ? { from: { ...move.from }, to: { ...move.to } } : null, san: h.san, mover: h.mover, label: h.evalInfo && h.evalInfo.label });
+    }
+    if (!geo) sfx(was ? 'capture' : 'move');
+    buzz(was ? 25 : 10);
+    if (geo) D.pendingGeoWin = state.turn === 'b' ? 'w' : 'b';
+    autosave();
+    refreshToolbar();
+    return r;
+  };
+
+  const _end = window.endGame;
+  window.endGame = function (title, reason, icon) {
+    const r = _end(title, reason, icon);
+    try {
+      const whiteWins = /White Wins/i.test(title);
+      const blackWins = /Black Wins/i.test(title);
+      const draw = /Draw/i.test(title);
+      D.games.p++;
+      D.lastResult = whiteWins ? '1-0' : blackWins ? '0-1' : '1/2-1/2';
+      if (state.gameMode === 'ai') {
+        if (whiteWins) { D.games.w++; D.games.bestLvl = Math.max(D.games.bestLvl, state.aiLevel); if (/Geometry Strike/i.test(title)) D.geoWins++; sfx('win'); buzz([40, 60, 40, 60, 90]); }
+        else if (blackWins) { D.games.l++; sfx('lose'); buzz([120]); }
+        else if (draw) D.games.d++;
+      } else {
+        const mineWin = NET.active ? (NET.color === 'w' ? whiteWins : blackWins) : (whiteWins || blackWins);
+        if (mineWin) { D.games.w++; sfx('win'); if (/Geometry Strike/i.test(title)) D.geoWins++; }
+        else if (NET.active && (whiteWins || blackWins)) { D.games.l++; sfx('lose'); }
+        else D.games.d++;
+      }
+      D.bestScore = Math.max(D.bestScore || 0, state.score || 0);
+      checkBadges(); save();
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      refreshToolbar();
+    } catch (e) {}
+    return r;
+  };
+
+  const _reset = window.resetMatch;
+  window.resetMatch = function () {
+    hintsLeft = 3;
+    timeline.length = 0;
+    const r = _reset();
+    refreshToolbar();
+    return r;
+  };
+
+  // ---------------------------------------------------------------- save / resume
+  function autosave() {
+    try {
+      if (NET.active || offerOpen) return;
+      if (state.gameOver || !state.moveHistory.length) { if (!state.gameOver) return; localStorage.removeItem(SAVE_KEY); return; }
+      const s = {
+        v: 1, ts: Date.now(),
+        board: state.board, turn: state.turn, castlingRights: state.castlingRights, hijackCharges: state.hijackCharges,
+        lastMove: state.lastMove, captured: state.captured, moveHistory: state.moveHistory,
+        whiteTimeMs: state.whiteTimeMs, blackTimeMs: state.blackTimeMs, firstMoveCompleted: state.firstMoveCompleted,
+        gameMode: state.gameMode, aiLevel: state.aiLevel, clockEnabled: state.clockEnabled, clockMinutes: state.clockMinutes,
+        questionTimerEnabled: state.questionTimerEnabled, difficulty: state.difficulty, hijackMode: state.hijackMode, geoStrikeMode: state.geoStrikeMode,
+        score: state.score, hintsLeft, timeline: timeline.slice(-300),
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+  let bootSave = null; try { bootSave = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
+  let offerOpen = false;
+  function readSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
+  function restore(s) {
+    closeMathModal();
+    ['board', 'turn', 'castlingRights', 'hijackCharges', 'lastMove', 'captured', 'moveHistory', 'whiteTimeMs', 'blackTimeMs', 'firstMoveCompleted', 'gameMode', 'aiLevel', 'clockEnabled', 'clockMinutes', 'questionTimerEnabled', 'difficulty', 'hijackMode', 'geoStrikeMode', 'score'].forEach((k) => { if (s[k] !== undefined) state[k] = s[k]; });
+    state.undoStack = []; state.selectedSquare = null; state.legalMovesForSelected = []; state.gameOver = false; state.aiThinking = false;
+    hintsLeft = typeof s.hintsLeft === 'number' ? s.hintsLeft : 3;
+    timeline.length = 0; (s.timeline || []).forEach((t) => timeline.push(t));
+    while (timeline.length > state.moveHistory.length) timeline.pop();
+    const ub = $('undoMoveBtn'); if (ub) ub.disabled = true;
+    const sb = $('scoreBadge'); if (sb) sb.textContent = `Score: ${state.score} pts`;
+    updateSettingsButtonsUI(); applyLanguageUI();
+    renderCapturedPieces(); renderMoveHistory(); renderBoard(); updateClockDisplays();
+    const last = state.moveHistory[state.moveHistory.length - 1];
+    if (last && last.evalInfo) { updateEvaluationBar(last.evalInfo.afterCp); updateLastMoveCard(last.san, last.evalInfo); }
+    updateTurnBanner(); refreshToolbar();
+    if (state.gameMode === 'ai' && state.turn === 'b') triggerAiTurn();
+  }
+  function resumeBanner() {
+    const s = bootSave;
+    if (!s || !s.moveHistory || !s.moveHistory.length) return;
+    offerOpen = true;
+    const bar = el('div', ''); bar.id = 'mcResumeBar';
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:99997;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#1c1917;color:#fffbeb;border:1px solid #fbbf24;box-shadow:0 8px 30px rgba(0,0,0,.5);font:600 14px Inter,system-ui,sans-serif;';
+    bar.innerHTML = `<span>${esc(X('resumeMsg', s.moveHistory.length))}</span>`;
+    const b = el('span', ''); b.style.cssText = 'display:flex;gap:8px;';
+    const no = el('button', '', esc(X('discard'))); no.style.cssText = 'background:transparent;color:#fde68a;border:0;padding:8px 6px;font:inherit;cursor:pointer;';
+    const yes = el('button', '', esc(X('resume'))); yes.style.cssText = 'background:#fbbf24;color:#1c1917;border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;';
+    no.onclick = () => { offerOpen = false; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} bar.remove(); };
+    yes.onclick = () => { offerOpen = false; restore(s); setActiveSlide('board'); bar.remove(); };
+    b.append(no, yes); bar.appendChild(b); document.body.appendChild(bar);
+  }
+
+  // ---------------------------------------------------------------- hint
+  function suggestMove() {
+    const color = state.turn;
+    const moves = generateLegalMovesForColor(state.board, color);
+    if (!moves.length) return null;
+    const cfg = AI_LEVEL_CONFIG[7];
+    const maxWhite = color === 'w';
+    let best = null; let bestScore = maxWhite ? -Infinity : Infinity;
+    moves.slice().sort((a, b) => scoreMoveForOrdering(b) - scoreMoveForOrdering(a)).forEach((m) => {
+      const after = simulateMove(state.board, m);
+      const sc = minimax(after, cfg.depth - 1, -Infinity, Infinity, !maxWhite, cfg);
+      if (maxWhite ? sc > bestScore : sc < bestScore) { bestScore = sc; best = m; }
+    });
+    return best;
+  }
+  function useHint() {
+    if (NET.active) return;
+    if (state.gameOver || state.aiThinking || state.pendingQuestion || (state.gameMode === 'ai' && state.turn === 'b')) return toast(X('hintWait'));
+    if (hintsLeft <= 0) return toast(X('hintNone'));
+    const m = suggestMove(); if (!m) return;
+    hintsLeft--;
+    state.score = Math.max(0, (state.score || 0) - 100);
+    const sb = $('scoreBadge'); if (sb) sb.textContent = `Score: ${state.score} pts`;
+    state.selectedSquare = { r: m.from.r, c: m.from.c };
+    state.legalMovesForSelected = generateLegalMovesFromSquare(state.board, m.from.r, m.from.c);
+    renderBoard();
+    const cells = $('chessboard').children;
+    const target = cells[m.to.r * 8 + m.to.c];
+    if (target) target.style.boxShadow = 'inset 0 0 0 4px #fbbf24';
+    const san = formatMoveSan(state.board, m, simulateMove(state.board, m));
+    toast(`💡 ${X('hintNow')}: ${san}  (${hintsLeft}/3)`, 3600);
+    sfx('ok'); refreshToolbar();
+  }
+
+  // ---------------------------------------------------------------- PGN + replay
+  function buildPgn() {
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const res = state.gameOver ? (D.lastResult || '*') : '*';
+    const black = state.gameMode === 'ai' ? `Maths Chess AI Lv.${state.aiLevel}` : 'Player 2';
+    const head = [['Event', 'Maths Chess'], ['Site', 'Maths Chess PWA'], ['Date', `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`], ['White', 'Player 1'], ['Black', black], ['Result', res]]
+      .map(([k, v]) => `[${k} "${v}"]`).join('\n');
+    let out = ''; let n = 1;
+    state.moveHistory.forEach((h, i) => {
+      const san = String(h.san).replace(/\s*\(Geo\)/, '');
+      const geo = /\(Geo\)/.test(h.san) ? ' {3D geometry strike}' : '';
+      if (i % 2 === 0) out += `${n++}. `;
+      out += `${san}${geo} `;
+    });
+    return `${head}\n\n${out.trim()} ${res}\n`;
+  }
+  function openPgn() {
+    if (!state.moveHistory.length) return toast(X('noMoves'));
+    const pgn = buildPgn();
+    const m = modal('mcPgn', X('pgn'));
+    m.body.innerHTML = `<textarea id="mcPgnText" readonly class="w-full h-56 p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
+      <div class="flex flex-wrap gap-2 mt-3"><button id="mcPgnCopy" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer"></button>
+      <button id="mcPgnDl" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold cursor-pointer"></button></div>`;
+    $('mcPgnText').value = pgn;
+    $('mcPgnCopy').textContent = X('copy'); $('mcPgnDl').textContent = X('download');
+    $('mcPgnCopy').onclick = () => {
+      const done = () => { $('mcPgnCopy').textContent = X('copied'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pgn).then(done, () => { $('mcPgnText').select(); document.execCommand && document.execCommand('copy'); done(); });
+      else { $('mcPgnText').select(); try { document.execCommand('copy'); } catch (e) {} done(); }
+    };
+    $('mcPgnDl').onclick = () => {
+      try {
+        const a = el('a'); a.href = URL.createObjectURL(new Blob([pgn], { type: 'application/x-chess-pgn' }));
+        a.download = `maths-chess-${todayStr()}.pgn`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      } catch (e) {}
+    };
+    m.open();
+  }
+
+  let rp = { i: 0, timer: null };
+  function openReplay() {
+    timeline.length = Math.min(timeline.length, state.moveHistory.length);
+    if (!state.moveHistory.length) return toast(X('noMoves'));
+    const m = modal('mcReplay', X('replayTitle'));
+    m.body.innerHTML = `<div id="mcRpBoard" class="grid grid-cols-8 w-full max-w-[420px] mx-auto aspect-square rounded-xl overflow-hidden border border-slate-700"></div>
+      <div id="mcRpCaption" class="text-center text-sm font-semibold text-slate-100 mt-3 min-h-[2.4em]"></div>
+      <input id="mcRpSlider" type="range" min="0" value="0" class="w-full mt-2 accent-indigo-500">
+      <div class="flex items-center justify-center gap-2 mt-3">
+        <button data-rp="first" class="mc-rpb">⏮</button><button data-rp="prev" class="mc-rpb">◀</button>
+        <button data-rp="play" class="mc-rpb" id="mcRpPlay">▶</button>
+        <button data-rp="next" class="mc-rpb">▶▶</button><button data-rp="last" class="mc-rpb">⏭</button></div>`;
+    const total = timeline.length; rp.i = total;
+    $('mcRpSlider').max = String(total); $('mcRpSlider').value = String(total);
+    const go = (i) => { rp.i = Math.max(0, Math.min(total, i)); $('mcRpSlider').value = String(rp.i); drawReplay(); };
+    $('mcRpSlider').oninput = (e) => go(parseInt(e.target.value, 10));
+    m.body.querySelectorAll('[data-rp]').forEach((b) => {
+      b.onclick = () => {
+        const a = b.getAttribute('data-rp');
+        if (a === 'first') go(0); else if (a === 'last') go(total); else if (a === 'prev') go(rp.i - 1); else if (a === 'next') go(rp.i + 1);
+        else if (a === 'play') {
+          if (rp.timer) { clearInterval(rp.timer); rp.timer = null; $('mcRpPlay').textContent = '▶'; return; }
+          if (rp.i >= total) go(0);
+          $('mcRpPlay').textContent = '❚❚';
+          rp.timer = setInterval(() => { if (rp.i >= total) { clearInterval(rp.timer); rp.timer = null; $('mcRpPlay').textContent = '▶'; } else go(rp.i + 1); }, 900);
+        }
+      };
+    });
+    m.onclose = () => { if (rp.timer) { clearInterval(rp.timer); rp.timer = null; } };
+    drawReplay(); m.open();
+  }
+  function drawReplay() {
+    const th = getActiveTheme();
+    const snap = rp.i === 0 ? { board: createInitialBoard(), last: null } : timeline[rp.i - 1];
+    if (!snap) return;
+    let h = '';
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const light = (r + c) % 2 === 0;
+      const isLast = snap.last && ((snap.last.from.r === r && snap.last.from.c === c) || (snap.last.to.r === r && snap.last.to.c === c));
+      const bg = isLast ? (light ? th.lastLight : th.lastDark) : (light ? th.lightSq : th.darkSq);
+      const p = snap.board[r][c];
+      h += `<div style="background:${bg};aspect-ratio:1" class="flex items-center justify-center">${p ? buildPieceSvg(p, th) : ''}</div>`;
+    }
+    $('mcRpBoard').innerHTML = h;
+    const cap = $('mcRpCaption');
+    if (rp.i === 0) cap.textContent = X('start');
+    else { const t = timeline[rp.i - 1]; cap.textContent = `${Math.ceil(rp.i / 2)}${t.mover === 'w' ? '.' : '...'} ${String(t.san).replace(/\s*\(Geo\)/, '')}${t.label ? '  ·  ' + t.label : ''}`; }
+  }
+
+  // ---------------------------------------------------------------- generic modal
+  function modal(id, title) {
+    let root = $(id);
+    if (root) root.remove();
+    root = el('div', 'fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3');
+    root.id = id; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true');
+    const box = el('div', 'w-full max-w-xl max-h-[92vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl');
+    const head = el('div', 'flex items-center justify-between gap-3 px-5 py-3.5 bg-slate-950/70 border-b border-slate-800 sticky top-0 z-10');
+    const h = el('h3', 'text-base font-bold text-white', esc(title));
+    const x = el('button', 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold cursor-pointer', esc(X('close')));
+    head.append(h, x);
+    const body = el('div', 'p-5');
+    box.append(head, body); root.appendChild(box); document.body.appendChild(root);
+    root.hidden = true; root.style.display = 'none';
+    const api = { body, onclose: null, header: h,
+      open() { root.hidden = false; root.style.display = 'flex'; },
+      close() { root.remove(); if (api.onclose) api.onclose(); } };
+    x.onclick = api.close;
+    root.addEventListener('click', (e) => { if (e.target === root) api.close(); });
+    return api;
+  }
+
+  // ---------------------------------------------------------------- keypad
+  function wantKeypad() {
+    if (D.set.keypad === true) return true;
+    if (D.set.keypad === false) return false;
+    return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  }
+  function makeKeypad(input, onSubmit) {
+    const pad = el('div', 'mc-keypad grid grid-cols-4 gap-1.5 mt-2.5');
+    const keys = ['7', '8', '9', '⌫', '4', '5', '6', 'C', '1', '2', '3', '-', '0', '.', '', '✔'];
+    keys.forEach((k) => {
+      if (!k) { pad.appendChild(el('span')); return; }
+      const b = el('button', 'py-3 rounded-xl text-lg font-bold font-mono cursor-pointer transition ' + (k === '✔' ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700'), k);
+      b.type = 'button';
+      b.onclick = () => {
+        if (k === '⌫') input.value = input.value.slice(0, -1);
+        else if (k === 'C') input.value = '';
+        else if (k === '✔') onSubmit();
+        else if (k === '.' && input.value.includes('.')) return;
+        else if (k === '-' && input.value.length) input.value = input.value.startsWith('-') ? input.value.slice(1) : '-' + input.value;
+        else input.value += k;
+        buzz(8);
+      };
+      pad.appendChild(b);
+    });
+    return pad;
+  }
+  function installKeypad() {
+    const box = $('mathTypedAnswerBox'); const input = $('mathAnswerInput');
+    if (!box || !input || box.querySelector('.mc-keypad')) return;
+    const pad = makeKeypad(input, () => { const b = $('submitTypedAnswerBtn'); if (b) b.click(); });
+    box.appendChild(pad);
+    const sync = () => { const on = wantKeypad(); pad.style.display = on ? '' : 'none'; input.setAttribute('inputmode', on ? 'none' : 'decimal'); };
+    sync(); box._mcSync = sync;
+  }
+
+  // ---------------------------------------------------------------- quiz runner (daily / practice / review)
+  function seeded(seed, fn) {
+    let h = 1779033703 ^ seed.length;
+    for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    const orig = Math.random;
+    Math.random = function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return fn(); } finally { Math.random = orig; }
+  }
+  const FAKE_MOVE = { from: { r: 6, c: 4 }, to: { r: 4, c: 4 }, piece: 'wP' };
+  function genQuestion(tier) {
+    return tier === 'spatial' ? generateSpatialGeometryCheckmateQuestion(FAKE_MOVE) : generateStandardMathQuestion(tier);
+  }
+  const DAILY_TIERS = ['superExtreme', 'huster', 'extreme', 'spatial', 'superExtreme', 'huster', 'extreme'];
+
+  function runQuiz(opts) {
+    // opts: {title, mode:'practice'|'daily'|'review', total, next:(i)=>question, onDone}
+    const m = modal('mcQuiz', opts.title);
+    let i = 0; let okCount = 0; let q = null; let answered = false;
+    m.body.innerHTML = `<div class="flex items-center justify-between text-xs text-slate-400 mb-3"><span id="mcQi"></span><span id="mcQs" class="font-mono"></span></div>
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><p id="mcQp" class="mc-math text-slate-100 leading-relaxed whitespace-pre-line"></p></div>
+      <div id="mcQc" class="grid grid-cols-1 gap-2.5 mt-3"></div>
+      <div id="mcQt" class="hidden mt-3"><div class="flex gap-2"><input id="mcQin" type="text" inputmode="decimal" autocomplete="off" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:outline-none text-sm font-mono text-white"><button id="mcQsub" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold cursor-pointer"></button></div><div id="mcQpad"></div></div>
+      <div id="mcQf" class="mt-3 text-sm min-h-[1.5em]"></div>
+      <div class="mt-3 flex justify-end"><button id="mcQn" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold cursor-pointer"></button></div>`;
+    $('mcQsub').textContent = X('quizSubmit');
+    const input = $('mcQin');
+    $('mcQpad').appendChild(makeKeypad(input, () => $('mcQsub').click()));
+    const padHost = $('mcQpad'); const syncPad = () => { const on = wantKeypad(); padHost.style.display = on ? '' : 'none'; input.setAttribute('inputmode', on ? 'none' : 'decimal'); };
+
+    const finishAnswer = (ok) => {
+      if (answered) return; answered = true;
+      if (ok) okCount++;
+      sfx(ok ? 'ok' : 'bad'); buzz(ok ? 20 : [60, 40, 60]);
+      const ans = q.type === 'typed' ? q.correctNumeric : q.correctChoice;
+      $('mcQf').innerHTML = `<div class="${ok ? 'text-emerald-300' : 'text-rose-300'} font-bold">${esc(ok ? X('quizOk') : X('quizBad'))}</div>` +
+        `<div class="text-slate-200 mt-1">${esc(X('quizAnswer'))}: <span class="font-mono font-bold">${esc(ans)}</span></div>` +
+        (q.hint ? `<div class="text-slate-400 mt-1 text-xs">${esc(X('solTitle'))}: ${esc(q.hint)}</div>` : '');
+      $('mcQc').querySelectorAll('button').forEach((b) => { b.disabled = true; b.classList.add('opacity-70'); if (String(b.dataset.v) === String(q.correctChoice)) b.classList.add('ring-2', 'ring-emerald-400'); });
+      $('mcQsub').disabled = true; input.disabled = true;
+      $('mcQn').classList.remove('hidden'); $('mcQn').textContent = i + 1 >= opts.total ? X('quizFinish') : X('quizNext');
+      if (opts.onAnswer) opts.onAnswer(q, ok, i);
+      else record(q, ok, opts.mode);
+      $('mcQs').textContent = `${okCount}/${i + 1}`;
+    };
+    const show = () => {
+      q = opts.next(i); answered = false;
+      $('mcQi').textContent = X('quizQ', i + 1, opts.total);
+      $('mcQs').textContent = `${okCount}/${i}`;
+      $('mcQp').textContent = q.prompt;
+      $('mcQf').innerHTML = ''; $('mcQn').classList.add('hidden');
+      const grid = $('mcQc'); grid.innerHTML = '';
+      if (q.type === 'typed') {
+        grid.classList.add('hidden'); $('mcQt').classList.remove('hidden');
+        input.value = ''; input.disabled = false; $('mcQsub').disabled = false; syncPad();
+        if (!wantKeypad()) setTimeout(() => input.focus(), 30);
+      } else {
+        $('mcQt').classList.add('hidden'); grid.classList.remove('hidden');
+        q.choices.forEach((c, k) => {
+          const b = el('button', 'w-full text-left px-4 py-3 rounded-xl bg-slate-950 hover:bg-indigo-600/25 border border-slate-700 hover:border-indigo-400 text-sm font-mono font-bold text-slate-100 transition cursor-pointer flex items-center gap-3');
+          b.dataset.v = c;
+          b.innerHTML = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-indigo-300 flex items-center justify-center text-xs">${String.fromCharCode(65 + k)}</span><span>${esc(c)}</span>`;
+          b.onclick = () => finishAnswer(judge(q, c));
+          grid.appendChild(b);
+        });
+      }
+    };
+    $('mcQsub').onclick = () => finishAnswer(judge(q, input.value));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('mcQsub').click(); });
+    $('mcQn').onclick = () => {
+      i++;
+      if (i >= opts.total) {
+        m.body.innerHTML = `<div class="text-center py-6"><div class="text-4xl mb-2">${okCount === opts.total ? '🌟' : '📘'}</div><div class="text-lg font-extrabold text-white">${esc(X('quizDone'))}</div><div class="text-sm text-slate-300 mt-1">${esc(X('quizResult', okCount, opts.total))}</div></div>`;
+        if (opts.onDone) opts.onDone(okCount);
+        refreshProfile();
+        return;
+      }
+      show();
+    };
+    m.onclose = () => refreshProfile();
+    m.open(); show();
+  }
+
+  function startPractice(tier, n) { runQuiz({ title: X('practiceTitle'), mode: 'practice', total: n, next: () => genQuestion(tier) }); }
+
+  function startDaily() {
+    const today = todayStr();
+    if (D.daily.tried === today) return toast(D.daily.res === 'ok' ? X('dailyOk') : X('dailyBad'), 3800);
+    const tier = DAILY_TIERS[new Date().getDay()];
+    const q = seeded('mc-daily-' + today, () => genQuestion(tier));
+    runQuiz({
+      title: X('dailyTitle'), mode: 'daily', total: 1, next: () => q,
+      onAnswer: (qq, ok) => {
+        record(qq, ok, 'daily');
+        D.daily.tried = today; D.daily.res = ok ? 'ok' : 'bad';
+        if (ok) {
+          D.daily.streak = D.daily.last === yesterdayStr() ? D.daily.streak + 1 : 1;
+          D.daily.last = today; D.daily.best = Math.max(D.daily.best, D.daily.streak);
+          checkBadges();
+        }
+        save();
+      },
+    });
+  }
+
+  function startReview() {
+    const list = D.wrong.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+    if (!list.length) return toast(X('reviewEmpty'));
+    runQuiz({
+      title: X('reviewTitle'), mode: 'review', total: list.length,
+      next: (i) => { const w = list[i]; return { type: w.t, prompt: w.p, choices: w.c, correctChoice: w.t === 'choice' ? w.a : undefined, correctNumeric: w.t === 'typed' ? w.a : undefined, hint: w.h, tierLabel: w.tl, points: w.pts }; },
+      onAnswer: (q, ok, i) => {
+        const w = D.wrong.find((x) => x.p === q.prompt);
+        record(q, ok, 'review');
+        if (w) { if (ok) { w.ok = (w.ok || 0) + 1; if (w.ok >= 2) { D.wrong = D.wrong.filter((x) => x !== w); D.cleared++; checkBadges(); } } else w.ok = 0; }
+        save();
+      },
+    });
+  }
+
+  // ---------------------------------------------------------------- solution card (after a wrong answer in a game)
+  function showSolution(q) {
+    try {
+      const old = $('mcSol'); if (old) old.remove();
+      const ans = q.type === 'typed' ? q.correctNumeric : q.correctChoice;
+      const c = el('div', ''); c.id = 'mcSol'; c.setAttribute('role', 'dialog');
+      c.style.cssText = 'position:fixed;left:10px;right:10px;bottom:12px;z-index:99996;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:16px;background:#1c1917;color:#fffbeb;border:1px solid #fb7185;box-shadow:0 10px 36px rgba(0,0,0,.55);font:500 14px Inter,system-ui,sans-serif;max-height:55vh;overflow:auto;';
+      c.innerHTML = `<div style="font-weight:800;color:#fda4af;margin-bottom:6px">📖 ${esc(X('solTitle'))}</div>
+        <div class="mc-math" style="color:#e7e5e4;margin-bottom:8px">${esc(q.prompt)}</div>
+        ${q.hint ? `<div class="mc-math" style="margin-bottom:6px">${esc(q.hint)}</div>` : ''}
+        <div style="font-weight:800">${esc(X('solAns'))}: <span style="font-family:ui-monospace,monospace;color:#fbbf24">${esc(ans)}</span></div>
+        <div style="text-align:right;margin-top:10px"><button id="mcSolX" style="background:#fbbf24;color:#1c1917;border:0;border-radius:10px;padding:8px 16px;font:800 13px inherit;cursor:pointer">${esc(X('solClose'))}</button></div>`;
+      document.body.appendChild(c);
+      $('mcSolX').onclick = () => c.remove();
+      setTimeout(() => { if (c.isConnected) c.remove(); }, 25000);
+    } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- 60-second blitz
+  function startBlitz(tier) {
+    const m = modal('mcBlitz', X('blitzTitle'));
+    let ok = 0; let n = 0; let q = null; let locked = false; let over = false;
+    const DUR = 60000; const end = Date.now() + DUR;
+    m.body.innerHTML = `<div class="flex items-center justify-between text-sm mb-2"><span class="font-mono font-bold text-amber-300" id="mcBt"></span><span class="font-mono font-bold text-emerald-300" id="mcBs"></span></div>
+      <div class="h-2 rounded-full bg-slate-800 overflow-hidden mb-3"><div id="mcBbar" class="h-full bg-amber-400" style="width:100%"></div></div>
+      <div id="mcBbox"><div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><p id="mcBp" class="mc-math text-slate-100 leading-relaxed whitespace-pre-line"></p></div>
+      <div id="mcBc" class="grid grid-cols-1 gap-2.5 mt-3"></div>
+      <div id="mcBtyped" class="hidden mt-3"><div class="flex gap-2"><input id="mcBin" type="text" inputmode="decimal" autocomplete="off" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:outline-none text-sm font-mono text-white"><button id="mcBsub" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold cursor-pointer"></button></div><div id="mcBpad"></div></div></div>`;
+    $('mcBsub').textContent = X('quizSubmit');
+    const input = $('mcBin');
+    $('mcBpad').appendChild(makeKeypad(input, () => $('mcBsub').click()));
+    const syncPad = () => { const on = wantKeypad(); $('mcBpad').style.display = on ? '' : 'none'; input.setAttribute('inputmode', on ? 'none' : 'decimal'); };
+    const tick = setInterval(() => {
+      const left = Math.max(0, end - Date.now());
+      $('mcBt').textContent = `${X('blitzTime')}: ${Math.ceil(left / 1000)}s`;
+      $('mcBbar').style.width = (left / DUR * 100) + '%';
+      if (left <= 0) finish();
+    }, 200);
+    m.onclose = () => { clearInterval(tick); refreshProfile(); };
+    function finish() {
+      if (over) return; over = true; clearInterval(tick);
+      const prev = (D.blitz && D.blitz[tier]) || 0; const rec = ok > prev;
+      if (rec) { D.blitz = D.blitz || {}; D.blitz[tier] = ok; }
+      checkBadges(); save();
+      sfx(rec ? 'win' : 'ok');
+      m.body.innerHTML = `<div class="text-center py-6"><div class="text-4xl mb-2">${rec ? '🏆' : '⏱️'}</div><div class="text-lg font-extrabold text-white">${esc(X('blitzEnd', ok))}</div>
+        <div class="text-sm text-slate-300 mt-1">${esc(X('blitzBest'))}: ${(D.blitz && D.blitz[tier]) || 0}${rec ? ' · ' + esc(X('blitzNew')) : ''}</div>
+        <button id="mcBagain" class="mt-5 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold cursor-pointer">${esc(X('blitzAgain'))}</button></div>`;
+      $('mcBagain').onclick = () => { m.close(); startBlitz(tier); };
+    }
+    function answer(good) {
+      if (locked || over) return; locked = true; n++;
+      if (good) ok++;
+      record(q, good, 'blitz'); sfx(good ? 'ok' : 'bad'); buzz(good ? 15 : 40);
+      $('mcBs').textContent = `✓ ${ok}`;
+      $('mcBbox').style.outline = `3px solid ${good ? '#34d399' : '#fb7185'}`; $('mcBbox').style.borderRadius = '12px';
+      setTimeout(() => { if (!over) { $('mcBbox').style.outline = ''; locked = false; show(); } }, good ? 250 : 600);
+    }
+    function show() {
+      q = genQuestion(tier); $('mcBp').textContent = q.prompt; $('mcBs').textContent = `✓ ${ok}`;
+      const grid = $('mcBc'); grid.innerHTML = '';
+      if (q.type === 'typed') { grid.classList.add('hidden'); $('mcBtyped').classList.remove('hidden'); input.value = ''; syncPad(); if (!wantKeypad()) input.focus(); }
+      else {
+        $('mcBtyped').classList.add('hidden'); grid.classList.remove('hidden');
+        q.choices.forEach((c, k) => {
+          const b = el('button', 'w-full text-left px-4 py-3 rounded-xl bg-slate-950 hover:bg-indigo-600/25 border border-slate-700 hover:border-indigo-400 text-sm font-mono font-bold text-slate-100 transition cursor-pointer flex items-center gap-3');
+          b.innerHTML = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-indigo-300 flex items-center justify-center text-xs">${String.fromCharCode(65 + k)}</span><span>${esc(c)}</span>`;
+          b.onclick = () => answer(judge(q, c)); grid.appendChild(b);
+        });
+      }
+    }
+    $('mcBsub').onclick = () => { if (input.value.trim() === '') return; answer(judge(q, input.value)); };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('mcBsub').click(); });
+    m.open(); show();
+  }
+
+  // ---------------------------------------------------------------- export / import progress
+  function exportProgress() {
+    try {
+      const blob = new Blob([JSON.stringify({ app: 'maths-chess', v: 1, at: new Date().toISOString(), data: D }, null, 1)], { type: 'application/json' });
+      const a = el('a'); a.href = URL.createObjectURL(blob); a.download = `maths-chess-progress-${todayStr()}.json`;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+    } catch (e) {}
+  }
+  function importProgress(file) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const j = JSON.parse(String(fr.result));
+        const d = j && j.app === 'maths-chess' && j.data;
+        if (!d || typeof d !== 'object' || !d.tot || !d.games || !d.daily) throw new Error('bad');
+        if (!window.confirm(X('confirmImport'))) return;
+        const df = defaults();
+        D = { ...df, ...d, games: { ...df.games, ...d.games }, daily: { ...df.daily, ...d.daily }, set: { ...df.set, ...(d.set || {}) }, tot: { ...df.tot, ...d.tot }, wrong: Array.isArray(d.wrong) ? d.wrong.slice(0, 40) : [], badges: d.badges && typeof d.badges === 'object' ? d.badges : {}, cat: d.cat && typeof d.cat === 'object' ? d.cat : {}, blitz: d.blitz && typeof d.blitz === 'object' ? d.blitz : {} };
+        save(); applySettings(); renderProfile(); toast(X('importOk'));
+      } catch (e) { toast(X('importBad'), 4200); }
+    };
+    fr.readAsText(file);
+  }
+
+  // ---------------------------------------------------------------- flip board for Black (pvp)
+  const _render = window.renderBoard;
+  window.renderBoard = function () {
+    const r = _render.apply(this, arguments);
+    try {
+      const b = $('chessboard'); if (!b) return r;
+      const flip = NET.active ? NET.color === 'b' : (!!D.set.flip && state.gameMode === 'pvp' && state.turn === 'b' && !state.gameOver);
+      b.style.transform = flip ? 'rotate(180deg)' : '';
+      if (flip) Array.from(b.children).forEach((c) => { c.style.transform = 'rotate(180deg)'; });
+      syncFlipSwitch();
+    } catch (e) {}
+    return r;
+  };
+
+  function syncFlipSwitch() {
+    const host = $('modePvpBtn') && $('modePvpBtn').parentElement && $('modePvpBtn').parentElement.parentElement;
+    if (!host) return;
+    let row = $('mcFlipRow');
+    if (!row) {
+      row = el('button', 'mt-2 w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-slate-600 text-xs text-slate-200 cursor-pointer');
+      row.id = 'mcFlipRow'; row.type = 'button';
+      row.onclick = () => { D.set.flip = !D.set.flip; save(); applySettings(); };
+      host.appendChild(row);
+    }
+    row.style.display = state.gameMode === 'pvp' ? '' : 'none';
+    row.innerHTML = `<span class="text-left">🔄 ${esc(X('flip'))}</span><span class="font-bold px-2.5 py-1 rounded-full shrink-0 ${D.set.flip ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}">${esc(D.set.flip ? X('on') : X('off'))}</span>`;
+  }
+
+  // ---------------------------------------------------------------- settings application
+  function applySettings() {
+    document.documentElement.style.fontSize = `${D.set.font}%`;
+    document.documentElement.classList.toggle('mc-hc', !!D.set.hc);
+    document.documentElement.classList.toggle('mc-rm', !!D.set.rm);
+    const box = $('mathTypedAnswerBox'); if (box && box._mcSync) box._mcSync();
+    try { if (state.board) renderBoard(); } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- profile slide
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; refreshProfile(); });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; refreshProfile(); });
+  const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+  function barRow(label, ok, bad) {
+    const n = ok + bad; const pct = n ? Math.round((ok / n) * 100) : 0;
+    const color = pct >= 80 ? '#34d399' : pct >= 50 ? '#fbbf24' : '#fb7185';
+    return `<div class="flex items-center gap-3 text-xs"><div class="w-28 sm:w-36 shrink-0 text-slate-300 truncate">${esc(label)}</div>
+      <div class="flex-1 h-3 rounded-full bg-slate-800 overflow-hidden"><div style="width:${pct}%;background:${color}" class="h-full rounded-full"></div></div>
+      <div class="w-20 text-right font-mono text-slate-300">${pct}% <span class="text-slate-500">(${n})</span></div></div>`;
+  }
+  function tile(v, l) { return `<div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800"><div class="text-xl font-extrabold text-white font-mono">${esc(v)}</div><div class="text-[11px] text-slate-400 mt-0.5">${esc(l)}</div></div>`; }
+  function toggleRow(id, label, on) {
+    return `<button type="button" data-set="${id}" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-slate-600 text-sm text-slate-100 cursor-pointer"><span>${esc(label)}</span><span class="text-xs font-bold px-2.5 py-1 rounded-full ${on ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}">${esc(on ? X('on') : X('off'))}</span></button>`;
+  }
+
+  function renderProfile() {
+    const root = $('mcProfileBody'); if (!root) return;
+    const acc = D.tot.ok + D.tot.bad ? Math.round((D.tot.ok / (D.tot.ok + D.tot.bad)) * 100) + '%' : '–';
+    const streakNow = D.daily.last === todayStr() || D.daily.last === yesterdayStr() ? D.daily.streak : 0;
+    const cats = ['integral', 'derivative', 'vector', 'prob', 'limit', 'series', 'geo3d', 'arith'];
+    const rows = cats.filter((c) => D.cat[c] && D.cat[c].ok + D.cat[c].bad > 0).map((c) => barRow(X('c_' + c), D.cat[c].ok, D.cat[c].bad)).join('');
+    const tiers = ['easy', 'medium', 'hard', 'extreme', 'superExtreme', 'huster', 'spatial'];
+    const sel = 'px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white';
+    const dailyDone = D.daily.tried === todayStr();
+    const badges = BADGES.map(([id, , icon]) => { const got = !!D.badges[id]; return `<div class="p-3 rounded-xl border ${got ? 'bg-amber-500/10 border-amber-400/40' : 'bg-slate-950/70 border-slate-800 opacity-60'}"><div class="text-2xl">${got ? icon : '🔒'}</div><div class="text-xs font-bold text-white mt-1">${esc(X('b_' + id))}</div><div class="text-[11px] text-slate-400 mt-0.5">${esc(X('d_' + id))}</div></div>`; }).join('');
+    const canInstall = !isStandalone();
+    root.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">${tile(D.games.p, X('statGames'))}${tile(D.games.w, X('statWins'))}${tile(D.tot.ok + D.tot.bad, X('statAnswered'))}${tile(acc, X('statAccuracy'))}${tile(streakNow, X('statDaily'))}${tile(D.bestRun, X('statRun'))}</div>
+
+      <section class="mb-5 p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white mb-3">${esc(X('chartTitle'))}</h3>
+        <div class="space-y-2.5">${rows || `<p class="text-xs text-slate-400">${esc(X('noData'))}</p>`}</div></section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mb-5">
+        <section class="p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white">📅 ${esc(X('dailyTitle'))}</h3>
+          <p class="text-xs text-slate-400 mt-1">${esc(X('dailyDesc'))}</p>
+          <p class="text-xs text-amber-300 mt-2 font-semibold">${esc(X('dailyStreak'))}: ${streakNow} · ${esc(X('dailyBest'))}: ${D.daily.best}</p>
+          <button id="mcDailyBtn" class="mt-3 w-full py-2.5 rounded-xl ${dailyDone ? 'bg-slate-800 text-slate-300' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'} text-sm font-extrabold cursor-pointer">${esc(dailyDone ? (D.daily.res === 'ok' ? X('dailyOk') : X('dailyBad')) : X('dailyStart'))}</button></section>
+        <section class="p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white">✏️ ${esc(X('practiceTitle'))}</h3>
+          <div class="grid grid-cols-2 gap-2 mt-2"><label class="text-[11px] text-slate-400">${esc(X('practiceTier'))}<select id="mcPTier" class="${sel} w-full mt-1">${tiers.map((t) => `<option value="${t}">${esc(X('t_' + t))}</option>`).join('')}</select></label>
+          <label class="text-[11px] text-slate-400">${esc(X('practiceCount'))}<select id="mcPCount" class="${sel} w-full mt-1"><option>5</option><option selected>10</option><option>20</option></select></label></div>
+          <button id="mcPracticeBtn" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold cursor-pointer">${esc(X('practiceStart'))}</button></section>
+        <section class="p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white">🔁 ${esc(X('reviewTitle'))} <span class="text-xs font-mono text-rose-300">(${D.wrong.length})</span></h3>
+          <p class="text-xs text-slate-400 mt-1">${esc(D.wrong.length ? X('reviewDesc') : X('reviewEmpty'))}</p>
+          <button id="mcReviewBtn" ${D.wrong.length ? '' : 'disabled'} class="mt-3 w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white text-sm font-extrabold cursor-pointer">${esc(X('reviewStart'))}</button></section>
+      </div>
+
+      <section class="mb-5 p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white">⏱️ ${esc(X('blitzTitle'))}</h3>
+        <p class="text-xs text-slate-400 mt-1">${esc(X('blitzDesc'))}</p>
+        <div class="flex flex-wrap items-end gap-2 mt-3"><label class="text-[11px] text-slate-400">${esc(X('practiceTier'))}<select id="mcBTier" class="${sel} block mt-1">${tiers.map((t) => `<option value="${t}">${esc(X('t_' + t))}</option>`).join('')}</select></label>
+        <button id="mcBlitzBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold cursor-pointer">${esc(X('blitzStart'))}</button></div>
+        <p class="text-[11px] text-slate-400 mt-2" id="mcBlitzBest"></p></section>
+
+      <section class="mb-5"><h3 class="text-sm font-extrabold text-white mb-3">🏅 ${esc(X('badgesTitle'))} <span class="text-xs font-mono text-slate-400">${Object.keys(D.badges).length}/${BADGES.length}</span></h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${badges}</div></section>
+
+      <section class="p-4 rounded-2xl border border-slate-800 bg-slate-950/50"><h3 class="text-sm font-extrabold text-white mb-3">⚙️ ${esc(X('setTitle'))}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${toggleRow('sound', X('sound'), D.set.sound)}${toggleRow('haptic', X('haptic'), D.set.haptic)}${toggleRow('hc', X('contrast'), D.set.hc)}${toggleRow('rm', X('reduceMotion'), D.set.rm)}${toggleRow('keypad', X('keypad'), wantKeypad())}${toggleRow('flip', X('flip'), D.set.flip)}
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-100"><span>${esc(X('fontSize'))}</span><span class="flex gap-1">${[90, 100, 112, 125].map((f) => `<button type="button" data-font="${f}" class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${D.set.font === f ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}">${f}%</button>`).join('')}</span></div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2 items-center">
+          ${canInstall ? `<button id="mcInstallBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">⬇ ${esc(X('install'))}</button><span id="mcInstallNote" class="text-[11px] text-slate-400 hidden">${esc(X('installHow'))}</span>` : `<span class="text-xs text-emerald-300">✓ ${esc(X('installed'))}</span>`}
+          <button id="mcExportBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold cursor-pointer">⬆ ${esc(X('exportData'))}</button>
+          <button id="mcImportBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold cursor-pointer">⬇ ${esc(X('importData'))}</button>
+          <input id="mcImportFile" type="file" accept="application/json,.json" class="hidden">
+          <button id="mcResetBtn" class="ml-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-rose-700 text-slate-200 border border-slate-700 text-xs font-bold cursor-pointer">${esc(X('resetData'))}</button>
+        </div></section>`;
+
+    $('mcDailyBtn').onclick = startDaily;
+    const bt = $('mcBTier'); const showBest = () => { $('mcBlitzBest').textContent = `${X('blitzBest')}: ${(D.blitz && D.blitz[bt.value]) || 0}`; };
+    bt.onchange = showBest; showBest();
+    $('mcBlitzBtn').onclick = () => startBlitz(bt.value);
+    $('mcExportBtn').onclick = exportProgress;
+    $('mcImportBtn').onclick = () => $('mcImportFile').click();
+    $('mcImportFile').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) importProgress(f); e.target.value = ''; };
+    $('mcPracticeBtn').onclick = () => startPractice($('mcPTier').value, parseInt($('mcPCount').value, 10));
+    const rb = $('mcReviewBtn'); if (rb) rb.onclick = startReview;
+    root.querySelectorAll('[data-set]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.getAttribute('data-set');
+        if (k === 'keypad') D.set.keypad = !wantKeypad(); else D.set[k] = !D.set[k];
+        if (k === 'sound' && D.set.sound) { audio(); sfx('ok'); }
+        save(); applySettings(); renderProfile();
+      };
+    });
+    root.querySelectorAll('[data-font]').forEach((b) => { b.onclick = () => { D.set.font = parseInt(b.getAttribute('data-font'), 10); save(); applySettings(); renderProfile(); }; });
+    const ib = $('mcInstallBtn');
+    if (ib) ib.onclick = () => {
+      if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.finally(() => { deferredInstall = null; renderProfile(); }); }
+      else { const n = $('mcInstallNote'); if (n) n.classList.remove('hidden'); }
+    };
+    $('mcResetBtn').onclick = () => { if (window.confirm(X('confirmReset'))) { const set = D.set; D = defaults(); D.set = set; save(); renderProfile(); } };
+  }
+  function refreshProfile() { if (state.activeSlide === 'profile') renderProfile(); }
+
+  function buildProfileUi() {
+    // nav button
+    const row2 = $('slideThemesBtn') && $('slideThemesBtn').parentElement;
+    if (row2 && !$('slideProfileBtn')) {
+      row2.classList.remove('grid-cols-2'); row2.classList.add('grid-cols-3');
+      const b = el('button', 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap');
+      b.id = 'slideProfileBtn'; b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false');
+      b.innerHTML = '<span>🏅</span><span id="slideProfileLabel"></span>';
+      b.onclick = () => setActiveSlide('profile');
+      row2.appendChild(b);
+    }
+    // slide
+    if (!$('profileSlide')) {
+      const sec = el('section', 'hidden bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-5 shadow-xl');
+      sec.id = 'profileSlide'; sec.setAttribute('aria-label', 'Profile');
+      sec.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80"><div><h2 id="mcProfTitle" class="text-base sm:text-lg font-extrabold text-white"></h2><p id="mcProfDesc" class="text-xs text-slate-400"></p></div>
+        <button id="mcProfBack" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition cursor-pointer shrink-0 self-start sm:self-auto"></button></div><div id="mcProfileBody"></div>`;
+      const anchor = $('themesSlide'); anchor.parentElement.insertBefore(sec, anchor);
+      $('mcProfBack').onclick = () => setActiveSlide('board');
+    }
+    refreshLabels();
+  }
+  function refreshLabels() {
+    const l = $('slideProfileLabel'); if (l) l.textContent = X('navProfile');
+    const t = $('mcProfTitle'); if (t) { t.textContent = X('profTitle'); $('mcProfDesc').textContent = X('profDesc'); $('mcProfBack').textContent = X('back'); }
+    refreshToolbar();
+  }
+
+  // wrap slide switching + language refresh
+  const _slide = window.setActiveSlide;
+  window.setActiveSlide = function (slide) {
+    _slide(slide);
+    const p = $('profileSlide'); const pb = $('slideProfileBtn');
+    if (p) p.classList.toggle('hidden', slide !== 'profile');
+    if (pb) {
+      const act = slide === 'profile';
+      pb.setAttribute('aria-selected', String(act));
+      pb.className = act
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+    }
+    if (slide === 'profile') renderProfile();
+  };
+  const _lang = window.applyLanguageUI;
+  window.applyLanguageUI = function () {
+    const r = _lang();
+    try { refreshLabels(); refreshProfile(); syncFlipSwitch(); } catch (e) {}
+    return r;
+  };
+
+  // ---------------------------------------------------------------- toolbar buttons (hint / replay / pgn)
+  function buildToolbar() {
+    const undo = $('undoMoveBtn');
+    if (!undo || $('mcHintBtn')) return;
+    const cls = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 border border-slate-700 text-xs font-bold transition cursor-pointer';
+    const mk = (id, handler) => { const b = el('button', cls); b.id = id; b.type = 'button'; b.onclick = handler; return b; };
+    const hint = mk('mcHintBtn', useHint); const rep = mk('mcReplayBtn', openReplay); const pgn = mk('mcPgnBtn', openPgn);
+    undo.insertAdjacentElement('afterend', pgn); undo.insertAdjacentElement('afterend', rep); undo.insertAdjacentElement('afterend', hint);
+    // game-over modal shortcuts
+    const again = $('playAgainBtn');
+    if (again && !$('mcGoReplay')) {
+      const wrap = el('div', 'mt-5 grid grid-cols-2 gap-2');
+      const r2 = el('button', 'py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-sm font-bold cursor-pointer'); r2.id = 'mcGoReplay'; r2.onclick = openReplay;
+      const p2 = el('button', 'py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-sm font-bold cursor-pointer'); p2.id = 'mcGoPgn'; p2.onclick = openPgn;
+      wrap.append(r2, p2); again.insertAdjacentElement('beforebegin', wrap); again.classList.replace('mt-5', 'mt-2');
+    }
+  }
+  function refreshToolbar() {
+    const h = $('mcHintBtn'); if (!h) return;
+    h.textContent = `💡 ${hintsLeft}`; h.title = X('hintTitle');
+    h.disabled = state.gameOver;
+    const r = $('mcReplayBtn'); r.textContent = '🎞'; r.title = X('replayTitle'); r.disabled = !state.moveHistory.length;
+    const p = $('mcPgnBtn'); p.textContent = X('pgn'); p.title = X('pgn'); p.disabled = !state.moveHistory.length;
+    const a = $('mcGoReplay'); if (a) a.textContent = '🎞 ' + X('replay');
+    const b = $('mcGoPgn'); if (b) b.textContent = '📄 ' + X('pgn');
+  }
+
+  // ---------------------------------------------------------------- init
+  function init() {
+    load();
+    applySettings();
+    buildProfileUi();
+    buildToolbar();
+    installKeypad();
+    syncFlipSwitch(); ['modePvpBtn', 'modeAiBtn'].forEach((id) => { const b = $(id); if (b) b.addEventListener('click', () => setTimeout(syncFlipSwitch, 0)); });
+    refreshLabels();
+    resumeBanner();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosave(); });
+    window.addEventListener('pagehide', autosave);
+    window.matchMedia && window.matchMedia('(pointer: coarse)').addEventListener && window.matchMedia('(pointer: coarse)').addEventListener('change', applySettings);
+  }
+  window.MC = { get data() { return D; }, record, classify, buildPgn, restore, readSave, autosave, runQuiz, startDaily, startReview, startPractice, useHint, openReplay, openPgn, timeline, get hintsLeft() { return hintsLeft; }, seeded, genQuestion, checkBadges, save, X, startBlitz, exportProgress, importProgress, showSolution, modal, toast };
+  window.addEventListener('DOMContentLoaded', () => { try { init(); } catch (e) { console.error('Extras init error:', e); } });
+})();
+
+  </script>
+  <script id="mc-net">
+// =============================================================================
+// MATHS CHESS ONLINE: 2 players on 2 devices via room code (WebRTC through PeerJS).
+// Loaded after the extras module. The transport is isolated behind a small
+// factory so the protocol can be tested without the network.
+// Protocol: every turn (move or lost question) has a counter k. A message with
+// the wrong k triggers a resync; the side with the larger k wins.
+// =============================================================================
+(function () {
+  'use strict';
+  const NET = window.MCNET;
+  const MCX = window.MC;
+  if (!NET || !MCX) return;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------------------------------------------------------------- strings
+  const S = {
+    en: {
+      btn: 'Online', title: 'Play online',
+      intro: 'Play a friend on another phone. You both need internet and the app open. Keep the app on screen while you play.',
+      rules: 'Game rules (clock, difficulty, special modes) come from your Modes tab when you create the room.',
+      create: 'Create room', join: 'Join room', codePh: 'Room code', joinGo: 'Join',
+      codeIs: 'Room code', copy: 'Copy code', copied: 'Copied ✓', share: 'Share',
+      shareText: (c) => `Join my Maths Chess game. Open the app, tap Online, Join room, then enter the code: ${c}`,
+      waiting: 'Waiting for your friend. Send them this code.', connecting: 'Connecting…',
+      you: (c) => `You play ${c}`, white: 'White', black: 'Black',
+      oppOk: 'Opponent connected', oppDown: 'Connection lost. Reconnecting…', oppLeft: 'Opponent left the room.',
+      yourTurn: 'Your turn', oppTurn: 'Opponent\'s turn',
+      resign: 'Resign', confirmResign: 'Resign this game?', leave: 'Leave room', confirmLeave: 'Leave the room? The game will stop.',
+      youResigned: 'A player resigned.',
+      errLib: 'Could not load the online library. Check your internet and try again.',
+      errNotFound: 'Room not found. Check the code and make sure your friend created the room.',
+      errBusy: 'This room already has two players.', errNet: 'Could not reach the connection service. Check your internet.',
+      errCode: 'Enter the 6-character room code.', errVer: 'Different app versions. Both players should update the app.',
+      waitLink: 'Waiting for the connection…', locked: 'Leave the online room before changing game modes.',
+      rematchWait: 'Waiting for the opponent to accept a rematch…', rematchOpp: 'Your opponent wants a rematch. Tap Play Again to accept.',
+      newGame: (c) => `New game. You play ${c}.`, note: 'If your connection drops, keep the app open. It reconnects on its own.',
+    },
+    vi: {
+      btn: 'Online', title: 'Chơi online',
+      intro: 'Chơi với bạn trên điện thoại khác. Cả hai cần có mạng và mở app. Hãy để app trên màn hình khi chơi.',
+      rules: 'Luật ván (đồng hồ, độ khó, chế độ đặc biệt) lấy theo tab Chế độ của người tạo phòng.',
+      create: 'Tạo phòng', join: 'Vào phòng', codePh: 'Mã phòng', joinGo: 'Vào',
+      codeIs: 'Mã phòng', copy: 'Sao chép mã', copied: 'Đã chép ✓', share: 'Chia sẻ',
+      shareText: (c) => `Vào chơi Maths Chess với mình nhé. Mở app, bấm Online, Vào phòng, rồi nhập mã: ${c}`,
+      waiting: 'Đang chờ bạn của bạn. Hãy gửi mã này cho họ.', connecting: 'Đang kết nối…',
+      you: (c) => `Bạn cầm quân ${c}`, white: 'Trắng', black: 'Đen',
+      oppOk: 'Đối thủ đã kết nối', oppDown: 'Mất kết nối. Đang nối lại…', oppLeft: 'Đối thủ đã rời phòng.',
+      yourTurn: 'Lượt của bạn', oppTurn: 'Lượt đối thủ',
+      resign: 'Đầu hàng', confirmResign: 'Đầu hàng ván này?', leave: 'Rời phòng', confirmLeave: 'Rời phòng? Ván sẽ dừng lại.',
+      youResigned: 'Một bên đã đầu hàng.',
+      errLib: 'Không tải được thư viện online. Kiểm tra mạng rồi thử lại.',
+      errNotFound: 'Không tìm thấy phòng. Kiểm tra mã và chắc chắn bạn kia đã tạo phòng.',
+      errBusy: 'Phòng này đã đủ hai người.', errNet: 'Không kết nối được dịch vụ. Kiểm tra mạng của bạn.',
+      errCode: 'Nhập đủ mã phòng 6 ký tự.', errVer: 'Hai bên dùng phiên bản app khác nhau. Cả hai hãy cập nhật app.',
+      waitLink: 'Đang chờ kết nối…', locked: 'Hãy rời phòng online trước khi đổi chế độ chơi.',
+      rematchWait: 'Đang chờ đối thủ đồng ý chơi lại…', rematchOpp: 'Đối thủ muốn chơi lại. Bấm Chơi lại để đồng ý.',
+      newGame: (c) => `Ván mới. Bạn cầm quân ${c}.`, note: 'Nếu mất mạng, hãy giữ app mở. App sẽ tự nối lại.',
+    },
+  };
+  function T(k, ...a) {
+    const l = state.lang === 'nom' ? 'vi' : state.lang;
+    const v = (S[l] && S[l][k]) ?? S.en[k] ?? k;
+    return typeof v === 'function' ? v(...a) : v;
+  }
+  const colName = (c) => (c === 'w' ? T('white') : T('black'));
+
+  // ---------------------------------------------------------------- transport (PeerJS)
+  const PREFIX = 'mathschess-v1-';
+  const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] };
+  const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function rand(n) { const a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); return Array.from(a, (x) => ALPHA[x % ALPHA.length]).join(''); }
+
+  function peerFactory(o) {
+    // o: {role:'host'|'join', code, on:{ready, open, data, close, error}}
+    let peer = null; let conn = null; let dead = false; let retry = null; let pending = null; let pendingAt = 0;
+    const mkRef = (c) => ({ raw: c, send: (m) => { try { c.send(m); } catch (e) {} }, close: () => { try { c.close(); } catch (e) {} } });
+    function wire(c) {
+      c.on('data', (d) => { if (!dead) o.on.data(d, mkRef(c)); });
+      c.on('close', () => { if (conn === c) { conn = null; if (!dead) o.on.close(); } });
+      c.on('error', () => {});
+    }
+    function dial() {
+      if (dead || !peer || peer.destroyed) return;
+      if (pending && !pending.open && Date.now() - pendingAt < 9000) return;
+      const c = peer.connect(PREFIX + o.code, { reliable: true, serialization: 'json' });
+      pending = c; pendingAt = Date.now(); wire(c);
+      c.on('open', () => {
+        if (dead) return;
+        if (conn && conn !== c) { const old = conn; conn = null; try { old.close(); } catch (e) {} }
+        conn = c; o.on.open(mkRef(c));
+      });
+    }
+    let readyOnce = false;
+    const id = o.role === 'host' ? PREFIX + o.code : 'mcg-' + rand(10);
+    peer = new window.Peer(id, { config: ICE, debug: 0 });
+    peer.on('open', () => {
+      if (retry) { clearTimeout(retry); retry = null; }
+      if (readyOnce) return; readyOnce = true;
+      if (o.role === 'host') o.on.ready(); else dial();
+    });
+    peer.on('connection', (c) => { if (o.role === 'host') wire(c); else { try { c.close(); } catch (e) {} } });
+    peer.on('disconnected', () => {
+      if (dead) return;
+      const again = () => { if (dead || !peer.disconnected) return; try { peer.reconnect(); } catch (e) {} retry = setTimeout(again, 3000); };
+      again();
+    });
+    peer.on('error', (e) => { if (!dead) o.on.error(e && e.type, e); });
+    return {
+      send(m) { if (conn && conn.open) { try { conn.send(m); return true; } catch (e) { return false; } } return false; },
+      adopt(ref) { if (conn && conn !== ref.raw) { const old = conn; conn = null; try { old.close(); } catch (e) {} } conn = ref.raw; },
+      isCurrent(ref) { return conn === ref.raw; },
+      redial() {
+        if (dead || o.role !== 'join' || !peer || peer.destroyed) return;
+        if (peer.disconnected) { try { peer.once('open', dial); peer.reconnect(); } catch (e) {} } else dial();
+      },
+      close() { dead = true; if (retry) clearTimeout(retry); try { peer.destroy(); } catch (e) {} },
+    };
+  }
+  let factory = peerFactory;
+  function loadPeer() {
+    if (factory !== peerFactory || window.Peer) return Promise.resolve();
+    if (loadPeer.p) return loadPeer.p;
+    const urls = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
+    loadPeer.p = new Promise((res, rej) => {
+      let i = 0;
+      const next = () => {
+        if (i >= urls.length) { loadPeer.p = null; return rej(new Error('load')); }
+        const s = document.createElement('script'); s.src = urls[i++];
+        s.onload = () => (window.Peer ? res() : next());
+        s.onerror = () => { s.remove(); next(); };
+        document.head.appendChild(s);
+      };
+      next();
+    });
+    return loadPeer.p;
+  }
+
+  // ---------------------------------------------------------------- session
+  let tr = null; let role = null; let code = ''; let status = 'idle'; let errMsg = '';
+  let turnNo = 0; let applyingRemote = false; let allowReset = false;
+  let mineRematch = false; let oppRematch = false;
+  let lastRx = 0; let hbTimer = null; let redialTimer = null; let joinTimer = null;
+  let myToken = ''; let guestToken = null; let hostColor = 'w'; let hostTries = 0;
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const send = (m) => (tr ? tr.send(m) : false);
+  const toast = (t, ms) => { try { MCX.toast(t, ms); } catch (e) {} };
+
+  function cleanup() {
+    if (hbTimer) clearInterval(hbTimer); if (redialTimer) clearInterval(redialTimer); if (joinTimer) clearTimeout(joinTimer);
+    hbTimer = redialTimer = joinTimer = null;
+    const t = tr; tr = null; try { t && t.close(); } catch (e) {}
+    NET.active = false; NET.color = 'w'; status = 'idle'; role = null; code = ''; turnNo = 0;
+    mineRematch = oppRematch = false; guestToken = null; hostTries = 0;
+    paint();
+  }
+  function fail(key) { errMsg = T(key); cleanup(); renderModal(); }
+
+  function mkHandlers() {
+    return {
+      ready() { if (role === 'host') { status = 'waiting'; paint(); renderModal(); } },
+      open() { if (role === 'join') { lastRx = Date.now(); send({ t: 'hello', v: 1, tok: myToken }); } },
+      data(m, ref) { try { onMsg(m, ref); } catch (e) { console.error('net msg', e); } },
+      close() { linkDown(); },
+      error(type) { onErr(type); },
+    };
+  }
+  function onErr(type) {
+    if (role === 'host' && type === 'unavailable-id' && status !== 'connected' && hostTries < 6) {
+      hostTries++; const t = tr; tr = null; try { t.close(); } catch (e) {}
+      code = rand(6); tr = factory({ role: 'host', code, on: mkHandlers() }); paint(); renderModal(); return;
+    }
+    if (status === 'connecting') {
+      if (type === 'peer-unavailable') return fail('errNotFound');
+      if (['network', 'server-error', 'socket-error', 'socket-closed', 'disconnected', 'unavailable-id', 'webrtc'].includes(type)) return fail('errNet');
+    }
+  }
+
+  async function createRoom() {
+    if (NET.active) return;
+    errMsg = ''; role = 'host'; code = rand(6); hostColor = 'w'; NET.active = true; NET.color = 'w'; status = 'connecting'; turnNo = 0;
+    paint(); renderModal();
+    try { await loadPeer(); } catch (e) { return fail('errLib'); }
+    if (!NET.active) return;
+    try { tr = factory({ role: 'host', code, on: mkHandlers() }); } catch (e) { return fail('errNet'); }
+    joinTimer = setTimeout(() => { if (status === 'connecting') fail('errNet'); }, 15000);
+  }
+  async function joinRoom(raw) {
+    if (NET.active) return;
+    const c = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length !== 6) { errMsg = T('errCode'); return renderModal(); }
+    errMsg = ''; role = 'join'; code = c; myToken = rand(12); NET.active = true; status = 'connecting'; turnNo = 0;
+    paint(); renderModal();
+    try { await loadPeer(); } catch (e) { return fail('errLib'); }
+    if (!NET.active) return;
+    try { tr = factory({ role: 'join', code, on: mkHandlers() }); } catch (e) { return fail('errNet'); }
+    joinTimer = setTimeout(() => { if (status === 'connecting') fail('errNotFound'); }, 15000);
+  }
+
+  function startHb() {
+    if (hbTimer) return;
+    hbTimer = setInterval(() => {
+      if (!tr) return;
+      tr.send({ t: 'p', k: turnNo });
+      if (status === 'connected' && Date.now() - lastRx > 13000) linkDown();
+    }, 4000);
+  }
+  function linkDown() {
+    if (status !== 'connected') return;
+    status = 'reconnecting'; paint(); renderModal();
+    if (role === 'join' && !redialTimer) {
+      const go = () => { if (status === 'connected' || !tr) { clearInterval(redialTimer); redialTimer = null; return; } tr.redial && tr.redial(); };
+      redialTimer = setInterval(go, 4000); go();
+    }
+  }
+  function markConnected() {
+    if (joinTimer) { clearTimeout(joinTimer); joinTimer = null; }
+    if (redialTimer) { clearInterval(redialTimer); redialTimer = null; }
+    if (status !== 'connected') { status = 'connected'; paint(); renderModal(); }
+    startHb();
+  }
+
+  function snapshot() {
+    return {
+      k: turnNo, hostColor, gameMode: 'pvp',
+      board: state.board, turn: state.turn, castlingRights: state.castlingRights, hijackCharges: state.hijackCharges,
+      lastMove: state.lastMove, captured: state.captured, moveHistory: state.moveHistory,
+      whiteTimeMs: state.whiteTimeMs, blackTimeMs: state.blackTimeMs, firstMoveCompleted: state.firstMoveCompleted,
+      clockEnabled: state.clockEnabled, clockMinutes: state.clockMinutes, questionTimerEnabled: state.questionTimerEnabled,
+      difficulty: state.difficulty, hijackMode: state.hijackMode, geoStrikeMode: state.geoStrikeMode,
+      timeline: MCX.timeline.slice(-300),
+    };
+  }
+  function applySync(s) {
+    if (!s || typeof s.k !== 'number') return;
+    if (s.k < turnNo) { send({ t: 'sync', snap: snapshot() }); return; }
+    if (s.k === turnNo && state.moveHistory.length === (s.moveHistory || []).length && status === 'connected') return;
+    hostColor = s.hostColor || hostColor;
+    NET.color = role === 'host' ? hostColor : (hostColor === 'w' ? 'b' : 'w');
+    const copy = clone(s); delete copy.hintsLeft;
+    MCX.restore(copy);
+    turnNo = s.k; paint();
+  }
+  function applyStart(cfg) {
+    hostColor = cfg.hostColor === 'b' ? 'b' : 'w';
+    NET.color = role === 'host' ? hostColor : (hostColor === 'w' ? 'b' : 'w');
+    ['clockEnabled', 'clockMinutes', 'questionTimerEnabled', 'difficulty', 'hijackMode', 'geoStrikeMode'].forEach((k) => { if (cfg[k] !== undefined) state[k] = cfg[k]; });
+    state.gameMode = 'pvp'; turnNo = 0; mineRematch = oppRematch = false;
+    allowReset = true; try { updateSettingsButtonsUI(); resetMatch(); } finally { allowReset = false; }
+    markConnected(); paint();
+    toast(T('newGame', colName(NET.color)), 3600);
+  }
+  function hostStart(swap) {
+    if (swap) hostColor = hostColor === 'w' ? 'b' : 'w';
+    const cfg = { hostColor, clockEnabled: state.clockEnabled, clockMinutes: state.clockMinutes, questionTimerEnabled: state.questionTimerEnabled, difficulty: state.difficulty, hijackMode: state.hijackMode, geoStrikeMode: state.geoStrikeMode };
+    send({ t: 'start', cfg }); applyStart(cfg);
+  }
+
+  function onMsg(m, ref) {
+    if (!m || typeof m !== 'object') return;
+    const cur = role === 'join' || tr.isCurrent(ref);
+    const prevRx = lastRx;
+    if (cur) lastRx = Date.now();
+    if (role === 'host') {
+      if (m.t === 'hello') {
+        if (m.v !== 1) { ref.send({ t: 'bad' }); return; }
+        const alive = status === 'connected' && Date.now() - prevRx < 13000;
+        if (guestToken && m.tok !== guestToken && alive) { ref.send({ t: 'busy' }); setTimeout(() => ref.close(), 300); return; }
+        guestToken = m.tok; tr.adopt(ref); lastRx = Date.now(); markConnected();
+        if (state.gameOver) send({ t: 'ok' });
+        else if (!state.moveHistory.length && turnNo === 0) hostStart(false);
+        else send({ t: 'sync', snap: snapshot() });
+        return;
+      }
+      if (!cur) return;
+    } else {
+      if (m.t === 'busy') return fail('errBusy');
+      if (m.t === 'bad') return fail('errVer');
+      markConnected();
+    }
+    switch (m.t) {
+      case 'p': if (typeof m.k === 'number' && m.k > turnNo) send({ t: 'needsync' }); break;
+      case 'ok': break;
+      case 'start': applyStart(m.cfg || {}); break;
+      case 'sync': applySync(m.snap); break;
+      case 'needsync': send({ t: 'sync', snap: snapshot() }); break;
+      case 'move': remoteTurn(m, () => { state.selectedSquare = null; state.legalMovesForSelected = []; commitMove(m.move); }); break;
+      case 'fail': remoteTurn(m, () => handleFailedQuestion(m.msg || null)); break;
+      case 'end': if (!state.gameOver) { applyingRemote = true; try { endGame(m.title, m.reason, m.icon); } finally { applyingRemote = false; } } break;
+      case 'rematch': oppRematch = true; toast(T('rematchOpp'), 4200); checkRematch(); break;
+      case 'bye': status = 'left'; paint(); renderModal(); toast(T('oppLeft'), 4200); break;
+      default: break;
+    }
+  }
+  function remoteTurn(m, run) {
+    if (state.gameOver) return;
+    if (m.k !== turnNo) { if (m.k > turnNo) send({ t: 'needsync' }); return; }
+    applyingRemote = true;
+    try { closeMathModal(); run(); } catch (e) { console.error('remote turn', e); send({ t: 'needsync' }); } finally { applyingRemote = false; }
+    if (typeof m.w === 'number') { state.whiteTimeMs = m.w; state.blackTimeMs = m.b; updateClockDisplays(); }
+  }
+  function checkRematch() { if (role === 'host' && mineRematch && oppRematch) { mineRematch = oppRematch = false; hostStart(true); } }
+
+  // ---------------------------------------------------------------- hooks into the game
+  const _commit = window.commitMove;
+  window.commitMove = function (move) {
+    const k = turnNo; const r = _commit.apply(this, arguments);
+    if (NET.active) {
+      if (!applyingRemote) { if (!send({ t: 'move', k, move: clone(move), w: state.whiteTimeMs, b: state.blackTimeMs })) linkDown(); }
+      turnNo = k + 1;
+    }
+    return r;
+  };
+  const _failed = window.handleFailedQuestion;
+  window.handleFailedQuestion = function (msg) {
+    const k = turnNo; const r = _failed.apply(this, arguments);
+    if (NET.active) {
+      if (!applyingRemote) { if (!send({ t: 'fail', k, msg: typeof msg === 'string' ? msg : null, w: state.whiteTimeMs, b: state.blackTimeMs })) linkDown(); }
+      turnNo = k + 1;
+    }
+    return r;
+  };
+  const _end = window.endGame;
+  window.endGame = function (title, reason, icon) {
+    const was = state.gameOver; const r = _end.apply(this, arguments);
+    if (NET.active && !applyingRemote && !was && /on Time|Resign/i.test(String(title))) send({ t: 'end', title, reason, icon });
+    return r;
+  };
+  const _click = window.handleSquareClick;
+  window.handleSquareClick = function (r, c) {
+    if (NET.active && !state.gameOver) {
+      if (state.turn !== NET.color) return;
+      if (status !== 'connected') { toast(T('waitLink')); return; }
+    }
+    return _click.apply(this, arguments);
+  };
+  const _reset = window.resetMatch;
+  window.resetMatch = function () {
+    if (NET.active && !allowReset) { toast(T('locked'), 3600); return; }
+    return _reset.apply(this, arguments);
+  };
+  const _render = window.renderBoard;
+  window.renderBoard = function () { const r = _render.apply(this, arguments); try { if (NET.active) paint(); } catch (e) {} return r; };
+
+  // new game / play again buttons while online
+  document.addEventListener('click', (e) => {
+    if (!NET.active) return;
+    const t = e.target.closest && e.target.closest('#newGameBtn, #playAgainBtn');
+    if (!t) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (t.id === 'newGameBtn') { openModal(); return; }
+    if (status !== 'connected') { toast(T('waitLink')); return; }
+    mineRematch = true; send({ t: 'rematch' }); toast(T('rematchWait'), 3600); checkRematch();
+  }, true);
+
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && NET.active) probe(); });
+  window.addEventListener('online', () => { if (NET.active) probe(); });
+  function probe() {
+    if (!tr) return;
+    if (role === 'join' && status !== 'connected') tr.redial && tr.redial();
+    else if (status === 'connected') { if (!tr.send({ t: 'p', k: turnNo })) linkDown(); }
+  }
+
+  // ---------------------------------------------------------------- UI
+  function paint() {
+    const bar = ensureBar();
+    const undo = $('undoMoveBtn'); const hint = $('mcHintBtn');
+    if (undo) undo.style.display = NET.active ? 'none' : '';
+    if (hint) hint.style.display = NET.active ? 'none' : '';
+    if (!bar) return;
+    if (!NET.active) { bar.style.display = 'none'; return; }
+    let txt; let tone = '#fbbf24';
+    if (status === 'connecting') txt = T('connecting');
+    else if (status === 'waiting') txt = `${T('codeIs')}: ${code}`;
+    else if (status === 'reconnecting') { txt = T('oppDown'); tone = '#fb7185'; }
+    else if (status === 'left') { txt = T('oppLeft'); tone = '#fb7185'; }
+    else { txt = `${T('you', colName(NET.color))} · ${state.gameOver ? '' : (state.turn === NET.color ? T('yourTurn') : T('oppTurn'))}`; tone = state.turn === NET.color && !state.gameOver ? '#34d399' : '#fbbf24'; }
+    bar.style.display = 'flex'; bar.style.borderColor = tone;
+    bar.innerHTML = `<span>🌐 ${esc(txt)}</span><span style="font-size:11px;opacity:.7">${esc(code)}</span>`;
+  }
+  function ensureBar() {
+    let bar = $('mcNetBar');
+    if (bar) return bar;
+    const board = $('chessboard'); if (!board) return null;
+    const row = board.parentElement && board.parentElement.parentElement;
+    if (!row || !row.parentElement) return null;
+    bar = el('button', ''); bar.id = 'mcNetBar'; bar.type = 'button';
+    bar.style.cssText = 'display:none;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #fbbf24;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;';
+    bar.onclick = openModal;
+    row.parentElement.insertBefore(bar, row);
+    return bar;
+  }
+
+  let mdl = null;
+  function openModal() {
+    mdl = MCX.modal('mcNetModal', T('title'));
+    mdl.onclose = () => { mdl = null; };
+    renderModal(); mdl.open();
+  }
+  function renderModal() {
+    if (!mdl || !document.body.contains(mdl.body)) return;
+    mdl.header.textContent = T('title');
+    const b = mdl.body; const btn = 'w-full py-3 rounded-xl text-sm font-extrabold cursor-pointer transition ';
+    let h = '';
+    if (!NET.active) {
+      h = `<p class="text-sm text-slate-300">${esc(T('intro'))}</p><p class="text-xs text-slate-400 mt-2">${esc(T('rules'))}</p>
+        ${errMsg ? `<p class="text-sm text-rose-300 mt-3 font-semibold">${esc(errMsg)}</p>` : ''}
+        <button id="mcNetCreate" class="${btn} mt-4 bg-amber-500 hover:bg-amber-400 text-slate-950">${esc(T('create'))}</button>
+        <div class="flex gap-2 mt-3"><input id="mcNetCode" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="${esc(T('codePh'))}" class="flex-1 px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:outline-none text-base font-mono tracking-widest uppercase text-white">
+        <button id="mcNetJoin" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold cursor-pointer">${esc(T('joinGo'))}</button></div>`;
+    } else {
+      const showCode = role === 'host';
+      h = `${showCode ? `<div class="text-center"><div class="text-[11px] text-slate-400 uppercase tracking-wider">${esc(T('codeIs'))}</div><div class="text-4xl font-black font-mono tracking-[.3em] text-amber-300 mt-1 select-all">${esc(code)}</div>
+          <div class="flex gap-2 justify-center mt-3"><button id="mcNetCopy" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold cursor-pointer">${esc(T('copy'))}</button>
+          <button id="mcNetShare" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold cursor-pointer">${esc(T('share'))}</button></div></div>` : ''}
+        <p class="text-sm text-center mt-4 ${status === 'connected' ? 'text-emerald-300' : status === 'reconnecting' || status === 'left' ? 'text-rose-300' : 'text-slate-300'} font-semibold">${esc(
+          status === 'connected' ? `✓ ${T('oppOk')} · ${T('you', colName(NET.color))}` : status === 'waiting' ? T('waiting') : status === 'reconnecting' ? T('oppDown') : status === 'left' ? T('oppLeft') : T('connecting'))}</p>
+        <p class="text-[11px] text-slate-400 text-center mt-2">${esc(T('note'))}</p>
+        <div class="grid grid-cols-2 gap-2 mt-4">${status === 'connected' && !state.gameOver ? `<button id="mcNetResign" class="${btn} bg-rose-700 hover:bg-rose-600 text-white">${esc(T('resign'))}</button>` : '<span></span>'}
+        <button id="mcNetLeave" class="${btn} bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700">${esc(T('leave'))}</button></div>`;
+    }
+    b.innerHTML = h;
+    const q = (id) => b.querySelector('#' + id);
+    if (q('mcNetCreate')) q('mcNetCreate').onclick = createRoom;
+    if (q('mcNetJoin')) { q('mcNetJoin').onclick = () => joinRoom(q('mcNetCode').value); q('mcNetCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') q('mcNetJoin').click(); }); }
+    if (q('mcNetCopy')) q('mcNetCopy').onclick = () => {
+      const done = () => { q('mcNetCopy').textContent = T('copied'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done); else done();
+    };
+    if (q('mcNetShare')) q('mcNetShare').onclick = () => { const text = T('shareText', code); if (navigator.share) navigator.share({ text }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { q('mcNetShare').textContent = T('copied'); }, () => {}); };
+    if (q('mcNetResign')) q('mcNetResign').onclick = () => { if (!window.confirm(T('confirmResign'))) return; endGame(NET.color === 'w' ? 'Black Wins by Resignation!' : 'White Wins by Resignation!', T('youResigned'), NET.color === 'w' ? '♚' : '♔'); renderModal(); };
+    if (q('mcNetLeave')) q('mcNetLeave').onclick = () => { if (status === 'connected' && !state.gameOver && !window.confirm(T('confirmLeave'))) return; leave(); };
+  }
+  function leave() {
+    const t = tr; try { t && t.send({ t: 'bye' }); } catch (e) {}
+    const wasActive = NET.active;
+    setTimeout(() => { try { t && t.close(); } catch (e) {} }, 250);
+    tr = null; cleanup();
+    if (wasActive) { allowReset = true; try { resetMatch(); } finally { allowReset = false; } }
+    errMsg = ''; renderModal();
+  }
+
+  function buildEntry() {
+    const tb = $('mcPgnBtn');
+    if (tb && !$('mcNetBtn')) {
+      const b = el('button', tb.className); b.id = 'mcNetBtn'; b.type = 'button'; b.textContent = '🌐'; b.title = T('title'); b.onclick = openModal;
+      tb.insertAdjacentElement('afterend', b);
+    }
+    const host = $('modePvpBtn') && $('modePvpBtn').parentElement && $('modePvpBtn').parentElement.parentElement;
+    if (host && !$('mcNetRow')) {
+      const r = el('button', 'mt-2 w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 hover:border-amber-300 text-xs font-bold text-amber-200 cursor-pointer');
+      r.id = 'mcNetRow'; r.type = 'button'; r.onclick = openModal;
+      host.appendChild(r);
+    }
+    refreshLabels();
+  }
+  function refreshLabels() {
+    const r = $('mcNetRow'); if (r) r.innerHTML = `<span>🌐 ${esc(T('title'))}</span><span>→</span>`;
+    const b = $('mcNetBtn'); if (b) b.title = T('title');
+    paint(); renderModal();
+  }
+  const _lang = window.applyLanguageUI;
+  window.applyLanguageUI = function () { const r = _lang.apply(this, arguments); try { refreshLabels(); } catch (e) {} return r; };
+
+  window.addEventListener('DOMContentLoaded', () => { try { buildEntry(); } catch (e) { console.error('net init', e); } });
+  window.MCNETAPI = {
+    useFactory(f) { factory = f; },
+    createRoom, joinRoom, leave, openModal,
+    get status() { return status; }, get code() { return code; }, get turnNo() { return turnNo; }, get role() { return role; },
+    snapshot, onMsg,
+  };
+})();
+
   </script>
   <script>
     // PWA: đăng ký service worker + báo khi có bản mới
